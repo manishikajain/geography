@@ -837,7 +837,9 @@ $("entryForm").addEventListener("submit",async e=>{e.preventDefault();const v=id
 const SAMPLE_POSTS=[{ty:"Event",ti:"National seminar on Himalayan geomorphology",de:"Two-day seminar with field excursion. Abstracts welcome from scholars and faculty.",o:"Department of Geography, sample university",l:""},
 {ty:"Publication",ti:"Urban heat islands in a tier-2 Indian city",de:"Research article using Landsat land surface temperature, 2000 to 2025.",o:"Research scholar, sample university",l:""},
 {ty:"Project or field work",ti:"Mapping every pond in our block with a phone GPS",de:"A student field project with an open map of 140 ponds and their condition.",o:"BA Geography students, sample college",l:""}];
-let POSTS=[],postT="";
+// Posts the team adds directly; they always show, ahead of approved member posts
+const TEAM_POSTS=[{ty:"Publication",ti:"Research publication by Dr. Manishika Jain",de:"Read the paper and its citation details on Google Scholar.",n:"Dr. Manishika Jain",o:"Founder, School to Campus",l:"https://scholar.google.com/citations?view_op=view_citation&hl=en&user=2ZK6N2EAAAAJ&citation_for_view=2ZK6N2EAAAAJ:WF5omc3nYNoC",f:true}];
+let POSTS=TEAM_POSTS.slice(),postT="";
 function safeLink(u){try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return ""}}
 function renderPosts(){const box=$("posts");box.innerHTML="";const list=POSTS.filter(p=>!postT||p.ty===postT);
   if(!list.length){box.innerHTML='<p class="empty">Nothing here yet. Share the first one.</p>';return}
@@ -870,7 +872,7 @@ async function loadLive(){if(!SCRIPT_URL)return;
     const joinedCount=UNIS.filter(u=>u.m>0).length;$("statCampus").textContent=joinedCount;$("statCampus").nextElementSibling.textContent="campuses joined";
     const recent=(j.members||[]).filter(m=>m.t).sort((a,b)=>b.t<a.t?-1:1).slice(0,12).map(m=>`${m.n} joined ${m.u}`);
     TICKS.length=0;TICKS.push(...(recent.length?recent:["Be the first from your campus to join"]));tk=0;tick();
-    POSTS=j.posts||[];renderPosts();if(WK)renderOpps();
+    POSTS=TEAM_POSTS.concat(j.posts||[]);renderPosts();if(WK)renderOpps();
     const lw=$("mmLast").dataset.id;if(lw&&j.mapWinners&&j.mapWinners[lw]){const w=document.createElement("div");w.textContent="First correct answer: "+j.mapWinners[lw];$("mmLast").append(w)}
     renderBoard();renderWall()}catch(x){}}
 loadLive();
