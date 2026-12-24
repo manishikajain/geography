@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School to Campus homepage concept</title>
+<meta name="claude:search" content="A homepage concept for School to Campus, a learning community for geography students and faculty. It has a smart join box that recognises a university from its short name and groups members into campus chapters, an opportunities board of conferences, careers and exams, a five-month season calendar, a chapter leaderboard and a championship section. Set in Lora on a forest-green environment palette with contour lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* Plan: environment world. Forest-green hero with contour lines, leaf-tinted paper, river teal for links, one ochre "survey mark" accent. Lora throughout. Asymmetric two-column bands, chapters as the unit of community. */
+:root{--paper:#f2f6f1;--card:#ffffff;--ink:#12281f;--muted:#556b60;--line:#d2dfd6;--sea:#0f6b5c;--sea-soft:#e0f0ea;--sun:#a86f06;--sun-fill:#f2b134;--good:#1c7a4c;--navy:#0d2b22;--navy-2:#165040;--on-navy:#ecf5f0;--on-navy-muted:#a9c7b9;--font:"Lora",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0a1712;--card:#11261e;--ink:#e8f2ec;--muted:#9db5a8;--line:#25453a;--sea:#6fd1b8;--sea-soft:#15362c;--sun:#f2b134;--good:#7ddc9c;--navy:#06110d;--navy-2:#0f2e24}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0a1712;--card:#11261e;--ink:#e8f2ec;--muted:#9db5a8;--line:#25453a;--sea:#6fd1b8;--sea-soft:#15362c;--sun:#f2b134;--good:#7ddc9c;--navy:#06110d;--navy-2:#0f2e24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6}
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}p{margin:0}a{color:var(--sea)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--sun)}
+.btn{font:600 1rem var(--font);border:0;border-radius:8px;padding:.7em 1.2em;cursor:pointer;text-decoration:none;display:inline-block;background:var(--sun-fill);color:#1b1300}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--sun-fill);outline-offset:2px}
+section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bottom:32px}.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}.sec-head p{color:var(--muted)}
+.sample{font-size:.75rem;font-style:italic;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:.1em .7em;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:var(--navy);color:var(--on-navy);position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff1a}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;font-size:1.15rem;color:var(--on-navy);text-decoration:none;margin-right:auto}
+.brand i{color:var(--sun-fill);font-style:italic;font-weight:500}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--on-navy-muted);text-decoration:none;font-size:.95rem}.nav nav a:hover{color:var(--on-navy)}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">School <i>to</i> Campus · Geography</a>
+  <nav aria-label="Sections"><a href="#paths">Your path</a><a href="#board">Opportunities</a><a href="#season">Season 1</a><a href="#chapters">Chapters</a><a href="#championship">Championship</a><a href="#partners">Partners</a></nav>
+  <a class="btn" href="#join" style="padding:.45em 1em;font-size:.95rem">Find your campus</a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:var(--on-navy);position:relative;overflow:hidden;padding:64px 0 56px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.hero h1{font-size:clamp(2.1rem,4.8vw,3.5rem);font-weight:600}.hero h1 em{color:var(--sun-fill);font-weight:500}
+.hero .eyebrow{color:var(--sun-fill)}.hero .lede{color:var(--on-navy-muted);font-size:1.1rem;max-width:34rem}
+.hero-copy{display:grid;gap:20px}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:8px 28px;margin-top:10px;justify-content:start}
+.stats b{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1.1}.stats span{font-size:.82rem;color:var(--on-navy-muted)}
+.join{background:var(--card);color:var(--ink);border-radius:14px;padding:24px;display:grid;gap:14px;box-shadow:0 18px 50px #0006;min-width:0}
+.join h2{font-size:1.35rem}.join label{font-size:.85rem;font-weight:600;display:block;margin-bottom:4px}
+.join input[type=text],.join input[type=email]{width:100%;font:1rem var(--font);padding:.65em .8em;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.hint{font-size:.85rem;color:var(--muted)}
+.matches{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.matches button{width:100%;text-align:left;font:1rem var(--font);background:var(--sea-soft);color:var(--ink);border:1.5px solid transparent;border-radius:8px;padding:.55em .8em;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.matches button:hover{border-color:var(--sea)}.matches small{color:var(--muted);white-space:nowrap}
+.matches .new{background:transparent;border:1.5px dashed var(--line)}
+.picked{border-left:4px solid var(--sun-fill);background:var(--sea-soft);border-radius:0 8px 8px 0;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.picked button{font:.85rem var(--font);background:none;border:0;color:var(--sea);text-decoration:underline;cursor:pointer}
+.roles{display:flex;gap:6px;flex-wrap:wrap}.roles button{font:.9rem var(--font);padding:.35em .9em;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.roles button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--card)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;color:var(--muted)}
+.err{color:#b3261e;font-size:.85rem}.done{display:grid;gap:10px}.done b{color:var(--good)}
+[hidden]{display:none!important}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,auto)}.two{grid-template-columns:1fr}}
+</style>
+<div class="hero" id="top">
+  <canvas id="contours" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">An Examrace initiative · led by Dr. Manishika Jain</p>
+      <h1>Every geographer, from India to the world, on one <em>podium</em>.</h1>
+      <p class="lede">A learning podium where everyone has the chance to grow and rise, together. Join your campus chapter, find conferences and careers, and compete with departments across India and abroad.</p>
+      <div class="cta"><a class="btn" href="#join">Find your campus</a><a class="btn ghost" href="#board">See opportunities</a></div>
+      <div class="stats">
+        <div><b>5</b><span>month Season 1</span></div>
+        <div><b>2</b><span>championship rounds</span></div>
+        <div><b id="statCampus">0</b><span>campuses recognised</span></div>
+        <div><b>Free</b><span>for students and faculty</span></div>
+      </div>
+    </div>
+
+    <form class="join" id="join" novalidate>
+      <div><p class="eyebrow">Join in under a minute</p><h2>Which campus are you from?</h2></div>
+      <div id="stepFind">
+        <label for="uniInput">University, college or school</label>
+        <input type="text" id="uniInput" autocomplete="off" placeholder="Try JNU, BHU, Oxford, PU">
+        <p class="hint" id="findHint" style="margin-top:6px">Type a short name or the full name. We place you with everyone from the same campus.</p>
+        <ul class="matches" id="matches" style="margin-top:10px"></ul>
+      </div>
+      <div id="stepForm" hidden style="display:grid;gap:14px">
+        <div class="picked"><div><b id="pickedName"></b><div class="hint" id="pickedMeta"></div></div><button type="button" id="changeUni">Change</button></div>
+        <div><label id="roleLabel">I am a</label>
+          <div class="roles" role="group" aria-labelledby="roleLabel" id="roles">
+            <button type="button" aria-pressed="false">School student</button><button type="button" aria-pressed="true">UG / PG student</button><button type="button" aria-pressed="false">Research scholar</button><button type="button" aria-pressed="false">Faculty</button>
+          </div></div>
+        <div class="two" id="facultyRow" hidden>
+          <div><label for="dept">Department</label><input type="text" id="dept" placeholder="Centre for the Study of Regional Development"></div>
+          <div><label for="post">Post</label><input type="text" id="post" placeholder="Assistant Professor"></div>
+        </div>
+        <div class="two">
+          <div><label for="fullName">Name</label><input type="text" id="fullName" autocomplete="name"></div>
+          <div><label for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
+        </div>
+        <div><label for="photo">Photo (optional)</label><input type="file" id="photo" accept="image/*" style="font:.9rem var(--font);max-width:100%"><p class="hint">Becomes your round icon on the Podium.</p></div>
+        <label class="check" for="consent"><input type="checkbox" id="consent"> <span>Show my name, designation and campus on the public Podium. Email stays private.</span></label>
+        <p class="err" id="formErr" hidden></p>
+        <button class="btn" type="submit">Join this chapter</button>
+      </div>
+      <div class="done" id="stepDone" hidden>
+        <h2>You are in.</h2><p id="doneMsg"></p>
+        <p class="hint">Next: bring two classmates. Chapters with 10 members unlock a spot in the Championship.</p>
+        <a class="btn ghost" href="#wall" style="justify-self:start">See your name on the department wall</a>
+      </div>
+      <p class="hint">Working prototype. Nothing you type here is saved or sent.</p>
+    </form>
+  </div>
+</div>
+
+<style>
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pills button{font:1rem var(--font);padding:.5em 1.1em;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pills button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.steps div{padding:24px;border-right:1px solid var(--line);display:grid;gap:8px;align-content:start}.steps div:last-child{border-right:0}
+.steps .n{font-size:.8rem;letter-spacing:.12em;color:var(--sun);font-weight:700}.steps h3{font-size:1.15rem}.steps p{color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}.steps div:last-child{border-bottom:0}}
+</style>
+<section id="paths"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Start where you are</p><h2>Pick your stage. See your next three moves.</h2></div>
+  <div class="pills" role="tablist" id="personaPills"></div>
+  <div class="steps" id="personaSteps"></div>
+</div></section>
+
+<style>
+#board{background:var(--card);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
+.tabs button{font:600 1rem var(--font);background:none;border:0;padding:.7em 1em;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sun-fill)}
+.next{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--navy);color:var(--on-navy);border-radius:12px;padding:16px 20px;margin-bottom:22px}
+.next b{font-size:1.8rem;color:var(--sun-fill);font-variant-numeric:tabular-nums;line-height:1}
+.rows{display:grid}.row{display:grid;grid-template-columns:10.5rem 1fr auto;gap:8px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .when{font-weight:700;font-variant-numeric:tabular-nums}.row .when small{display:block;font-weight:400;color:var(--muted)}
+.row h3{font-size:1.08rem}.row p{color:var(--muted);font-size:.93rem}
+.chip{font-size:.75rem;font-weight:600;border-radius:999px;padding:.15em .7em;white-space:nowrap;border:1.5px solid}
+.chip.open{color:var(--good);border-color:var(--good)}.chip.wait{color:var(--muted);border-color:var(--line)}.chip.date{color:var(--sea);border-color:var(--sea)}
+.careers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.career{border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:0 10px 10px 0;padding:16px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.career h3{font-size:1.05rem}.career p{font-size:.9rem;color:var(--muted)}.career .route{color:var(--ink)}
+.grp{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin:18px 0 0}.row{align-items:start}
+.note{margin-top:20px;font-size:.88rem;color:var(--muted);border-left:3px solid var(--sun-fill);padding-left:12px;max-width:50rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+<section id="board"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Opportunity board</p><h2>Conferences, careers, exams and fellowships</h2><p>Updated every Wednesday. Members get the list by email before it goes up here.</p></div>
+  <div class="next"><b id="daysLeft"></b><span id="nextText"></span></div>
+  <div class="tabs" role="tablist" id="boardTabs">
+    <button role="tab" aria-selected="true" data-tab="conf">Conferences</button><button role="tab" aria-selected="false" data-tab="jobs">Careers with geography</button><button role="tab" aria-selected="false" data-tab="exam">Exam preparation</button><button role="tab" aria-selected="false" data-tab="fell">Fellowships</button>
+  </div>
+  <div id="tab-conf">
+    <h3 class="grp">In India</h3>
+    <div class="rows">
+    <div class="row"><div class="when">2027<small>host to be announced</small></div><div><h3><a href="https://www.nagi.info/events/indian-geography-congress">49th Indian Geography Congress and 10th NAGI International Conference</a></h3><p>The National Association of Geographers, India has invited departments to propose hosting. Dates follow once a host is chosen.</p></div><span class="chip wait">Watch</span></div>
+    <div class="row"><div class="when">2027<small>usually autumn</small></div><div><h3>Institute of Indian Geographers Annual Meet and International Conference</h3><p>Moves to a new host department each year. The 46th meet was at HNB Garhwal University in October 2025. Host and dates for 2027 to be announced.</p></div><span class="chip wait">Watch</span></div>
+    <div class="row"><div class="when">New dates awaited<small>Aligarh</small></div><div><h3><a href="https://igu-online.org/">IGU Thematic Conference, Aligarh</a></h3><p>Hosted in India by the International Geographical Union. Postponed, with new dates to be announced.</p></div><span class="chip wait">Postponed</span></div>
+    <div class="row"><div class="when">Any date<small>your campus</small></div><div><h3>Your department's seminar or workshop</h3><p>Most Indian seminars travel as PDF circulars between departments. Faculty members can post theirs here and reach every chapter at once. Geography and allied fields are welcome: GIS, remote sensing, environment, planning, population, disaster studies.</p></div><a class="btn" href="#join" style="font-size:.85rem;padding:.4em .9em">Post an event</a></div>
+    </div>
+    <h3 class="grp">International</h3>
+    <div class="rows">
+    <div class="row"><div class="when">8–12 Feb 2027<small>New York City</small></div><div><h3><a href="https://giscience.psu.edu/2026/11/05/call-for-abstracts-2027-aag-geoai-symposium/">AAG Annual Meeting 2027</a></h3><p>American Association of Geographers. Includes a GeoAI symposium with paper and panel sessions.</p></div><span class="chip date">Dates set</span></div>
+    <div class="row"><div class="when">19 Feb 2027<small>abstract deadline</small></div><div><h3><a href="https://www.rgs.org/research/annual-international-conference">RGS-IBG Annual International Conference 2027</a></h3><p>Theme: Civic Geographies. Europe's largest academic geography meeting, in person and online. Call for papers, posters and sessions is open.</p></div><span class="chip open">Call open</span></div>
+    <div class="row"><div class="when">8–10 Apr 2027<small>Győr, Hungary</small></div><div><h3><a href="https://igu-online.org/category/news/">IGU Commission on Local and Regional Development conference</a></h3><p>Sustainable development of middle-sized cities and urban regions in Central Europe.</p></div><span class="chip date">Dates set</span></div>
+    <div class="row"><div class="when">5–8 Jul 2027<small>Paris, France</small></div><div><h3><a href="https://ai-geography.sciencesconf.org/resource/page/id/1">IGU Thematic Conference: What AI Does to the World(s)</a></h3><p>Critical geographical perspectives on artificial intelligence. Check the conference site for the paper call.</p></div><span class="chip date">Dates set</span></div>
+    <div class="row"><div class="when">18–23 Jul 2027<small>Warsaw, Poland</small></div><div><h3><a href="https://icaci.org/calendar/">33rd International Cartographic Conference</a></h3><p>The International Cartographic Association's biennial meeting, for cartography, GIS and geovisualisation.</p></div><span class="chip date">Dates set</span></div>
+    <div class="row"><div class="when">2027<small>Incheon, Korea</small></div><div><h3><a href="https://iugg.org/?p=1010">IUGG General Assembly</a></h3><p>Geodesy and geophysics union assembly. Relevant for physical geography, hydrology and climate researchers.</p></div><span class="chip wait">Watch</span></div>
+    <div class="row"><div class="when">2028<small>Melbourne, Australia</small></div><div><h3><a href="https://igu-online.org/events/international-geographical-congress/">International Geographical Congress</a></h3><p>Held every four years. Theme: Making Geographical Connections. Plan funding applications a year ahead.</p></div><span class="chip wait">Plan ahead</span></div>
+    </div>
+  </div>
+  <div id="tab-jobs" hidden>
+    <div class="careers">
+      <div class="career"><h3>Assistant Professor</h3><p>Teach and research in a college or university department.</p><p class="route">Route: PG in geography, then UGC NET or a PhD.</p><p>Watch: <a href="https://ugcnet.nta.ac.in/">UGC NET</a> and university recruitment pages.</p></div>
+      <div class="career"><h3>School teacher (PGT/TGT)</h3><p>Geography and social science in secondary schools.</p><p class="route">Route: PG plus B.Ed, then board or sangathan recruitment.</p><p>Watch: <a href="https://kvsangathan.nic.in/">KVS</a>, NVS and state boards.</p></div>
+      <div class="career"><h3>GIS analyst</h3><p>Build maps and spatial databases for utilities, logistics, city bodies and mapping firms.</p><p class="route">Route: a portfolio of QGIS or ArcGIS projects counts more than marks.</p></div>
+      <div class="career"><h3>Remote sensing scientist</h3><p>Work with satellite imagery for land use, crops, water and hazards.</p><p class="route">Route: M.Sc. or M.Tech in remote sensing and GIS.</p><p>Watch: <a href="https://www.iirs.gov.in/">IIRS</a>, <a href="https://www.nrsc.gov.in/">NRSC</a>, state remote sensing centres.</p></div>
+      <div class="career"><h3>Surveyor and cartographer</h3><p>Topographic mapping, geodesy and map production.</p><p>Watch: <a href="https://www.surveyofindia.gov.in/">Survey of India</a>.</p></div>
+      <div class="career"><h3>Urban and regional planner</h3><p>Master plans, transport and land-use studies.</p><p class="route">Route: a planning master's after a geography degree.</p></div>
+      <div class="career"><h3>Climate and disaster management</h3><p>Forecast support, hazard mapping, district disaster plans.</p><p>Watch: <a href="https://mausam.imd.gov.in/">IMD</a>, <a href="https://ndma.gov.in/">NDMA</a> and state authorities.</p></div>
+      <div class="career"><h3>Civil services</h3><p>Geography is a widely chosen optional subject.</p><p>Watch: <a href="https://upsc.gov.in/">UPSC</a> and state public service commissions.</p></div>
+      <div class="career"><h3>Population and census research</h3><p>Demography, migration and health surveys.</p><p>Watch: <a href="https://www.iipsindia.ac.in/">IIPS Mumbai</a> and census project postings.</p></div>
+    </div>
+    <p class="note">This tab shows career routes. Live vacancies will appear here as dated rows once members and faculty start submitting them.</p>
+  </div>
+  <div id="tab-exam" hidden><h3 class="grp">Geography</h3><div class="careers" style="margin-top:12px"><div class="career"><h3>UGC NET Geography (80)</h3><p>JRF and Assistant Professor eligibility, and PhD admission.</p><p class="route">June 2027 cycle: notification awaited.</p><p>Prepare: <a href="https://www.doorsteptutor.com/Exams/UGC/Geography/">DoorstepTutor course, notes and 5,242 PYQs</a> · <a href="https://www.doorsteptutor.com/Exams/UGC/Geography/Online-Test-Series/">Mock tests</a></p></div><div class="career"><h3>CUET PG Geography (HUQP08)</h3><p>Entrance to MA and MSc geography at central and other universities.</p><p>Prepare: <a href="https://www.doorsteptutor.com/Exams/CUET/PG/Geography">DoorstepTutor</a> · <a href="https://www.exampyq.com/CUET/PG/Geography/">ExamPYQ solved questions</a></p></div><div class="career"><h3>CUET PG Applied Geography and Geoinformatics (COQP02)</h3><p>Entrance to GIS, remote sensing and applied geography master's programmes.</p><p>Prepare: <a href="https://www.doorsteptutor.com/Exams/CUET/PG">DoorstepTutor CUET PG subjects</a> · <a href="https://www.exampyq.com/CUET/PG/Geoinformatics/Questions/Part-114.html">ExamPYQ solved questions</a></p></div><div class="career"><h3>UPSC Civil Services: Geography optional</h3><p>Mains optional papers and the geography part of General Studies.</p><p>Prepare: <a href="https://www.doorsteptutor.com/">Find on DoorstepTutor</a></p></div><div class="career"><h3>State SET / SLET Geography</h3><p>State-level Assistant Professor eligibility tests.</p><p>Prepare: <a href="https://www.doorsteptutor.com/">Find on DoorstepTutor</a></p></div><div class="career"><h3>PGT / TGT Geography</h3><p>KVS, NVS and state school teacher recruitment.</p><p>Prepare: <a href="https://www.doorsteptutor.com/">Find on DoorstepTutor</a></p></div></div><h3 class="grp">Allied and interdisciplinary</h3><div class="careers" style="margin-top:12px"><div class="career"><h3>CSIR NET Earth, Atmospheric, Ocean and Planetary Sciences</h3><p>JRF and lectureship for physical geography, geology, meteorology and oceanography.</p><p>Prepare: <a href="https://www.doorsteptutor.com/Exams/CSIR/Earth-Sciences/">DoorstepTutor course, notes and 1,881 PYQs</a></p></div><div class="career"><h3>UGC NET Environmental Science (89)</h3><p>For environmental geography and environment studies departments.</p><p>Prepare: <a href="https://www.doorsteptutor.com/Exams/UGC/">DoorstepTutor UGC NET subjects</a></p></div><div class="career"><h3>CUET PG Geology and Earth Sciences (SCQP14)</h3><p>Entrance to MSc geology and earth science programmes.</p><p>Prepare: <a href="https://www.doorsteptutor.com/Exams/CUET/PG">DoorstepTutor CUET PG subjects</a></p></div><div class="career"><h3>GATE: Geology and Geophysics, Geomatics Engineering</h3><p>MTech admission and PSU recruitment for geoscience and geospatial graduates.</p><p>Prepare: <a href="https://www.doorsteptutor.com/">Find on DoorstepTutor</a></p></div><div class="career"><h3>UPSC Combined Geo-Scientist</h3><p>Geological Survey of India and Central Ground Water Board posts.</p><p>Prepare: <a href="https://www.doorsteptutor.com/">Find on DoorstepTutor</a></p></div><div class="career"><h3>Indian Forest Service</h3><p>Geography and geology are both accepted optional subjects.</p><p>Prepare: <a href="https://www.doorsteptutor.com/">Find on DoorstepTutor</a></p></div></div></div>
+  <div id="tab-fell" hidden><h3 class="grp">In India</h3><div class="rows"><div class="row"><div class="when">Twice a year<small>June and December</small></div><div><h3><a href="https://ugcnet.nta.ac.in/">UGC NET Junior Research Fellowship</a></h3><p>The main PhD fellowship for geography. Awarded through the UGC NET, with an age limit for JRF.</p></div><span class="chip wait">Via NET</span></div><div class="row"><div class="when">Twice a year<small>with CSIR NET</small></div><div><h3>CSIR NET JRF (Earth Sciences)</h3><p>For physical geography, climate, hydrology and geoscience research in science departments and CSIR labs.</p></div><span class="chip wait">Via NET</span></div><div class="row"><div class="when">Annual call<small>watch ICSSR</small></div><div><h3><a href="https://icssr.org/">ICSSR Doctoral and Post-Doctoral Fellowships</a></h3><p>Social science funding. Human, urban, population and regional geography all qualify.</p></div><span class="chip wait">Watch</span></div><div class="row"><div class="when">Annual call<small></small></div><div><h3><a href="https://online-inspire.gov.in/">DST INSPIRE Fellowship</a></h3><p>PhD funding for top rankers in science master's degrees, including MSc geography and earth sciences.</p></div><span class="chip wait">Watch</span></div><div class="row"><div class="when">Two cycles<small>a year</small></div><div><h3><a href="https://www.pmrf.in/">Prime Minister's Research Fellowship</a></h3><p>For PhD in science and technology at IITs, IISc, IISERs and selected central universities. Suits GIS, climate and earth-system work.</p></div><span class="chip wait">Watch</span></div><div class="row"><div class="when">Via NET<small></small></div><div><h3>National Fellowships for SC, ST and OBC scholars</h3><p>Central government PhD fellowships awarded through NET merit lists.</p></div><span class="chip wait">Via NET</span></div><div class="row"><div class="when">Annual call<small>UGC</small></div><div><h3>Savitribai Jyotirao Phule Fellowship for Single Girl Child</h3><p>UGC fellowship for PhD scholars who are the only girl child of their parents.</p></div><span class="chip wait">Watch</span></div><div class="row"><div class="when">Rolling<small></small></div><div><h3>Project JRF and research assistant posts</h3><p>Funded projects in departments, IIRS, NRSC, IITM and state centres hire through short notices. Posted here as members report them.</p></div><span class="chip wait">Member posts</span></div></div><h3 class="grp">Abroad</h3><div class="rows"><div class="row"><div class="when">Jan–Mar 2027<small>application window</small></div><div><h3><a href="https://www.inlaksfoundation.org/">Inlaks Shivdasani Scholarships</a></h3><p>Master's and research degrees in the US, UK and Europe for Indian graduates.</p></div><span class="chip open">Opening soon</span></div><div class="row"><div class="when">January 2027<small>most programmes close</small></div><div><h3>Erasmus Mundus Joint Masters</h3><p>Fully funded two-year master's across two or three European universities. Several are in geospatial, environment and urban studies.</p></div><span class="chip open">Closing soon</span></div><div class="row"><div class="when">February 2027<small>next window opens</small></div><div><h3><a href="https://www.usief.org.in/">Fulbright-Nehru Master's Fellowships</a></h3><p>Master's study in the United States. Environmental and urban studies are regular fields.</p></div><span class="chip date">Opens soon</span></div><div class="row"><div class="when">Mid-2027<small>next call expected</small></div><div><h3><a href="https://www.usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-doctoral-research-fellowships">Fulbright-Nehru Doctoral Research Fellowships</a></h3><p>Six to nine months at a US university for scholars registered for a PhD in India.</p></div><span class="chip wait">Watch</span></div><div class="row"><div class="when">Through the year<small></small></div><div><h3><a href="https://www.daad.in/">DAAD scholarships, Germany</a></h3><p>A family of master's, PhD and short research-stay grants. Deadlines differ by programme.</p></div><span class="chip wait">Watch</span></div><div class="row"><div class="when">Aug–Oct 2027<small>next round expected</small></div><div><h3><a href="https://cscuk.fcdo.gov.uk/">Commonwealth Master's Scholarships, UK</a></h3><p>One-year taught master's. The 2027/28 round closed in October 2026.</p></div><span class="chip wait">Plan ahead</span></div><div class="row"><div class="when">Aug–Oct 2027<small>next round expected</small></div><div><h3><a href="https://www.chevening.org/">Chevening Scholarships, UK</a></h3><p>One-year master's for applicants with work experience. The 2027/28 round closed in October 2026.</p></div><span class="chip wait">Plan ahead</span></div><div class="row"><div class="when">Oct–Dec<small>each year</small></div><div><h3>University scholarships: Gates Cambridge, Rhodes, Clarendon</h3><p>Full funding tied to admission at Cambridge and Oxford. Geography is a strong department at both.</p></div><span class="chip wait">Plan ahead</span></div><div class="row"><div class="when">April–May<small>embassy route</small></div><div><h3>MEXT Scholarship, Japan</h3><p>Japanese government funding for research students, master's and PhD.</p></div><span class="chip wait">Watch</span></div><div class="row"><div class="when">Annual call<small></small></div><div><h3>National Overseas Scholarship</h3><p>Government of India funding for master's and PhD abroad for SC, denotified tribe and landless labourer families.</p></div><span class="chip wait">Watch</span></div></div><p class="note">Members outside India can post fellowships from their own countries. Dates can shift, so confirm on the funder's own page before applying.</p></div>
+  <p class="note">Last updated 24 December 2026. Many one-day "international conferences" on alert websites are paid events from commercial organisers. Confirm the host department or society before paying a fee.</p>
+</div></section>
+
+<style>
+.rhythm{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:36px}
+.rhythm div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:4px;align-content:start}
+.rhythm .day{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sea)}.rhythm p{font-size:.9rem;color:var(--muted)}
+.months{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:0;overflow-x:auto;border-top:3px solid var(--ink)}
+.month{padding:18px 16px 4px 0;border-right:1px dashed var(--line);margin-right:16px;display:grid;gap:8px;align-content:start;min-width:0}.month:last-child{border-right:0;margin-right:0}
+.month .m{font-weight:700;font-size:1.25rem}.month .theme{color:var(--sun);font-weight:600;font-style:italic}
+.month ul{margin:0;padding-left:1.1em;font-size:.9rem;color:var(--muted);display:grid;gap:5px}.month li b{color:var(--ink);font-weight:600}
+@media (max-width:860px){.rhythm{grid-template-columns:1fr 1fr}}
+</style>
+<section id="season"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Season 1 · January to May 2027</p><h2>A reason to come back every week</h2><p>Four small weekly habits, and one big moment each month. Dates are proposed.</p></div>
+  <div class="rhythm">
+    <div><span class="day">Monday</span><h3>Map Monday</h3><p>One unlabelled map or satellite image. Guess the place. Answer and winner on Tuesday.</p></div>
+    <div><span class="day">Wednesday</span><h3>Opportunity drop</h3><p>New conferences, posts and fellowships added to the board and emailed to members.</p></div>
+    <div><span class="day">Friday</span><h3>Field Friday</h3><p>One member's field photo with a 100-word explanation, featured on the home page.</p></div>
+    <div><span class="day">Sunday</span><h3>Chapter scores</h3><p>The leaderboard refreshes. Chapters see who climbed and why.</p></div>
+  </div>
+  <div class="months">
+    <div class="month"><span class="m">January</span><span class="theme">Founding month</span><ul><li><b>Chapter race:</b> first 25 campuses to reach 10 members are named Founding Chapters</li><li>Each chapter picks a student lead and a faculty mentor</li><li>First live Podium talk with Dr. Jain</li></ul></div>
+    <div class="month"><span class="m">February</span><span class="theme">Landform in My District</span><ul><li><b>Championship Round 1</b> opens: photo plus description</li><li>Entries pin to a live map of India</li><li>Abstract clinic before the 19 Feb conference deadline</li><li>2 Feb: World Wetlands Day photo call</li></ul></div>
+    <div class="month"><span class="m">March</span><span class="theme">Three-Minute Theory</span><ul><li><b>Championship Round 2:</b> video entries</li><li>Member voting week, one vote per member</li><li>22–23 Mar: Water Day and Meteorological Day quizzes</li></ul></div>
+    <div class="month"><span class="m">April</span><span class="theme">Research and careers</span><ul><li>Mentor hours: faculty take 20-minute calls with students</li><li>GIS mini-project: map one ward of your town</li><li>NET study circles form inside chapters</li><li>22 Apr: Earth Day chapter activity</li></ul></div>
+    <div class="month"><span class="m">May</span><span class="theme">Finale</span><ul><li><b>National finale</b> streamed live, top entries present</li><li>Awards for champion department, student lead, mentor</li><li>The Landform Atlas published with every entry credited</li><li>Season 2 and the next subject announced</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+#chapters{background:var(--navy);color:var(--on-navy)}#chapters .sec-head p{color:var(--on-navy-muted)}#chapters .eyebrow{color:var(--sun-fill)}
+.lb-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:start}
+.lb{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.lb li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 2.5rem;gap:10px;align-items:center;font-size:.95rem}
+.lb .rank{color:var(--on-navy-muted);font-variant-numeric:tabular-nums}.lb .cnt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.lb .bar{position:relative;background:#ffffff14;border-radius:6px;padding:6px 10px;overflow:hidden}
+.lb .bar::before{content:"";position:absolute;inset:0;width:var(--w);background:#3fae8c;opacity:.55;border-radius:6px}
+.lb .bar span{position:relative}.lb li.you .bar::before{background:var(--sun-fill);opacity:.75}.lb li.you .bar span{color:#1b1300;font-weight:700}
+.how{background:#ffffff0f;border-radius:12px;padding:20px;display:grid;gap:10px}.how h3{font-size:1.1rem}.how ul{margin:0;padding-left:1.1em;color:var(--on-navy-muted);font-size:.92rem;display:grid;gap:6px}.how b{color:var(--on-navy)}
+#chapters .sample{color:var(--on-navy-muted);border-color:#ffffff33}
+@media (max-width:860px){.lb-grid{grid-template-columns:1fr}}
+</style>
+<section id="chapters"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Campus chapters</p><h2>Your department, among geographers everywhere</h2><p>Everyone who types the same campus lands in the same chapter, whatever spelling they use. <span class="sample">member counts are sample data</span></p></div>
+  <div class="lb-grid">
+    <ol class="lb" id="leaderboard"></ol>
+    <div class="how"><h3>How a chapter earns points</h3><ul><li><b>1 point</b> for each verified member</li><li><b>5 points</b> for each Championship entry</li><li><b>3 points</b> for a posted opportunity that checks out</li><li><b>10 points</b> when a faculty mentor joins</li><li><b>2 points</b> for each Map Monday win</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.rounds{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.round{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:10px;align-content:start}
+.round .tag{font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--sea);text-transform:uppercase}.round h3{font-size:1.45rem;font-style:italic;font-weight:600}.round p{color:var(--muted)}
+.round dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 0;font-size:.92rem}.round dt{font-weight:700}.round dd{margin:0;color:var(--muted)}
+.podium{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:18px;background:var(--sea-soft);border-radius:14px;padding:22px}
+.mono{width:72px;height:72px;border-radius:50%;background:var(--sea);color:var(--card);display:grid;place-items:center;font-size:1.6rem;font-weight:700}
+@media (max-width:760px){.rounds{grid-template-columns:1fr}}
+</style>
+<section id="championship"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">First event</p><h2>National Inter-Department Geography Championship</h2><p>Two rounds that reward going outside and thinking aloud. Neither can be handed to a chatbot.</p></div>
+  <div class="rounds">
+    <div class="round"><span class="tag">Round 1 · February</span><h3>Landform in My District</h3><p>Photograph a landform within your own district and explain how it formed, in your own words.</p><dl><dt>Submit</dt><dd>One original photo with location, plus 300 words</dd><dt>Judged on</dt><dd>Field observation, process explanation, originality</dd><dt>Builds</dt><dd>A national Landform Atlas, district by district</dd></dl></div>
+    <div class="round"><span class="tag">Round 2 · March</span><h3>Three-Minute Theory</h3><p>Explain one geographical theory on camera in three minutes, as if to a first-year class.</p><dl><dt>Submit</dt><dd>One unedited video, face visible, no slides read aloud</dd><dt>Judged on</dt><dd>Clarity, a local example, confidence</dd><dt>Builds</dt><dd>A free video library taught by students</dd></dl></div>
+  </div>
+
+  <style>
+  .invite{display:grid;grid-template-columns:1fr auto;gap:16px 28px;align-items:center;background:var(--navy);color:var(--on-navy);border-radius:14px;padding:26px;margin-top:18px}
+  .invite p{color:var(--on-navy-muted);max-width:40rem}.invite h3{font-size:1.35rem;margin-bottom:6px}
+  .wall-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:44px 0 16px}.wall-head h3{font-size:1.4rem}
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .dept{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start}
+  .dept.you{border-color:var(--sun-fill);box-shadow:0 0 0 2px var(--sun-fill)}
+  .dept header{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+  .crest{width:52px;height:52px}.dept h4{margin:0;font-size:1.02rem;line-height:1.2}.dept header small{color:var(--muted)}
+  .people{display:grid;gap:6px}.people .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .names{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+  .names li{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;border-radius:999px;padding:.15em .7em .15em .35em;background:var(--sea-soft)}
+  .names li.fac{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sun-fill);font-weight:600}
+  .names li.me{background:var(--sun-fill);color:#1b1300;font-weight:700}
+  .names svg{width:16px;height:16px;flex:none}.names li.more{background:none;color:var(--muted);padding-left:.2em}
+  .ticker{display:flex;gap:10px;align-items:center;background:var(--sea-soft);border-radius:999px;padding:6px 16px 6px 6px;font-size:.92rem;margin-bottom:22px;width:fit-content;max-width:100%}
+  .ticker .live{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:var(--on-navy);border-radius:999px;padding:.2em .8em;font-size:.75rem;font-weight:700;letter-spacing:.08em}
+  .ticker .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun-fill);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.25;transform:scale(.7)}}@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}}@keyframes rise{from{transform:translateY(8px);opacity:.4}}
+  #tickText{animation:rise .5s}
+  .stage{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;max-width:760px;margin:0 auto 34px}
+  .step{display:grid;justify-items:center;gap:8px;text-align:center;min-width:0}.step b{font-size:.95rem;line-height:1.2}.step small{color:var(--muted)}
+  .step .block{width:100%;background:var(--navy);color:var(--on-navy);border-radius:10px 10px 0 0;display:grid;place-items:center;font-size:2.2rem;font-weight:700;height:74px}
+  .step.p1 .block{height:140px;color:var(--sun-fill);background:linear-gradient(var(--navy-2),var(--navy))}.step.p2 .block{height:104px}
+  .av{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;font-size:.85rem;font-weight:700;color:#fff;background:hsl(var(--h) 42% 36%);border:2px solid var(--card);object-fit:cover;flex:none;transition:transform .15s}
+  .av.fac{box-shadow:0 0 0 2.5px var(--sun-fill)}.av.me{animation:pop .6s}.av.sm{width:30px;height:30px;font-size:.65rem}
+  .stack{display:flex;justify-content:center;padding-left:8px}.stack .av{margin-left:-8px}
+  .faces{display:flex;flex-wrap:wrap;gap:10px 6px;list-style:none;margin:0;padding:0}
+  .faces li{display:grid;justify-items:center;gap:3px;width:62px;font-size:.72rem;line-height:1.2;text-align:center;color:var(--muted)}
+  .faces li:hover .av{transform:translateY(-3px) scale(1.08)}.faces li.you{color:var(--ink);font-weight:700}
+  .faces .badge{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sun);font-weight:700}
+  .faces .plus .av{background:transparent;color:var(--muted);border:1.5px dashed var(--line)}
+  .wall-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .wall-tools button{font:.9rem var(--font);padding:.35em .9em;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .wall-tools button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .wall-tools input{font:.95rem var(--font);padding:.4em .9em;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);margin-left:auto;min-width:0;width:15rem;max-width:100%}
+  .dept{transition:transform .15s,box-shadow .15s}.dept:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0002}
+  .empty{color:var(--muted);font-style:italic}
+  .partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .slot{border:1.5px dashed var(--line);border-radius:10px;padding:18px;display:grid;gap:4px;color:var(--muted);font-size:.9rem}.slot b{color:var(--ink);font-size:1rem}
+  @media (max-width:700px){.invite{grid-template-columns:1fr}}
+  </style>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-fac" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5zM5 12.3V16c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.7l-7 3.5z"/></symbol><symbol id="i-stu" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path fill="currentColor" d="M3.5 21c0-4.4 3.8-7.5 8.5-7.5s8.5 3.1 8.5 7.5z"/></symbol></svg>
+  <div class="invite"><div><h3>An open invitation to every geography department, in India and abroad</h3><p>University departments, colleges and allied centres are all invited. Register your department, name one faculty mentor, and your students can enter both rounds. No fee.</p></div>
+    <div style="display:grid;gap:8px"><a class="btn" href="#join">Register your department</a><button class="btn ghost" type="button" id="copyInvite">Copy invite for your HoD</button></div></div>
+  <div class="wall-head"><h3>The Podium: participating departments</h3><span class="sample">sample names until registration opens</span></div>
+  <div class="ticker" aria-live="polite"><span class="live">LIVE</span><span id="tickText"></span></div>
+  <div class="stage" id="stage"></div>
+  <div class="wall-tools"><span id="wallFilters" style="display:contents"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="india">India</button><button type="button" aria-pressed="false" data-f="world">World</button><button type="button" aria-pressed="false" data-f="mentor">Two or more mentors</button></span><input type="text" id="wallSearch" placeholder="Find a department" aria-label="Find a department"></div>
+  <div class="wall" id="wall"></div>
+  <div class="podium"><div class="mono" aria-hidden="true">MJ</div><div><h3>Dr. Manishika Jain</h3><p style="color:var(--muted)">Founder, School to Campus. Hosts the monthly Podium talk and chairs the Championship jury.</p></div></div>
+</div></section>
+
+<style>
+.faq{display:grid;gap:8px;max-width:48rem}.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.faq summary{font-weight:600;cursor:pointer}.faq p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.close{background:var(--navy);color:var(--on-navy);padding:56px 0}.close .wrap{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}.close h2{font-size:1.8rem}
+footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
+</style>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Questions, answered</h2></div>
+  <div class="faq">
+    <details><summary>Who can join?</summary><p>Anyone studying or teaching geography, from school to post-doctoral research, in India or anywhere in the world. It is free.</p></details>
+    <details><summary>My campus is not in the list. What happens?</summary><p>You start its chapter and become its founding member. We verify the name and merge any other spellings into it.</p></details>
+    <details><summary>What is shown publicly?</summary><p>Only your name, designation, campus and photo, and only if you tick the consent box. Email and phone are never shown.</p></details>
+    <details><summary>Will other subjects come?</summary><p>Yes. Each subject gets its own address under schooltocampus.com after geography's first season.</p></details>
+  </div>
+</div></section>
+<section id="partners" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">For organisations</p><h2>Showcase to India's geographers</h2><p>Partner spaces open once Season 1 has shown what the community looks like. Each is labelled as a partner and chosen for usefulness to members.</p></div>
+  <div class="partners">
+    <div class="slot"><b>Championship prize partner</b>Name on the finale, prizes and certificates.</div>
+    <div class="slot"><b>GIS and remote sensing tools</b>Software, drones, survey instruments. Student licences and demos.</div>
+    <div class="slot"><b>Recruiters</b>Featured vacancies on the Wednesday board for mapping, planning and environment firms.</div>
+    <div class="slot"><b>Publishers and programmes</b>Books, journals, master's and PhD programmes.</div>
+  </div>
+</div></section>
+<div class="close"><div class="wrap"><h2>Your chapter is waiting for you.</h2><a class="btn" href="#join">Find your campus</a></div></div>
+<footer><div class="wrap">School to Campus · geography.schooltocampus.com · An Examrace initiative. Homepage concept with sample chapter data.</div></footer>
+
+<script>
+// ---------- Campus directory: canonical name, city, extra aliases, sample member count ----------
+const UNIS=[
+["Jawaharlal Nehru University","New Delhi",["jnu","csrd"],14],["University of Delhi","Delhi",["du","delhi university","delhi school of economics","dse"],22],
+["Banaras Hindu University","Varanasi",["bhu","kashi hindu vishwavidyalaya"],19],["Aligarh Muslim University","Aligarh",["amu"],16],
+["Jamia Millia Islamia","New Delhi",["jmi","jamia"],9],["University of Allahabad","Prayagraj",["au","allahabad university","prayagraj university"],12],
+["University of Calcutta","Kolkata",["cu","calcutta university","kolkata university"],11],["University of Mumbai","Mumbai",["mu","mumbai university","bombay university"],7],
+["Savitribai Phule Pune University","Pune",["sppu","pune university","university of pune","uop"],13],["University of Madras","Chennai",["madras university","unom"],6],
+["Panjab University","Chandigarh",["pu","punjab university chandigarh"],10],["University of Rajasthan","Jaipur",["uor","rajasthan university","ru jaipur"],15],
+["Mohanlal Sukhadia University","Udaipur",["mlsu","sukhadia university"],8],["Gauhati University","Guwahati",["gu","guwahati university"],9],
+["North-Eastern Hill University","Shillong",["nehu"],7],["University of Kashmir","Srinagar",["ku","kashmir university"],8],
+["Kumaun University","Nainital",["ku","kumaon university"],5],["Hemvati Nandan Bahuguna Garhwal University","Srinagar Garhwal",["hnbgu","garhwal university","hnb garhwal"],6],
+["Patna University","Patna",["pu"],7],["Utkal University","Bhubaneswar",["uu"],6],["Osmania University","Hyderabad",["ou"],8],
+["University of Mysore","Mysuru",["uom","mysore university"],5],["Bangalore University","Bengaluru",["bu","bengaluru university"],4],
+["University of Kerala","Thiruvananthapuram",["kerala university"],4],["Visva-Bharati","Santiniketan",["visva bharati university","vb","santiniketan"],6],
+["University of Burdwan","Bardhaman",["bu","burdwan university"],7],["Kurukshetra University","Kurukshetra",["kuk","ku"],9],
+["Maharshi Dayanand University","Rohtak",["mdu"],8],["Punjabi University","Patiala",["pup","pu patiala"],5],
+["Dr. Harisingh Gour Vishwavidyalaya","Sagar",["dhsgsu","sagar university","dr hari singh gour university"],4],["University of Lucknow","Lucknow",["lu","lucknow university"],10],
+["Deen Dayal Upadhyaya Gorakhpur University","Gorakhpur",["ddu","ddugu","gorakhpur university"],6],["Central University of Haryana","Mahendergarh",["cuh"],5],
+["Presidency University","Kolkata",["pu","presidency college"],6],["Indian Institute of Remote Sensing","Dehradun",["iirs"],7],
+["Shivaji University","Kolhapur",["suk"],5],["Maharaja Sayajirao University of Baroda","Vadodara",["msu","msu baroda","baroda university"],5],
+["Gujarat University","Ahmedabad",["gu"],4],["University of Oxford","United Kingdom",["oxford","oxford university"],3],["University of Cambridge","United Kingdom",["cambridge","cambridge university"],2],["University College London","United Kingdom",["ucl"],2],["National University of Singapore","Singapore",["nus"],3],["Tribhuvan University","Kathmandu, Nepal",["tu"],4],["University of Dhaka","Bangladesh",["du","dhaka university"],3],["University of Colombo","Sri Lanka",["colombo university"],2],["Clark University","Worcester, USA",["clark"],1],["University of Tokyo","Japan",["utokyo","tokyo university"],1],["Ranchi University","Ranchi",["ru"],5],["Bharathidasan University","Tiruchirappalli",["bdu"],4]
+].map(([n,c,a,m],i)=>({id:i,n,c,m,keys:null,a}));
+const STOP=new Set(["of","the","and","for","dr"]);
+const norm=s=>s.toLowerCase().replace(/&/g," and ").replace(/\buniv\b\.?/g,"university").replace(/\bvishwavidyalaya\b/g,"university").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const acro=s=>norm(s).split(" ").filter(w=>!STOP.has(w)).map(w=>w[0]).join("");
+UNIS.forEach(u=>{u.nn=norm(u.n);u.keys=new Set([u.nn,acro(u.n),norm(u.n+" "+u.c),...u.a.map(norm)])});
+function lev(a,b){if(Math.abs(a.length-b.length)>3)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+// Returns campuses ranked by how well they match what was typed
+function resolve(q){const s=norm(q);if(s.length<2)return[];const noSpace=s.replace(/ /g,"");const words=s.split(" ").filter(w=>!STOP.has(w)&&w!=="university");
+  return UNIS.map(u=>{let sc=0;
+    if(u.keys.has(s)||u.keys.has(noSpace))sc=100;
+    else if(u.nn.startsWith(s)||[...u.keys].some(k=>k.length>3&&k.startsWith(s)))sc=80;
+    else if(s.length>3&&(u.nn.includes(s)||norm(u.c).startsWith(s)))sc=65;
+    else{const hit=words.filter(w=>w.length>2&&(u.nn.split(" ").some(x=>x.startsWith(w)||(w.length>4&&lev(x,w)<=1))||norm(u.c)===w)).length;
+      if(words.length&&hit)sc=30+40*hit/words.length;
+      else if(s.length>5&&[...u.keys].some(k=>lev(k,s)<=2))sc=55}
+    return{u,sc}}).filter(x=>x.sc>=45).sort((a,b)=>b.sc-a.sc||b.u.m-a.u.m).slice(0,4)}
+
+const $=id=>document.getElementById(id);let picked=null,role="UG / PG student",joined=null;
+$("statCampus").textContent=UNIS.length;
+function showMatches(){const q=$("uniInput").value,r=resolve(q),ul=$("matches");ul.innerHTML="";
+  const exact=r.filter(x=>x.sc===100);
+  $("findHint").textContent=!q.trim()?"Type a short name or the full name. We place you with everyone from the same campus.":exact.length>1?`${exact.length} campuses use "${q.trim().toUpperCase()}". Which one is yours?`:exact.length===1?"Found your campus.":r.length?"Did you mean one of these?":"We do not have this campus yet.";
+  r.forEach(({u})=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";
+    b.innerHTML=`<span><b></b>, <i></i></span><small>${u.m} member${u.m===1?"":"s"}</small>`;b.querySelector("b").textContent=u.n;b.querySelector("i").textContent=u.c;
+    b.onclick=()=>pick(u);li.append(b);ul.append(li)});
+  if(norm(q).length>=4&&!exact.length){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="new";
+    b.innerHTML="<span>Start a new chapter for <b></b></span><small>be the founder</small>";b.querySelector("b").textContent=q.trim();
+    b.onclick=()=>{const u={id:UNIS.length,n:q.trim(),c:"new chapter",m:0,nn:norm(q),keys:new Set([norm(q),acro(q)]),a:[],isNew:true};UNIS.push(u);pick(u)};li.append(b);ul.append(li)}}
+function pick(u){picked=u;$("stepFind").hidden=true;$("stepForm").hidden=false;$("pickedName").textContent=u.n;
+  $("pickedMeta").textContent=u.isNew?"New chapter. You will be its founding member.":`${u.c} chapter · ${u.m} geographers already here`;$("fullName").focus()}
+$("uniInput").addEventListener("input",showMatches);
+$("uniInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const r=resolve($("uniInput").value);if(r.length===1||(r[0]&&r[0].sc===100&&(!r[1]||r[1].sc<100)))pick(r[0].u)}});
+$("changeUni").onclick=()=>{picked=null;$("stepForm").hidden=true;$("stepFind").hidden=false;$("uniInput").focus()};
+$("roles").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.textContent;[...$("roles").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("facultyRow").hidden=role!=="Faculty"};
+$("join").addEventListener("submit",e=>{e.preventDefault();if(!picked)return;const err=$("formErr"),nm=$("fullName").value.trim(),em=$("email").value.trim();
+  const msg=!nm?"Enter your name.":!/^\S+@\S+\.\S+$/.test(em)?"Enter a valid email address.":role==="Faculty"&&(!$("dept").value.trim()||!$("post").value.trim())?"Faculty members: add your department and post.":"";
+  err.hidden=!msg;err.textContent=msg;if(msg)return;
+  picked.m++;joined=picked;if(picked.isNew){picked.fac=[];picked.stu=[]}(role==="Faculty"?picked.fac:picked.stu).unshift({name:nm,me:true,photo:myPhoto});$("stepForm").hidden=true;$("stepDone").hidden=false;
+  $("doneMsg").textContent=picked.m===1?`${nm}, you founded the ${picked.n} chapter. You are member 1.`:`${nm}, you are member ${picked.m} of the ${picked.n} chapter.`;
+  e.target.reset();renderBoard();renderWall();tick(`${nm} just joined ${picked.n}`);myPhoto=null});
+
+// ---------- Leaderboard ----------
+function renderBoard(){const top=[...UNIS].sort((a,b)=>b.m-a.m).slice(0,10);if(joined&&!top.includes(joined))top[9]=joined;const max=top[0].m,ol=$("leaderboard");ol.innerHTML="";
+  top.forEach(u=>{const rank=[...UNIS].sort((a,b)=>b.m-a.m).indexOf(u)+1,li=document.createElement("li");if(u===joined)li.className="you";
+    li.innerHTML=`<span class="rank">${rank}</span><div class="bar" style="--w:${Math.max(6,u.m/max*100)}%"><span></span></div><span class="cnt">${u.m}</span>`;
+    li.querySelector(".bar span").textContent=u.n+(u===joined?" · your chapter":"");ol.append(li)})}
+renderBoard();
+
+
+// ---------- Participating departments wall (sample names) ----------
+const STU=["Aarav S.","Diya M.","Kabir R.","Ananya P.","Rohan T.","Sneha K.","Imran H.","Tenzin L.","Pooja N.","Arjun V.","Fatima Z.","Gurpreet B.","Nandini G.","Joseph M."],FAC=["Dr. Meera K.","Prof. Suresh I.","Dr. Lalitha R.","Dr. Farhan A.","Dr. Rina D.","Prof. Anil B."];
+UNIS.forEach(u=>{u.fac=[FAC[u.id%6]].concat(u.m>12?[FAC[(u.id+3)%6]]:[]);u.stu=[0,1,2,3,4,5].slice(0,Math.max(1,Math.min(6,u.m-u.fac.length))).map(k=>STU[(u.id*3+k*5)%14])});
+function crest(u){const hue=(u.id*47)%360,a=(acro(u.n).slice(0,4)||"?").toUpperCase();
+  return `<svg class="crest" viewBox="0 0 52 52" role="img" aria-label="${a} emblem"><path d="M26 2 48 9v18c0 12-9 19-22 23C13 46 4 39 4 27V9z" fill="hsl(${hue} 55% 34%)"/><path d="M10 30q8-7 16 0t16 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><path d="M10 36q8-7 16 0t16 0" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/><text x="26" y="24" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="${a.length>3?11:14}" fill="#fff">${a}</text></svg>`}
+const ABROAD=/United Kingdom|Singapore|Nepal|Bangladesh|Sri Lanka|USA|Japan/;
+const nameOf=n=>n.name||n,hash=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+function av(n,t,cls=""){const nm=nameOf(n);let e;
+  if(n.photo){e=document.createElement("img");e.src=n.photo;e.alt=""}
+  else{e=document.createElement("span");e.textContent=nm.replace(/^(Dr|Prof)\.?\s+/,"").split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();e.style.setProperty("--h",hash(nm))}
+  e.className="av "+(t==="fac"?"fac ":"")+(n.me?"me ":"")+cls;e.title=nm;return e}
+let wallF="all";
+function renderStage(){const top=[...UNIS].sort((a,b)=>b.m-a.m).slice(0,3),st=$("stage");st.innerHTML="";
+  [[1,"p2"],[0,"p1"],[2,"p3"]].forEach(([i,c])=>{const u=top[i],d=document.createElement("div");d.className="step "+c;
+    d.innerHTML=`${crest(u)}<b></b><small>${u.m} members</small><div class="stack"></div><div class="block">${i+1}</div>`;d.querySelector("b").textContent=u.n;
+    const s2=d.querySelector(".stack");u.fac.slice(0,1).forEach(n=>s2.append(av(n,"fac","sm")));u.stu.slice(0,4).forEach(n=>s2.append(av(n,"stu","sm")));st.append(d)})}
+function renderWall(){renderStage();const q=norm($("wallSearch").value);
+  let list=[...UNIS].sort((a,b)=>b.m-a.m).filter(u=>wallF==="india"?!ABROAD.test(u.c):wallF==="world"?ABROAD.test(u.c):wallF==="mentor"?u.fac.length>1:true);
+  if(q){const hit=new Set(resolve(q).map(x=>x.u));list=list.filter(u=>hit.has(u)||u.nn.includes(q)||norm(u.c).includes(q))}
+  list=list.slice(0,9);if(joined&&!q&&wallF==="all"){list=list.filter(u=>u!==joined).slice(0,8);list.unshift(joined)}
+  const w=$("wall");w.innerHTML="";if(!list.length){w.innerHTML='<p class="empty">No department matches yet. Be the first to register it.</p>';return}
+  list.forEach(u=>{const d=document.createElement("article");d.className="dept"+(u===joined?" you":"");
+    d.innerHTML=`<header>${crest(u)}<div><h4></h4><small></small></div></header><ul class="faces"></ul>`;
+    d.querySelector("h4").textContent=u.n;d.querySelector("small").textContent=`${u.c} · ${u.m} member${u.m===1?"":"s"}`;
+    const f=d.querySelector(".faces"),face=(n,t)=>{const li=document.createElement("li");if(n.me)li.className="you";li.append(av(n,t));
+      const sp=document.createElement("span");sp.textContent=nameOf(n);li.append(sp);if(t==="fac"){const b=document.createElement("span");b.className="badge";b.textContent="Mentor";li.append(b)}f.append(li)};
+    u.fac.forEach(n=>face(n,"fac"));u.stu.slice(0,u.fac.length>1?5:6).forEach(n=>face(n,"stu"));
+    const rest=u.m-u.fac.length-Math.min(u.stu.length,u.fac.length>1?5:6);
+    if(rest>0){const li=document.createElement("li");li.className="plus";li.innerHTML=`<span class="av">+${rest}</span><span>more</span>`;f.append(li)}
+    if(!u.fac.length){const li=document.createElement("li");li.className="plus";li.innerHTML='<span class="av">?</span><span>Mentor seat open</span>';f.append(li)}
+    w.append(d)})}
+$("wallFilters").onclick=e=>{const b=e.target.closest("button");if(!b)return;wallF=b.dataset.f;[...$("wallFilters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderWall()};
+$("wallSearch").addEventListener("input",renderWall);
+renderWall();
+// ---------- Live ticker (sample activity) ----------
+const TICKS=UNIS.slice(0,14).map((u,i)=>[`${u.stu[i%4]} joined ${u.n}`,`${u.n} entered Landform in My District`,`${u.fac[0]} became mentor at ${u.n}`,`${u.stu[(i+1)%4]} won Map Monday for ${u.n}`][i%4]);let tk=0;
+function tick(msg){const t=$("tickText"),n=t.cloneNode();n.textContent=msg||TICKS[tk++%TICKS.length];t.replaceWith(n)}
+tick();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(tick,3500);
+// photo -> small round icon, kept in the browser only
+let myPhoto=null;$("photo").addEventListener("change",e=>{const f=e.target.files[0];myPhoto=null;if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=128;const m=Math.min(img.width,img.height);
+  c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,128,128);myPhoto=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)});
+$("copyInvite").onclick=async e=>{const t="Respected Sir/Madam,\n\nOur department is invited to the National Inter-Department Geography Championship on School to Campus, an Examrace initiative led by Dr. Manishika Jain. There are two rounds: Landform in My District (photo and description) and Three-Minute Theory (video). Participation is free. The department needs one faculty mentor to register.\n\nRegister: https://geography.schooltocampus.com\n\nWith regards";
+  try{await navigator.clipboard.writeText(t);e.target.textContent="Invite copied"}catch{e.target.textContent="Copy not allowed here"}};
+
+// ---------- Persona paths ----------
+const PATHS={"School student":[["Join your school's chapter","See what geography looks like after class 12."],["Play Map Monday","A weekly map puzzle that beats any textbook."],["Enter Landform in My District","School entries are judged in their own category."]],
+"UG / PG student":[["Join your campus chapter","Find seniors and faculty from your own department."],["Enter both Championship rounds","Certificates and a public profile for your CV."],["Follow the opportunity board","Conferences, internships and project posts every Wednesday."]],
+"NET / JRF aspirant":[["Join a study circle","Small groups inside each chapter, paired by paper."],["Teach to learn","Three-Minute Theory is the fastest revision there is."],["Track exam notices","Get the notification the day it is published."]],
+"Research scholar":[["List your research area","Be found by scholars working on the same region or method."],["Use the abstract clinic","Peer review before each conference deadline."],["Mentor a chapter","Leadership experience that selection committees notice."]],
+"Faculty":[["Claim your department's chapter","Verified faculty appear first on the Podium."],["Post openings and calls","Reach students in every department at once."],["Join the jury","Judge Championship entries and host a Podium talk."]]};
+const pills=$("personaPills");Object.keys(PATHS).forEach((k,i)=>{const b=document.createElement("button");b.role="tab";b.textContent=k;b.setAttribute("aria-selected",i===1);b.onclick=()=>showPath(k);pills.append(b)});
+function showPath(k){[...pills.children].forEach(b=>b.setAttribute("aria-selected",b.textContent===k));$("personaSteps").innerHTML=PATHS[k].map((s,i)=>`<div><span class="n">STEP ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}
+showPath("UG / PG student");
+
+// ---------- Board tabs and deadline countdown ----------
+$("boardTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("boardTabs").children].forEach(x=>{x.setAttribute("aria-selected",x===b);$("tab-"+x.dataset.tab).hidden=x!==b})};
+(function(){const d=Math.ceil((new Date(2027,1,19)-new Date())/864e5);
+  if(d>=0){$("daysLeft").textContent=d;$("nextText").textContent=`day${d===1?"":"s"} to the next deadline: RGS-IBG conference abstracts, 19 February 2027`}
+  else{$("daysLeft").textContent="5–8 Jul";$("nextText").textContent="Next on the calendar: IGU Thematic Conference, Paris"}})();
+
+// ---------- Hero contour lines ----------
+(function(){const c=$("contours"),x=c.getContext("2d");function draw(){const w=c.width=c.offsetWidth,h=c.height=c.offsetHeight;x.clearRect(0,0,w,h);x.lineWidth=1;
+  [[.78*w,.25*h,7],[.12*w,.85*h,6],[.5*w,1.05*h,5]].forEach(([cx,cy,n],p)=>{for(let i=1;i<=n;i++){x.beginPath();x.strokeStyle=i%3===0?"rgba(242,177,52,.55)":"rgba(160,215,190,.35)";
+    for(let t=0;t<=6.3;t+=.05){const r=i*38*(1+.18*Math.sin(3*t+p*2+i*.3)+.1*Math.cos(5*t-p+i*.5));const px=cx+r*Math.cos(t)*1.25,py=cy+r*Math.sin(t);t?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.stroke()}})}
+  draw();addEventListener("resize",draw)})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
