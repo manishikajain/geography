@@ -83,6 +83,8 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 .diff{display:grid;gap:8px;max-width:34rem;margin-top:6px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}.diff ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.diff li{color:var(--on-navy-muted);font-size:.95rem;padding-left:16px;position:relative}.diff li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--sun-fill);transform:rotate(45deg)}.diff b{color:#fff}
 .weekly{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:.85rem;color:var(--on-navy-muted)}.weekly a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.2em .75em}.weekly a:hover{border-color:var(--sun-fill)}.weekly b{color:var(--sun-fill)}
 .why{display:grid;gap:12px;max-width:36rem;margin-top:4px}
+.join{position:relative}.join .jump{position:absolute;top:0;left:0;width:1px;height:1px}
+#join,.join .jump{scroll-margin-top:var(--navh,140px)}
 .joinas{display:flex;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:4px}
 .joinas button{flex:1;font:600 .95rem var(--font);padding:.55em .8em;border-radius:9px;border:0;background:transparent;color:var(--on-navy);cursor:pointer;line-height:1.25}
 .joinas button small{display:block;font-weight:400;font-size:.78rem;opacity:.8}
@@ -134,7 +136,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
     </div>
 
     <div class="right-col">
-    <form class="join" id="join" novalidate>
+    <form class="join" id="join" novalidate><span class="jump" id="join-student"></span><span class="jump" id="join-faculty"></span>
       <div><div class="steps2" aria-hidden="true"><i class="on"></i><i id="step2bar"></i></div><p class="eyebrow" id="joinStep">Step 1 of 2 · Join in under a minute</p><h2 id="joinTitle">Which campus are you from?</h2></div>
       <div id="stepFind" style="display:grid;gap:8px">
         <div class="joinas" role="group" aria-label="I am joining as" id="joinAs"><button type="button" aria-pressed="true" data-as="s">I am a student<small>School, UG, PG or research</small></button><button type="button" aria-pressed="false" data-as="f">I am a teacher<small>Faculty or HoD, register your department</small></button></div>
@@ -707,8 +709,9 @@ function setJoinAs(k){paintJoinAs(k);const want=k==="f"?"Faculty":"UG / PG stude
   const wb=document.querySelector('#whyBox .why-tabs button[data-w="'+k+'"]');if(wb&&wb.getAttribute("aria-selected")!=="true")wb.click()}
 $("joinAs").onclick=e=>{const b=e.target.closest("button");if(b)setJoinAs(b.dataset.as)};
 function joinFromLink(){const h=location.hash.toLowerCase(),q=new URLSearchParams(location.search).get("join");const k=(h==="#join-faculty"||h==="#faculty"||q==="faculty"||q==="teacher")?"f":(h==="#join-student"||q==="student")?"s":null;
-  if(!k)return;setJoinAs(k);const go=()=>{const j=$("join"),h=document.querySelector("header.nav");j.style.scrollMarginTop=((h?h.getBoundingClientRect().height:0)+16)+"px";j.scrollIntoView({block:"start"})};setTimeout(go,400);setTimeout(go,1500)}
+  if(!k)return;setJoinAs(k);}
 window.addEventListener("hashchange",joinFromLink);
+function setNavH(){const h=document.querySelector("header.nav");if(h)document.documentElement.style.setProperty("--navh",(h.getBoundingClientRect().height+14)+"px")}setNavH();addEventListener("resize",setNavH);
 $("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)return;const err=$("formErr"),nm=$("fullName").value.trim(),em=$("email").value.trim(),fac=role==="Faculty";
   const msg=!nm?"Enter your name.":!/^\S+@\S+\.\S+$/.test(em)?"Enter a valid email address.":fac&&(!$("dept").value.trim()||!$("post").value.trim())?"Faculty members: add your department and post.":"";
   err.hidden=!msg;err.textContent=msg;if(msg)return;
