@@ -493,7 +493,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 <script>
 (function(){const t=document.getElementById("vidTabs"),box=document.getElementById("vidBox"),more=document.getElementById("vidMore");let cur=t.querySelector("button");
 function poster(){box.innerHTML='<button type="button" class="poster" id="vidPlay"><span class="play" aria-hidden="true">&#9654;</span><span></span><small>Plays here from YouTube</small></button>';box.querySelector("span:not(.play)").textContent=cur.textContent;box.firstChild.onclick=play;}
-function play(){box.innerHTML='<iframe loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';box.firstChild.title=cur.textContent+" videos";box.firstChild.src="https://www.youtube-nocookie.com/embed/videoseries?list="+cur.dataset.list+"&autoplay=1&rel=0";}
+function play(){box.innerHTML='<iframe loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';box.firstChild.title=cur.textContent+" videos";box.firstChild.src="https://www.youtube.com/embed/videoseries?list="+cur.dataset.list+"&autoplay=1&rel=0";}
 function pick(b){t.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));cur=b;more.href="https://www.youtube.com/playlist?list="+b.dataset.list;poster();}
 t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
 </script>
