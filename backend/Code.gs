@@ -117,10 +117,11 @@ function doGet() {
   if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
 
   const rows = readResponses();
-  const counts = {};
+  const counts = {}, fcounts = {};
   const members = [];
   rows.forEach(r => {
     counts[r.uni] = (counts[r.uni] || 0) + 1;
+    if (r.role === 'Faculty') fcounts[r.uni] = (fcounts[r.uni] || 0) + 1;
   });
   const act = activity();
   rows.forEach(r => {
@@ -131,7 +132,7 @@ function doGet() {
   const f = pod.getRange(2, 1, 1, 4).getValues()[0];
   const founder = {n: f[0], d: f[1], u: f[2], p: imgLink(f[3])};
 
-  const json = JSON.stringify({ok: true, total: rows.length, counts: counts, members: members, founder: founder, posts: approvedPosts(), votes: voteCounts(), mapWinners: mapWinners()});
+  const json = JSON.stringify({ok: true, total: rows.length, counts: counts, fcounts: fcounts, members: members, founder: founder, posts: approvedPosts(), votes: voteCounts(), mapWinners: mapWinners()});
   cache.put('pub', json, 60);
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }

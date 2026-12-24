@@ -166,7 +166,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
         <div><label for="phone">Phone (optional, never shown)</label><input type="text" id="phone" autocomplete="tel" inputmode="tel"></div>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
         <div><label for="photo">Photo (optional)</label><input type="file" id="photo" accept="image/*" style="font:.9rem var(--font);max-width:100%"><p class="hint">Becomes your round icon on the Podium.</p></div>
-        <label class="check" for="consent"><input type="checkbox" id="consent"> <span>Show my name, designation and campus on the public Podium. Email stays private.</span></label>
+        <label class="check" for="consent"><input type="checkbox" id="consent"> <span>Show my name, designation and campus on the public Podium. Email stays private. If you leave this unticked, you are counted but your name does not appear.</span></label>
         <p class="err" id="formErr" hidden></p>
         <button class="btn" type="submit" id="joinBtn">Join your department</button>
       </div>
@@ -802,9 +802,11 @@ function renderWall(){renderStage();const q=norm($("wallSearch").value);
     const f=d.querySelector(".faces"),face=(n,t)=>{const li=document.createElement("li");if(n.me)li.className="you";const a=av(n,t);if(level(n.b))a.classList.add("lv-"+level(n.b));li.append(a);
       const sp=document.createElement("span");sp.textContent=nameOf(n);li.append(sp);if(n.b){const bd=document.createElement("span");bd.className="bdg "+level(n.b);bd.title=BADGES.filter(x=>n.b.includes(x.k)).map(x=>x.n).join(", ")+" ("+level(n.b)+")";bd.innerHTML="<i>"+BADGES.filter(x=>n.b.includes(x.k)).map(x=>svg(x.i)).join("")+"</i><small>"+level(n.b)+"</small>";li.append(bd)}if(t==="fac"){const b=document.createElement("span");b.className="badge";b.textContent="Mentor";li.append(b)}f.append(li)};
     u.fac.forEach(n=>face(n,"fac"));u.stu.slice(0,u.fac.length>1?5:6).forEach(n=>face(n,"stu"));
-    const rest=u.m-u.fac.length-Math.min(u.stu.length,u.fac.length>1?5:6);
+    const hidF=Math.max(0,(u.fm||0)-u.fac.length);
+    for(let k=0;k<hidF;k++){const li=document.createElement("li");li.className="plus";li.innerHTML='<span class="av fac">✓</span><span>Mentor joined</span>';f.append(li)}
+    const rest=u.m-u.fac.length-hidF-Math.min(u.stu.length,u.fac.length>1?5:6);
     if(rest>0){const li=document.createElement("li");li.className="plus";li.innerHTML=`<span class="av">+${rest}</span><span>more</span>`;f.append(li)}
-    if(!u.fac.length){const li=document.createElement("li");li.className="plus";li.innerHTML='<span class="av">?</span><span>Mentor seat open</span>';f.append(li)}
+    if(!u.fac.length&&!hidF){const li=document.createElement("li");li.className="plus";li.innerHTML='<span class="av">?</span><span>Mentor seat open</span>';f.append(li)}
     w.append(d)})}
 $("wallFilters").onclick=e=>{const b=e.target.closest("button");if(!b)return;wallF=b.dataset.f;[...$("wallFilters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderWall()};
 $("wallSearch").addEventListener("input",renderWall);
@@ -974,6 +976,7 @@ async function loadLive(){if(!SCRIPT_URL)return;
     const find=n=>{let u=UNIS.find(x=>x.n===n);if(!u){const r=resolve(n);if(r[0]&&r[0].sc===100&&(!r[1]||r[1].sc<100))u=r[0].u}
       if(!u){u={id:UNIS.length,n,c:"",m:0,nn:norm(n),keys:new Set([norm(n),acro(n)]),a:[],fac:[],stu:[]};UNIS.push(u)}return u};
     Object.entries(j.counts||{}).forEach(([n,c])=>{if(n)find(n).m+=c});
+    Object.entries(j.fcounts||{}).forEach(([n,c])=>{if(n)find(n).fm=(find(n).fm||0)+c});
     (j.members||[]).forEach(m=>{if(!m.u)return;const u=find(m.u);(m.r==="Faculty"?u.fac:u.stu).push({name:m.n,photo:m.p,d:m.d,b:m.b||"E"})});
     document.querySelectorAll(".sample").forEach(x=>x.hidden=true);
     
