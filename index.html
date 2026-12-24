@@ -36,7 +36,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 </style>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">School <i>to</i> Campus · Geography</a>
-  <nav aria-label="Sections"><a href="#championship">Championship</a><a href="#paths">Your path</a><a href="#board">Opportunities</a><a href="#week">This week</a><a href="#season">Season 1</a><a href="#chapters">Chapters</a><a href="#partners">Community board</a></nav>
+  <nav aria-label="Sections"><a href="#championship">Championship</a><a href="#board">Opportunities</a><a href="#week">This week</a><a href="#season">Season 1</a><a href="#partners">Community board</a></nav>
   <a class="btn" href="#join" style="padding:.45em 1em;font-size:.95rem">Find your campus</a>
 </div></header>
 
@@ -65,6 +65,18 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 .err{color:#b3261e;font-size:.85rem}.done{display:grid;gap:10px}.done b{color:var(--good)}
 [hidden]{display:none!important}
 
+.right-col{display:grid;gap:16px;min-width:0}.why-card{max-width:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px}
+.diff{display:grid;gap:8px;max-width:34rem;margin-top:6px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}.diff ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.diff li{color:var(--on-navy-muted);font-size:.95rem;padding-left:16px;position:relative}.diff li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--sun-fill);transform:rotate(45deg)}.diff b{color:#fff}
+.weekly{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:.85rem;color:var(--on-navy-muted)}.weekly a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.2em .75em}.weekly a:hover{border-color:var(--sun-fill)}.weekly b{color:var(--sun-fill)}
+.why{display:grid;gap:12px;max-width:36rem;margin-top:4px}
+.why-tabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px;justify-self:start}
+.why-tabs button{font:600 .95rem var(--font);padding:.4em 1.1em;border-radius:999px;border:0;background:transparent;color:var(--on-navy);cursor:pointer}
+.why-tabs button[aria-selected=true]{background:var(--sun-fill);color:#1b1300}
+.why-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.why-list li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:var(--on-navy-muted);font-size:.98rem;line-height:1.5}
+.why-list b{color:#fff}.why-list .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(242,177,52,.15);color:var(--sun-fill);font-weight:700;border:1px solid rgba(242,177,52,.4)}
+.why-note{font-size:.9rem;color:var(--on-navy-muted);border-left:3px solid var(--sun-fill);padding-left:10px}
+.why-note b{color:#fff}
 /* Join box: frosted glass on the hero, always on the dark hero palette */
 .join{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));color:var(--on-navy);border:1px solid rgba(242,177,52,.5);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 6px rgba(242,177,52,.08),0 24px 60px rgba(0,0,0,.35);padding:26px}
@@ -90,16 +102,20 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
     <div class="hero-copy">
       <p class="eyebrow">An Examrace initiative · led by Dr. Manishika Jain</p>
       <h1>Every geographer, from India to the world, on one <em>podium</em>.</h1>
-      <p class="lede">A learning podium where everyone has the chance to grow and rise, together. Join your campus chapter, find conferences and careers, and compete with departments across India and abroad.</p>
+      <p class="lede">A learning podium where everyone has the chance to grow and rise, together. Join in a minute, free.</p>
       <div class="cta"><a class="btn" href="#join">Find your campus</a><a class="btn ghost" href="#board">See opportunities</a></div>
-      <div class="stats">
-        <div><b>5</b><span>month Season 1</span></div>
-        <div><b>2</b><span>championship rounds</span></div>
-        <div><b id="statCampus">0</b><span>campuses recognised</span></div>
-        <div><b>Free</b><span>for students and faculty</span></div>
+      <div class="diff">
+        <p class="eyebrow">Not another portal</p>
+        <ul>
+          <li><b>Only geography and allied fields,</b> from school to research. Every listing is picked and checked by people, not scraped.</li>
+          <li><b>Your campus rises with you.</b> Students and faculty join as one department and compete as a team, on a national podium.</li>
+          <li><b>Real work that counts.</b> Field photos and spoken theory a chatbot cannot fake, so a win means something on a CV or in an interview.</li>
+        </ul>
+        <div class="weekly"><span>Something new every week:</span><a href="#week"><b>Mon</b> map puzzle</a><a href="#week"><b>Wed</b> new opportunities</a><a href="#week"><b>Fri</b> places in the news</a></div>
       </div>
     </div>
 
+    <div class="right-col">
     <form class="join" id="join" novalidate>
       <div><div class="steps2" aria-hidden="true"><i class="on"></i><i id="step2bar"></i></div><p class="eyebrow" id="joinStep">Step 1 of 2 · Join in under a minute</p><h2 id="joinTitle">Which campus are you from?</h2></div>
       <div id="stepFind">
@@ -141,6 +157,21 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
       </div>
       
     </form>
+      <div class="why why-card" id="whyBox">
+        <div class="why-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-w="s">For students</button><button type="button" role="tab" aria-selected="false" data-w="f">For faculty</button></div>
+        <ul class="why-list" id="whyS">
+          <li><span class="ic">₹</span><div><b>Win, and get noticed.</b> Cash prizes up to ₹5,100 a round, a national certificate, and your name on the Podium that faculty and recruiters see.</div></li>
+          <li><span class="ic">!</span><div><b>Never miss a deadline.</b> Conferences, JRF and project posts, fellowships and exam dates in India and abroad, in one weekly list.</div></li>
+          <li><span class="ic">↗</span><div><b>Prepare with the best.</b> NET, CUET PG and UPSC resources, study circles and mentors from campuses across the country.</div></li>
+        </ul>
+        <ul class="why-list" id="whyF" hidden>
+          <li><span class="ic">#</span><div><b>Put your department on the national map.</b> A ranked campus chapter, a Champion Department trophy and a ₹11,000 student activity kit.</div></li>
+          <li><span class="ic">✓</span><div><b>Records for IQAC and NAAC.</b> Documented student participation and results in a national event, plus a coordinator certificate for the faculty mentor.</div></li>
+          <li><span class="ic">★</span><div><b>A national event you don't have to organise.</b> Free, judged for you, needing one mentor. Post your seminars and openings to geographers everywhere.</div></li>
+        </ul>
+        <p class="why-note" id="whyNote">Free for every student and teacher of geography and allied subjects.</p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -600,7 +631,7 @@ function resolve(q){const s=norm(q);if(s.length<2)return[];const noSpace=s.repla
     return{u,sc}}).filter(x=>x.sc>=45).sort((a,b)=>b.sc-a.sc||b.u.m-a.u.m).slice(0,4)}
 
 const $=id=>document.getElementById(id);let LIVE=true,picked=null,role="UG / PG student",joined=null;
-$("statCampus").textContent=UNIS.length;
+
 function showMatches(){const q=$("uniInput").value,r=resolve(q),ul=$("matches");ul.innerHTML="";
   const exact=r.filter(x=>x.sc===100);
   $("findHint").textContent=!q.trim()?"Type a short name or the full name. We place you with everyone from the same campus.":exact.length>1?`${exact.length} campuses use "${q.trim().toUpperCase()}". Which one is yours?`:exact.length===1?"Found your campus.":r.length?"Did you mean one of these?":"We do not have this campus yet.";
@@ -836,6 +867,11 @@ $("entryForm").addEventListener("submit",async e=>{e.preventDefault();const v=id
     $("eOk").hidden=false;$("eOk").textContent="Entry received. A confirmation is saved under your email; results are announced on the dates above.";e.target.reset();ePhoto=null;$("eWc").textContent="0 / 300 words"}
   catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again."}
   finally{renderRound()}});
+
+// ---------- Hero: why join ----------
+document.querySelector("#whyBox .why-tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=b.dataset.w==="f";
+  [...b.parentNode.children].forEach(x=>x.setAttribute("aria-selected",x===b));$("whyS").hidden=f;$("whyF").hidden=!f;
+  $("whyNote").innerHTML=f?"<b>Why ask your students to join:</b> one activity gives them skills and a CV line, gives your department rank and records, and gives you a judged national event at no cost.":"Free for every student and teacher of geography and allied subjects."};
 // ---------- Community board ----------
 const SAMPLE_POSTS=[{ty:"Event",ti:"National seminar on Himalayan geomorphology",de:"Two-day seminar with field excursion. Abstracts welcome from scholars and faculty.",o:"Department of Geography, sample university",l:""},
 {ty:"Publication",ti:"Urban heat islands in a tier-2 Indian city",de:"Research article using Landsat land surface temperature, 2000 to 2025.",o:"Research scholar, sample university",l:""},
@@ -872,7 +908,7 @@ async function loadLive(){if(!SCRIPT_URL)return;
     Object.entries(j.counts||{}).forEach(([n,c])=>{if(n)find(n).m+=c});
     (j.members||[]).forEach(m=>{if(!m.u)return;const u=find(m.u);(m.r==="Faculty"?u.fac:u.stu).push({name:m.n,photo:m.p,d:m.d})});
     document.querySelectorAll(".sample").forEach(x=>x.hidden=true);
-    const joinedCount=UNIS.filter(u=>u.m>0).length;$("statCampus").textContent=joinedCount;$("statCampus").nextElementSibling.textContent="campuses joined";
+    
     const recent=(j.members||[]).filter(m=>m.t).sort((a,b)=>b.t<a.t?-1:1).slice(0,12).map(m=>`${m.n} joined ${m.u}`);
     TICKS.length=0;TICKS.push(...(recent.length?recent:["Be the first from your campus to join"]));tk=0;tick();
     POSTS=TEAM_POSTS.concat(j.posts||[]);renderPosts();if(WK)renderOpps();
