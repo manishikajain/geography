@@ -654,7 +654,7 @@ $("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)retu
   err.hidden=!msg;err.textContent=msg;if(msg)return;
   const course=fac?"":[role==="UG / PG student"?"":role,$("course").value.trim()].filter(Boolean).join(", ");
   const design=fac?[$("post").value.trim(),$("dept").value.trim()].filter(Boolean).join(", "):[course||"Student",$("sdept").value.trim()].filter(Boolean).join(", ");
-  if(!SCRIPT_URL){err.hidden=false;err.textContent="Registration opens in a few minutes. Please try again shortly.";return}
+  if(!SCRIPT_URL){window.open("https://docs.google.com/forms/d/1GcJOTTfZwmjOEZVNQqM7DvZvV_sXAIOH095gva2NE5k/viewform","_blank","noopener");err.hidden=false;err.textContent="Your registration form has opened in a new tab. Submit it there to join; it saves to the same list.";return}
   {const btn=$("joinBtn");btn.disabled=true;btn.textContent="Joining…";
     try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({name:nm,email:em,phone:$("phone").value.trim(),university:picked.n,role:fac?"Faculty":"Student",course,department:fac?$("dept").value.trim():$("sdept").value.trim(),post:fac?$("post").value.trim():"",photo:$("consent").checked?myPhoto:null,consent:$("consent").checked,website:$("website").value})}),j=await r.json();
       if(!j.ok){err.hidden=false;err.textContent=j.error||"Could not join. Please try again.";return}
@@ -749,7 +749,7 @@ const QUEST=[
  {m:"January",t:"Founding month",i:"flag",start:"2027-01-01",end:"2027-01-31",badge:"Founding Member",
   lede:"Build your campus chapter before anyone else does.",
   doo:["Join and bring nine classmates: chapters with 10 members unlock the Championship","Pick a student lead and invite a faculty mentor","Join the first live Podium talk with Dr. Jain"],
-  dates:[["1 Jan","Season 1 opens"],["Mid Jan","First live Podium talk"],["31 Jan","First 25 chapters with 10 members named Founding Chapters"]],
+  dates:[["Now","Registrations and championship entries open"],["Mid Jan","First live Podium talk"],["31 Jan","First 25 chapters with 10 members named Founding Chapters"]],
   earn:"A Founding Member badge on your Podium face, and a Founding Chapter crest your department keeps for good."},
  {m:"February",t:"Landform in My District",i:"mount",start:"2027-02-01",end:"2027-02-28",badge:"Field Explorer",
   lede:"Step outside. Photograph a landform in your own district and explain how it formed.",
@@ -780,7 +780,7 @@ let qSel=0;
   const p=cur>=0?(cur+ (now-new Date(QUEST[cur].start))/(new Date(QUEST[cur].end)-new Date(QUEST[cur].start)))/4:(QUEST[4].done?1:0);
   $("qFill").style.setProperty("--p",Math.min(80,Math.max(0,p*80))+"%");
   const first=new Date(QUEST[0].start+"T00:00:00"),days=Math.ceil((first-now)/864e5);
-  $("qCount").innerHTML=days>0?`Season 1 starts in <b>${days}</b> day${days===1?"":"s"}`:cur>=0?`Now: <b>${QUEST[cur].t}</b>`:"Season 1 is complete";
+  $("qCount").innerHTML=days>0?`Registrations open <b>now</b>`:cur>=0?`Now: <b>${QUEST[cur].t}</b>`:"Season 1 is complete";
   QUEST.forEach(q=>{const m=document.createElement("span");m.className="mini";m.title=q.badge;m.innerHTML=svg(q.i);$("qPass").append(m)});
   renderQuest()})();
 function renderQuest(){const q=QUEST[qSel];[...$("qTrack").querySelectorAll(".node")].forEach((b,i)=>b.setAttribute("aria-selected",i===qSel));
