@@ -22,10 +22,14 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}p{margin:0}a{color:var(--se
 :focus-visible{outline:3px solid var(--sun-fill);outline-offset:2px}
 section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bottom:32px}.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}.sec-head p{color:var(--muted)}
 .sample{font-size:.75rem;font-style:italic;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:.1em .7em;white-space:nowrap}
+.lang{font:600 .9rem var(--font);padding:.4em .9em;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--sun-fill);color:var(--sun-fill)}
+#google_translate_element,.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt{display:none!important}body{top:0!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="google_translate_element"></div>
 
 <style>
 .nav{background:var(--navy);color:var(--on-navy);position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff1a}
@@ -37,7 +41,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">School <i>to</i> Campus · Geography</a>
   <nav aria-label="Sections"><a href="#championship">Championship</a><a href="#board">Opportunities</a><a href="#week">This week</a><a href="#season">Season 1</a><a href="#partners">Community board</a></nav>
-  <a class="btn" href="#join" style="padding:.45em 1em;font-size:.95rem">Find your campus</a>
+  <button type="button" class="lang" id="langBtn" translate="no">हिंदी</button><a class="btn" href="#join" style="padding:.45em 1em;font-size:.95rem">Find your campus</a>
 </div></header>
 
 <style>
@@ -588,6 +592,14 @@ footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
 <footer><div class="wrap">School to Campus · geography.schooltocampus.com · An Examrace initiative.<p style="margin:8px 0 0">Questions? Email <a href="mailto:admin@examrace.com">admin@examrace.com</a> or WhatsApp <a href="https://wa.me/919998008851">99980 08851</a>.</p></div></footer>
 
 <script>
+// ---------- Hindi / English (Google Translate) ----------
+(function(){const hi=/googtrans=\/en\/hi/.test(document.cookie),b=document.getElementById("langBtn");
+  if(b){b.textContent=hi?"English":"हिंदी";b.setAttribute("aria-label",hi?"Show this page in English":"इस पेज को हिंदी में देखें");
+    b.onclick=()=>{const v=hi?"/en/en":"/en/hi",d=location.hostname.split(".").slice(-2).join(".");
+      document.cookie="googtrans="+v+";path=/";document.cookie="googtrans="+v+";path=/;domain=."+d;location.reload()}}
+  if(hi){window.googleTranslateElementInit=()=>new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"hi,en",autoDisplay:false},"google_translate_element");
+    const s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";document.body.append(s)}})();
+
 // Links to other websites open in a new tab
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target="_blank";if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim()}}catch(x){}},true);
 
@@ -861,7 +873,7 @@ $("entryForm").addEventListener("submit",async e=>{e.preventDefault();const v=id
     eRound==2&&!v("eTheory")?"Add the theory you explain.":eRound==2&&!safeLink(v("eVideo"))?"Add a video link starting with https://":!$("eDecl").checked?"Tick the declaration that this is your own work.":"";
   err.hidden=!msg;err.textContent=msg;if(msg)return;
   if(roundState(eRound)!=="open"){err.hidden=false;err.textContent=ROUNDS[eRound].label;return}
-  if(!SCRIPT_URL){err.hidden=false;err.textContent="Entries open in a few minutes. Please try again shortly.";return}
+  if(!SCRIPT_URL){const t=`Championship 2027 entry, Round ${eRound}\nName: ${v("eName")}\nEmail: ${v("eEmail")}\nCampus: ${v("eCampus")}\nDepartment: ${v("eDept")}\nMentor: ${v("eMentor")}\n`+(eRound==1?`Landform: ${v("eLandform")}\nDistrict: ${v("eDistrict")}\nLocation: ${v("eLoc")}\nExplanation: ${v("eDesc")}\n(I am attaching my photo)`:`Theory: ${v("eTheory")}\nVideo: ${v("eVideo")}\nLocal example: ${v("eExample")}`);window.open("https://wa.me/919998008851?text="+encodeURIComponent(t),"_blank","noopener");$("eOk").hidden=false;$("eOk").textContent=eRound==1?"WhatsApp has opened with your entry filled in. Attach your photo and send it, or email both to admin@examrace.com.":"WhatsApp has opened with your entry filled in. Send it to us there, or email it to admin@examrace.com.";return}
   const btn=$("eBtn");btn.disabled=true;btn.textContent="Sending…";
   try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({kind:"entry",round:eRound,name:v("eName"),email:v("eEmail"),phone:v("ePhone"),campus:v("eCampus"),department:v("eDept"),mentor:v("eMentor"),landform:v("eLandform"),district:v("eDistrict"),location:v("eLoc"),description:v("eDesc"),photo:eRound==1?ePhoto:null,theory:v("eTheory"),video:v("eVideo"),example:v("eExample"),website:v("eWebsite")})}),j=await r.json();
     if(!j.ok){err.hidden=false;err.textContent=j.error||"Could not submit. Please try again.";return}
@@ -893,7 +905,7 @@ renderPosts();
 $("shareForm").addEventListener("submit",async e=>{e.preventDefault();const err=$("pErr"),v=id=>$(id).value.trim();
   const msg=!v("pTitle")?"Add a title.":v("pDesc").length<20?"Add a short description (at least 20 characters).":!v("pName")?"Add your name.":!/^\S+@\S+\.\S+$/.test(v("pEmail"))?"Enter a valid email address.":v("pLink")&&!safeLink(v("pLink"))?"The link should start with https://":"";
   err.hidden=!msg;err.textContent=msg;if(msg)return;
-  if(!SCRIPT_URL){err.hidden=false;err.textContent="Posting opens when the board goes live.";return}
+  if(!SCRIPT_URL){const t=`Community board post for School to Campus\nType: ${v("pType")}\nTitle: ${v("pTitle")}\nLink: ${v("pLink")}\nDescription: ${v("pDesc")}\nName: ${v("pName")}\nEmail: ${v("pEmail")}\nCampus/organisation: ${v("pOrg")}`;window.open("https://wa.me/919998008851?text="+encodeURIComponent(t),"_blank","noopener");$("pDone").hidden=false;$("pDone").textContent="WhatsApp has opened with your post filled in. Send it to us there, or email it to admin@examrace.com. We check every post before it goes up.";return}
   const btn=$("pBtn");btn.disabled=true;btn.textContent="Sending…";
   try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({kind:"post",type:v("pType"),title:v("pTitle"),link:v("pLink"),description:v("pDesc"),name:v("pName"),email:v("pEmail"),org:v("pOrg"),website:v("pWebsite")})}),j=await r.json();
     if(!j.ok){err.hidden=false;err.textContent=j.error||"Could not send. Please try again.";return}
