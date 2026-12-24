@@ -116,7 +116,10 @@ function doGet() {
   const members = [];
   rows.forEach(r => {
     counts[r.uni] = (counts[r.uni] || 0) + 1;
-    if (r.consent) members.push({n: r.name, r: r.role, u: r.uni, d: designation(r), p: r.photo, t: r.time});
+  });
+  const act = activity();
+  rows.forEach(r => {
+    if (r.consent) members.push({n: r.name, r: r.role, u: r.uni, d: designation(r), p: r.photo, t: r.time, b: badges(r.email, act)});
   });
 
   const pod = SpreadsheetApp.openById(POD_ID).getSheetByName(POD_TAB);
@@ -307,6 +310,23 @@ function mapWinners() {
   return w;
 }
 
+/* ---------- Badges ----------
+ * E Explorer: registered · M Map Reader: answered a Map Monday puzzle
+ * F Field Geographer: Round 1 entry · T Theory Teller: Round 2 entry
+ * C Contributor: a post approved on the faculty and community board
+ * Matched by email; emails never leave the sheet, only the badge letters do. */
+function activity() {
+  const ss = SpreadsheetApp.openById(RESP_ID), a = {M: {}, F: {}, T: {}, C: {}};
+  const rows = (tab, cols) => { const sh = ss.getSheetByName(tab); return sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, cols).getValues() : []; };
+  rows(GUESS_TAB, 5).forEach(r => { const e = String(r[4]).trim().toLowerCase(); if (e) a.M[e] = 1; });
+  rows(ENTRY_TAB, 4).forEach(r => { const e = String(r[3]).trim().toLowerCase(); if (e) (Number(r[1]) === 2 ? a.T : a.F)[e] = 1; });
+  rows(BOARD_TAB, 9).forEach(r => { const e = String(r[6]).trim().toLowerCase(); if (e && String(r[8]).trim() === 'Approved') a.C[e] = 1; });
+  return a;
+}
+function badges(email, a) {
+  return 'E' + ['M', 'F', 'T', 'C'].filter(k => a[k][email]).join('');
+}
+
 /* ---------- Helpers ---------- */
 function readResponses() {
   const sh = SpreadsheetApp.openById(RESP_ID).getSheetByName(RESP_TAB);
@@ -318,6 +338,7 @@ function readResponses() {
     const name = String(v[C.name-1]).trim();
     if (!name || !email) return;
     byEmail[email] = {                                   // latest row per email wins
+      email: email,
       time: v[C.time-1] instanceof Date ? v[C.time-1].toISOString() : '',
       name: name,
       uni: String(v[C.uni-1]).trim(),

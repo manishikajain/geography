@@ -14,11 +14,11 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "School to Campus · Geography", "url": "https://geography.schooltocampus.com/", "inLanguage": ["en", "hi"], "publisher": {"@type": "Organization", "name": "Examrace", "url": "https://www.examrace.com/"}}, {"@context": "https://schema.org", "@type": "Event", "name": "National Inter-Department Geography Championship 2027", "description": "Free championship for geography and allied departments in India and abroad. Round 1: Landform in My District (entries till 24 February 2027). Round 2: Three-Minute Theory (entries till 27 March 2027).", "startDate": "2027-01-01", "endDate": "2027-04-30", "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "VirtualLocation", "url": "https://geography.schooltocampus.com/#championship"}, "organizer": {"@type": "Organization", "name": "School to Campus, an Examrace initiative", "url": "https://www.schooltocampus.com/"}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://geography.schooltocampus.com/#championship"}}]</script>
 <title>Geography Portal for Students and Teachers · School to Campus</title>
-<meta name="claude:search" content="A homepage concept for School to Campus, a learning community for geography students and faculty. It has a smart join box that recognises a university from its short name and groups members into campus chapters, an opportunities board of conferences, careers and exams, a five-month season calendar, a chapter leaderboard and a championship section. Set in Lora on a forest-green environment palette with contour lines.">
+<meta name="claude:search" content="A homepage concept for School to Campus, a learning community for geography students and faculty. It has a smart join box that recognises a university from its short name and groups members by department, an opportunities board of conferences, careers and exams, a badge ladder, a department leaderboard and a championship section. Set in Lora on a forest-green environment palette with contour lines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
-/* Plan: environment world. Forest-green hero with contour lines, leaf-tinted paper, river teal for links, one ochre "survey mark" accent. Lora throughout. Asymmetric two-column bands, chapters as the unit of community. */
+/* Plan: environment world. Forest-green hero with contour lines, leaf-tinted paper, river teal for links, one ochre "survey mark" accent. Lora throughout. Asymmetric two-column bands, departments as the unit of community. */
 :root{--paper:#f2f6f1;--card:#ffffff;--ink:#12281f;--muted:#556b60;--line:#d2dfd6;--sea:#0f6b5c;--sea-soft:#e0f0ea;--sun:#a86f06;--sun-fill:#f2b134;--good:#1c7a4c;--navy:#0d2b22;--navy-2:#165040;--on-navy:#ecf5f0;--on-navy-muted:#a9c7b9;--font:"Lora",Georgia,"Times New Roman",serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0a1712;--card:#11261e;--ink:#e8f2ec;--muted:#9db5a8;--line:#25453a;--sea:#6fd1b8;--sea-soft:#15362c;--sun:#f2b134;--good:#7ddc9c;--navy:#06110d;--navy-2:#0f2e24}}
 :root[data-theme="dark"]{color-scheme:dark;--paper:#0a1712;--card:#11261e;--ink:#e8f2ec;--muted:#9db5a8;--line:#25453a;--sea:#6fd1b8;--sea-soft:#15362c;--sun:#f2b134;--good:#7ddc9c;--navy:#06110d;--navy-2:#0f2e24}
@@ -168,11 +168,12 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
         <div><label for="photo">Photo (optional)</label><input type="file" id="photo" accept="image/*" style="font:.9rem var(--font);max-width:100%"><p class="hint">Becomes your round icon on the Podium.</p></div>
         <label class="check" for="consent"><input type="checkbox" id="consent"> <span>Show my name, designation and campus on the public Podium. Email stays private.</span></label>
         <p class="err" id="formErr" hidden></p>
-        <button class="btn" type="submit" id="joinBtn">Join this chapter</button>
+        <button class="btn" type="submit" id="joinBtn">Join your department</button>
       </div>
       <div class="done" id="stepDone" hidden>
         <h2>You are in.</h2><p id="doneMsg"></p>
-        <p class="hint" id="doneNext">Next: bring two classmates. Chapters with 10 members unlock a spot in the Championship.</p>
+        <a class="btn wa-join" id="waJoin" hidden target="_blank" rel="noopener" style="background:#25d366;color:#05310f">Join the Geography School to Campus WhatsApp group</a>
+        <p class="hint" id="doneNext">Next: bring two classmates. Departments with 10 members unlock a spot in the Championship.</p>
         <a class="btn ghost" href="#wall" style="justify-self:start">See your name on the department wall</a>
       </div>
       
@@ -186,7 +187,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
         </ul>
         <ul class="why-list" id="whyF" hidden>
           <li><span class="ic">▶</span><div><b>Host your department's session.</b> Run a live talk, workshop or faculty lecture on School to Campus and reach students and teachers across India and abroad.</div></li>
-          <li><span class="ic">#</span><div><b>Put your department on the national map.</b> A campus chapter on the national Podium, and the Champion Department title in the 2027 Championship.</div></li>
+          <li><span class="ic">#</span><div><b>Put your department on the national map.</b> Your own place on the national Podium, and the Champion Department title in the 2027 Championship.</div></li>
           <li><span class="ic">✓</span><div><b>Certificates for your record.</b> Faculty who mentor or host a session get a certificate from School to Campus, and every student who takes part gets one too.</div></li>
         </ul>
         <p class="why-note" id="whyNote">Free for every student and teacher of geography and allied subjects.</p>
@@ -312,7 +313,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
         <div class="pp g"><span class="amt">₹5,100</span><small>1st prize</small><div class="blk">1</div></div>
         <div class="pp b"><span class="amt">₹2,100</span><small>3rd prize</small><div class="blk">3</div></div>
       </div>
-      <ul><li><b style="color:var(--ink)">Champion Department:</b> trophy and a ₹11,000 student kit for activities, decided by chapter points across both rounds.</li>
+      <ul><li><b style="color:var(--ink)">Champion Department:</b> trophy and a ₹11,000 student kit for activities, decided by department points across both rounds.</li>
       <li>Every prize winner gets the Examrace Geography book series.</li><li>Every valid entry gets an e-certificate, and the faculty mentor of each department gets a coordinator certificate.</li></ul></div>
     <div class="pz"><h3>Last dates</h3><p>All times are Indian Standard Time.</p>
       <div class="dl"><div><span>Department registration</span><b>15 Feb 2027</b></div><div><span>Round 1 entries close</span><b>24 Feb 2027</b></div><div><span>Round 1 results</span><b>5 Mar 2027</b></div><div><span>Round 2 entries close</span><b>27 Mar 2027</b></div><div><span>Result</span><b>31 Mar 2027</b></div></div></div>
@@ -429,7 +430,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
     <div class="row"><div class="when">2027<small>host to be announced</small></div><div><h3><a href="https://www.nagi.info/events/indian-geography-congress">49th Indian Geography Congress and 10th NAGI International Conference</a></h3><p>The National Association of Geographers, India has invited departments to propose hosting. Dates follow once a host is chosen.</p></div><span class="chip wait">Watch</span></div>
     <div class="row"><div class="when">2027<small>usually autumn</small></div><div><h3>Institute of Indian Geographers Annual Meet and International Conference</h3><p>Moves to a new host department each year. The 46th meet was at HNB Garhwal University in October 2025. Host and dates for 2027 to be announced.</p></div><span class="chip wait">Watch</span></div>
     <div class="row"><div class="when">New dates awaited<small>Aligarh</small></div><div><h3><a href="https://igu-online.org/">IGU Thematic Conference, Aligarh</a></h3><p>Hosted in India by the International Geographical Union. Postponed, with new dates to be announced.</p></div><span class="chip wait">Postponed</span></div>
-    <div class="row"><div class="when">Any date<small>your campus</small></div><div><h3>Your department's seminar or workshop</h3><p>Most Indian seminars travel as PDF circulars between departments. Faculty members can post theirs here and reach every chapter at once. Geography and allied fields are welcome: GIS, remote sensing, environment, planning, population, disaster studies.</p></div><a class="btn" href="#shareForm" style="font-size:.85rem;padding:.4em .9em" onclick="var t=document.getElementById('pType');t.value='Event';t.dispatchEvent(new Event('change'));setTimeout(function(){document.getElementById('pTitle').focus({preventScroll:true})},600)">Post an event</a></div>
+    <div class="row"><div class="when">Any date<small>your campus</small></div><div><h3>Your department's seminar or workshop</h3><p>Most Indian seminars travel as PDF circulars between departments. Faculty members can post theirs here and reach every department at once. Geography and allied fields are welcome: GIS, remote sensing, environment, planning, population, disaster studies.</p></div><a class="btn" href="#shareForm" style="font-size:.85rem;padding:.4em .9em" onclick="var t=document.getElementById('pType');t.value='Event';t.dispatchEvent(new Event('change'));setTimeout(function(){document.getElementById('pTitle').focus({preventScroll:true})},600)">Post an event</a></div>
     </div>
     <h3 class="grp">International</h3>
     <div class="rows">
@@ -487,6 +488,18 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 .earn{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--navy);color:var(--on-navy);border-radius:12px;padding:14px 16px;margin-top:12px}
 .earn .em{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--sun-fill)}.earn .em svg{width:26px;height:26px;color:var(--sun-fill)}
 .earn small{color:var(--sun-fill);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}.earn p{color:var(--on-navy-muted);font-size:.9rem}
+.ladder{list-style:none;margin:0;padding:22px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.ladder li{display:grid;justify-items:center;text-align:center;gap:6px;align-content:start}
+.ladder .em{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--sea-soft);border:3px solid var(--sea)}.ladder .em svg{width:26px;height:26px;color:var(--sea)}
+.ladder .step{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ladder b{color:var(--ink);font-size:1rem}.ladder p{font-size:.86rem;color:var(--muted);margin:0;line-height:1.35}
+.ladder a{font-size:.82rem;font-weight:700;color:var(--sea)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 22px 18px}
+.lv{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.lv .ring{grid-row:span 2;width:26px;height:26px;border-radius:50%;border:4px solid var(--lvc)}.lv b{color:var(--ink)}.lv small{color:var(--muted);font-size:.8rem}
+.bronze{--lvc:#b8743a}.silver{--lvc:#9aa7b0}.gold{--lvc:#e0a82e}
+.av.lv-bronze{box-shadow:0 0 0 3px #b8743a}.av.lv-silver{box-shadow:0 0 0 3px #9aa7b0}.av.lv-gold{box-shadow:0 0 0 3px #e0a82e}
+.faces .bdg{display:flex;gap:2px;justify-content:center}.faces .bdg svg{width:12px;height:12px;color:var(--sea)}
+@media (max-width:760px){.ladder{grid-template-columns:repeat(2,1fr)}.levels{grid-template-columns:1fr}}
 .pass{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .pass .mini{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--line)}.pass .mini svg{width:15px;height:15px;color:var(--muted)}
 @media (max-width:760px){.qpanel{grid-template-columns:1fr}.node .em{width:46px;height:46px}.node .em svg{width:22px;height:22px}.track::before,.track .fill{top:49px}.node small{display:none}}
@@ -523,10 +536,10 @@ t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
     
   </div>
   <div class="quest" id="quest">
-    <div class="quest-top"><h3>Monthly quest, January to April 2027: four badges to collect</h3><span class="countdown" id="qCount"></span></div>
-    <div class="track" role="tablist" id="qTrack"><span class="fill" id="qFill"></span></div>
-    <div class="qpanel" id="qPanel" role="tabpanel"></div>
-    <div class="pass" id="qPass"><span>Collect all four for the certificate:</span></div>
+    <div class="quest-top"><h3>Badges: do more, rise higher</h3><span class="countdown">Bronze · Silver · <b>Gold</b></span></div>
+    <ol class="ladder" id="ladder"></ol>
+    <div class="levels"><div class="lv bronze"><span class="ring"></span><b>Bronze</b><small>1 to 2 badges</small></div><div class="lv silver"><span class="ring"></span><b>Silver</b><small>3 to 4 badges</small></div><div class="lv gold"><span class="ring"></span><b>Gold</b><small>All 5 badges and a certificate</small></div></div>
+    <p class="pass">Badges show next to your name on the Podium. Use the same email every time so they add up.</p>
   </div>
 </div></section>
 
@@ -544,10 +557,10 @@ t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
 @media (max-width:860px){.lb-grid{grid-template-columns:1fr}}
 </style>
 <section id="chapters"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Campus chapters</p><h2>Your department, among geographers everywhere</h2><p>Everyone who types the same campus lands in the same chapter, whatever spelling they use.</p></div>
+  <div class="sec-head"><p class="eyebrow">Departments</p><h2>Your department, among geographers everywhere</h2><p>Everyone who types the same campus is grouped together, whatever spelling they use.</p></div>
   <div class="lb-grid">
     <ol class="lb" id="leaderboard"></ol>
-    <div class="how"><h3>How a chapter earns points</h3><ul><li><b>1 point</b> for each verified member</li><li><b>5 points</b> for each Championship entry</li><li><b>3 points</b> for a posted opportunity that checks out</li><li><b>10 points</b> when a faculty mentor joins</li><li><b>2 points</b> for each Map Monday win</li></ul></div>
+    <div class="how"><h3>How a department earns points</h3><ul><li><b>1 point</b> for each verified member</li><li><b>5 points</b> for each Championship entry</li><li><b>3 points</b> for a posted opportunity that checks out</li><li><b>10 points</b> when a faculty mentor joins</li><li><b>2 points</b> for each Map Monday win</li></ul></div>
   </div>
 </div></section>
 
@@ -562,7 +575,7 @@ footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
   <div class="sec-head"><h2>Questions, answered</h2></div>
   <div class="faq">
     <details><summary>Who can join?</summary><p>Anyone studying or teaching geography, from school to post-doctoral research, in India or anywhere in the world. It is free.</p></details>
-    <details><summary>My campus is not in the list. What happens?</summary><p>You start its chapter and become its founding member. We verify the name and merge any other spellings into it.</p></details>
+    <details><summary>My campus is not in the list. What happens?</summary><p>You add it and become its first member. We verify the name and merge any other spellings into it.</p></details>
     <details><summary>What is shown publicly?</summary><p>Only your name, designation, campus and photo, and only if you tick the consent box. Email and phone are never shown.</p></details>
     <details><summary>Will other subjects come?</summary><p>Yes. Each subject gets its own address under schooltocampus.com after geography's first season.</p></details>
   </div>
@@ -642,6 +655,8 @@ footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target="_blank";if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim()}}catch(x){}},true);
 
 // ---------- Backend: paste the Apps Script web app URL between the quotes ----------
+const WA_GROUP=""; // WhatsApp group invite link (https://chat.whatsapp.com/...)
+(function(){const w=document.getElementById("waJoin");if(w&&WA_GROUP){w.href=WA_GROUP;w.hidden=false}})();
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzQjUNLnX5NZHg0wDmPGpv33k1LxHf6TTB_wgO7mBX0N1l9FoT1_mijdf4iHPei5XEVHw/exec";
 // ---------- Campus directory: canonical name, city, extra aliases, sample member count ----------
 const UNIS=[
@@ -690,20 +705,20 @@ function showMatches(){const q=$("uniInput").value,r=resolve(q),ul=$("matches");
     b.innerHTML=`<span><b></b>, <i></i></span><small>${u.m?u.m+" member"+(u.m===1?"":"s"):"be the first"}</small>`;b.querySelector("b").textContent=u.n;b.querySelector("i").textContent=u.c;
     b.onclick=()=>pick(u);li.append(b);ul.append(li)});
   if(norm(q).length>=4&&!exact.length){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="new";
-    b.innerHTML="<span>Start a new chapter for <b></b></span><small>be the founder</small>";b.querySelector("b").textContent=q.trim();
-    b.onclick=()=>{const u={id:UNIS.length,n:q.trim(),c:"new chapter",m:0,nn:norm(q),keys:new Set([norm(q),acro(q)]),a:[],isNew:true,fac:[],stu:[]};pick(u)};li.append(b);ul.append(li)}}
+    b.innerHTML="<span>Add a new campus: <b></b></span><small>be the first member</small>";b.querySelector("b").textContent=q.trim();
+    b.onclick=()=>{const u={id:UNIS.length,n:q.trim(),c:"new campus",m:0,nn:norm(q),keys:new Set([norm(q),acro(q)]),a:[],isNew:true,fac:[],stu:[]};pick(u)};li.append(b);ul.append(li)}}
 function pick(u){picked=u;$("joinStep").textContent="Step 2 of 2 · About you";$("joinTitle").textContent="Tell us about you";$("step2bar").className="on";$("stepFind").hidden=true;$("stepForm").hidden=false;$("pickedName").textContent=u.n;
-  $("pickedMeta").textContent=u.isNew?"New chapter. You will be its founding member.":(u.m?`${u.c} chapter · ${u.m} geographer${u.m===1?"":"s"} already here`:`${u.c} chapter · you will be its first member`);$("fullName").focus()}
+  $("pickedMeta").textContent=u.isNew?"New campus. You will be its first member.":(u.m?`${u.c} · ${u.m} geographer${u.m===1?"":"s"} already here`:`${u.c} · you will be its first member`);$("fullName").focus()}
 $("uniInput").addEventListener("input",showMatches);
 $("quick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("uniInput").value=b.textContent;showMatches();$("uniInput").focus()};
 $("uniInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const r=resolve($("uniInput").value);if(r.length===1||(r[0]&&r[0].sc===100&&(!r[1]||r[1].sc<100)))pick(r[0].u)}});
 $("changeUni").onclick=()=>{picked=null;$("joinStep").textContent="Step 1 of 2 · Join in under a minute";$("joinTitle").textContent=JOIN_TXT[joinAs].title;$("step2bar").className="";$("stepForm").hidden=true;$("stepFind").hidden=false;$("uniInput").focus()};
 $("roles").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.textContent;[...$("roles").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("facultyRow").hidden=role!=="Faculty";$("studentRow").hidden=role==="Faculty";paintJoinAs(role==="Faculty"?"f":"s")};
-const JOIN_TXT={s:{title:"Which campus are you from?",label:"University, college or school",ph:"Type your university or college",hint:"Type a short name or the full name. We place you with everyone from the same campus.",next:"Next: bring two classmates. Chapters with 10 members unlock a spot in the Championship."},
- f:{title:"Which university or college do you teach at?",label:"Your university or college",ph:"Type your university or college",hint:"You join as your department's faculty mentor. Students who type the same campus join your chapter, and your department can then enter the Championship.",next:"Next: share the invite with your students and HoD so they join your department's chapter. Use \"Copy invite for your HoD\" in the Championship section."}};
+const JOIN_TXT={s:{title:"Which campus are you from?",label:"University, college or school",ph:"Type your university or college",hint:"Type a short name or the full name. We place you with everyone from the same campus.",next:"Next: bring two classmates. Departments with 10 members unlock a spot in the Championship."},
+ f:{title:"Which university or college do you teach at?",label:"Your university or college",ph:"Type your university or college",hint:"You join as your department's faculty mentor. Students who type the same campus join your department, and your department can then enter the Championship.",next:"Next: share the invite with your students and HoD so they join your department. Use \"Copy invite for your HoD\" in the Championship section."}};
 let joinAs="s";
 function paintJoinAs(k){joinAs=k;[...$("joinAs").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.as===k));const t=JOIN_TXT[k];
-  if(!picked)$("joinTitle").textContent=t.title;$("uniLabel").textContent=t.label;$("uniInput").placeholder=t.ph;$("findHint").textContent=t.hint;$("doneNext").textContent=t.next;$("joinBtn").textContent=k==="f"?"Register as faculty mentor":"Join this chapter"}
+  if(!picked)$("joinTitle").textContent=t.title;$("uniLabel").textContent=t.label;$("uniInput").placeholder=t.ph;$("findHint").textContent=t.hint;$("doneNext").textContent=t.next;$("joinBtn").textContent=k==="f"?"Register as faculty mentor":"Join your department"}
 function setJoinAs(k){paintJoinAs(k);const want=k==="f"?"Faculty":"UG / PG student";if((role==="Faculty")!==(k==="f")){const b=[...$("roles").children].find(x=>x.textContent===want);if(b)b.click()}
   const wb=document.querySelector('#whyBox .why-tabs button[data-w="'+k+'"]');if(wb&&wb.getAttribute("aria-selected")!=="true")wb.click()}
 $("joinAs").onclick=e=>{const b=e.target.closest("button");if(b)setJoinAs(b.dataset.as)};
@@ -725,26 +740,26 @@ $("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)retu
     b.append("pageHistory",fac?"0,2,3":"0,1,3");
     const btn=$("joinBtn");btn.disabled=true;btn.textContent="Joining…";
     try{await fetch("https://docs.google.com/forms/d/e/1FAIpQLSevLzEbNyG6ZYZiCrZocpWJderv2wcZ_meiFEdTMZ0fyxOasQ/formResponse",{method:"POST",mode:"no-cors",body:b})}
-    catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again.";btn.disabled=false;btn.textContent="Join this chapter";return}
-    btn.disabled=false;btn.textContent="Join this chapter";myPhoto=null}
+    catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again.";btn.disabled=false;btn.textContent="Join your department";return}
+    btn.disabled=false;btn.textContent="Join your department";myPhoto=null}
   else
   {const btn=$("joinBtn");btn.disabled=true;btn.textContent="Joining…";
     try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({name:nm,email:em,phone:$("phone").value.trim(),university:picked.n,role:fac?"Faculty":"Student",course,department:fac?$("dept").value.trim():$("sdept").value.trim(),post:fac?$("post").value.trim():"",photo:$("consent").checked?myPhoto:null,consent:$("consent").checked,website:$("website").value})}),j=await r.json();
       if(!j.ok){err.hidden=false;err.textContent=j.error||"Could not join. Please try again.";return}
       if(j.photo)myPhoto=j.photo}
     catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again.";return}
-    finally{btn.disabled=false;btn.textContent="Join this chapter"}}
+    finally{btn.disabled=false;btn.textContent="Join your department"}}
   picked.m++;joined=picked;if(picked.isNew){picked.fac=[];picked.stu=[];if(!UNIS.includes(picked))UNIS.push(picked)}
   if($("consent").checked)(fac?picked.fac:picked.stu).unshift({name:nm,me:true,photo:myPhoto,d:design});
   $("stepForm").hidden=true;$("stepDone").hidden=false;
-  $("doneMsg").textContent=(picked.m===1?`${nm}, you founded the ${picked.n} chapter. You are member 1.`:`${nm}, you are member ${picked.m} of the ${picked.n} chapter.`)+($("consent").checked?"":" You chose not to appear on the public Podium.");
+  $("doneMsg").textContent=(picked.m===1?`${nm}, you are the first member from ${picked.n}.`:`${nm}, you are member ${picked.m} from ${picked.n}.`)+($("consent").checked?"":" You chose not to appear on the public Podium.");
   e.target.reset();renderBoard();renderWall();if($("consent").checked)tick(`${nm} just joined ${picked.n}`);myPhoto=null});
 
 // ---------- Leaderboard ----------
 function renderBoard(){const pool=LIVE?UNIS.filter(u=>u.m>0):UNIS;if(!pool.length){$("leaderboard").innerHTML=[1,2,3,4,5].map(i=>`<li><span class="rank">${i}</span><div class="bar" style="--w:0%;border:1.5px dashed #ffffff33;background:transparent"><span style="color:var(--on-navy-muted)">${i===1?"Your campus could be first. Join now and start the count.":"Open spot"}</span></div><span class="cnt">0</span></li>`).join("");return}const top=[...pool].sort((a,b)=>b.m-a.m).slice(0,10);if(joined&&!top.includes(joined))top[9]=joined;const max=top[0].m,ol=$("leaderboard");ol.innerHTML="";
   top.forEach(u=>{const rank=[...UNIS].sort((a,b)=>b.m-a.m).indexOf(u)+1,li=document.createElement("li");if(u===joined)li.className="you";
     li.innerHTML=`<span class="rank">${rank}</span><div class="bar" style="--w:${Math.max(6,u.m/max*100)}%"><span></span></div><span class="cnt">${u.m}</span>`;
-    li.querySelector(".bar span").textContent=u.n+(u===joined?" · your chapter":"");ol.append(li)})}
+    li.querySelector(".bar span").textContent=u.n+(u===joined?" · your department":"");ol.append(li)})}
 renderBoard();
 
 
@@ -773,8 +788,8 @@ function renderWall(){renderStage();const q=norm($("wallSearch").value);
   list.forEach(u=>{const d=document.createElement("article");d.className="dept"+(u===joined?" you":"");
     d.innerHTML=`<header>${crest(u)}<div><h4></h4><small></small></div></header><ul class="faces"></ul>`;
     d.querySelector("h4").textContent=u.n;d.querySelector("small").textContent=`${u.c?u.c+" · ":""}${u.m} member${u.m===1?"":"s"}`;
-    const f=d.querySelector(".faces"),face=(n,t)=>{const li=document.createElement("li");if(n.me)li.className="you";li.append(av(n,t));
-      const sp=document.createElement("span");sp.textContent=nameOf(n);li.append(sp);if(t==="fac"){const b=document.createElement("span");b.className="badge";b.textContent="Mentor";li.append(b)}f.append(li)};
+    const f=d.querySelector(".faces"),face=(n,t)=>{const li=document.createElement("li");if(n.me)li.className="you";const a=av(n,t);if(level(n.b))a.classList.add("lv-"+level(n.b));li.append(a);
+      const sp=document.createElement("span");sp.textContent=nameOf(n);li.append(sp);if(n.b){const bd=document.createElement("span");bd.className="bdg";bd.title=BADGES.filter(x=>n.b.includes(x.k)).map(x=>x.n).join(", ")+" ("+level(n.b)+")";bd.innerHTML=BADGES.filter(x=>n.b.includes(x.k)).map(x=>svg(x.i)).join("");li.append(bd)}if(t==="fac"){const b=document.createElement("span");b.className="badge";b.textContent="Mentor";li.append(b)}f.append(li)};
     u.fac.forEach(n=>face(n,"fac"));u.stu.slice(0,u.fac.length>1?5:6).forEach(n=>face(n,"stu"));
     const rest=u.m-u.fac.length-Math.min(u.stu.length,u.fac.length>1?5:6);
     if(rest>0){const li=document.createElement("li");li.className="plus";li.innerHTML=`<span class="av">+${rest}</span><span>more</span>`;f.append(li)}
@@ -794,11 +809,11 @@ if($("copyInvite"))$("copyInvite").onclick=async e=>{const t="Respected Sir/Mada
   try{await navigator.clipboard.writeText(t);e.target.textContent="Invite copied"}catch{e.target.textContent="Copy not allowed here"}};
 
 // ---------- Persona paths ----------
-const PATHS={"School student":[["Join your school's chapter","See what geography looks like after class 12."],["Play Map Monday","A weekly map puzzle that beats any textbook."],["Enter Landform in My District","School entries are judged in their own category."]],
-"UG / PG student":[["Join your campus chapter","Find seniors and faculty from your own department."],["Enter both Championship rounds","Certificates and a public profile for your CV."],["Follow the opportunity board","Conferences, internships and project posts every Wednesday."]],
-"NET / JRF aspirant":[["Join a study circle","Small groups inside each chapter, paired by paper."],["Teach to learn","Three-Minute Theory is the fastest revision there is."],["Track exam notices","Get the notification the day it is published."]],
-"Research scholar":[["List your research area","Be found by scholars working on the same region or method."],["Use the abstract clinic","Peer review before each conference deadline."],["Mentor a chapter","Leadership experience that selection committees notice."]],
-"Faculty":[["Claim your department's chapter","Verified faculty appear first on the Podium."],["Post openings and calls","Reach students in every department at once."],["Join the jury","Judge Championship entries and host a Podium talk."]]};
+const PATHS={"School student":[["Join with your school","See what geography looks like after class 12."],["Play Map Monday","A weekly map puzzle that beats any textbook."],["Enter Landform in My District","School entries are judged in their own category."]],
+"UG / PG student":[["Join with your department","Find seniors and faculty from your own department."],["Enter both Championship rounds","Certificates and a public profile for your CV."],["Follow the opportunity board","Conferences, internships and project posts every Wednesday."]],
+"NET / JRF aspirant":[["Join a study circle","Small groups inside each department, paired by paper."],["Teach to learn","Three-Minute Theory is the fastest revision there is."],["Track exam notices","Get the notification the day it is published."]],
+"Research scholar":[["List your research area","Be found by scholars working on the same region or method."],["Use the abstract clinic","Peer review before each conference deadline."],["Mentor your department","Leadership experience that selection committees notice."]],
+"Faculty":[["Claim your department","Verified faculty appear first on the Podium."],["Post openings and calls","Reach students in every department at once."],["Join the jury","Judge Championship entries and host a Podium talk."]]};
 const pills=$("personaPills");Object.keys(PATHS).forEach((k,i)=>{const b=document.createElement("button");b.role="tab";b.textContent=k;b.setAttribute("aria-selected",i===1);b.onclick=()=>showPath(k);pills.append(b)});
 function showPath(k){[...pills.children].forEach(b=>b.setAttribute("aria-selected",b.textContent===k));$("personaSteps").innerHTML=PATHS[k].map((s,i)=>`<div><span class="n">STEP ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}
 showPath("UG / PG student");
@@ -811,51 +826,24 @@ $("boardTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$
 
 
 
-// ---------- Season 1 quest ----------
-const ICON={flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+// ---------- Badges ----------
+const ICON={post:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="2"/>',flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  mount:'<path d="M2 20 9 7l4 7 3-4 6 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 10.5 9 12l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2"/>',
  voice:'<rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2"/>',
  pin:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/>',
  cup:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4m-4 3h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-const QUEST=[
- {m:"January",t:"Founding month",i:"flag",start:"2027-01-01",end:"2027-01-31",badge:"Founding Member",
-  lede:"Build your campus chapter before anyone else does.",
-  doo:["Join and bring nine classmates: chapters with 10 members unlock the Championship","Pick a student lead and invite a faculty mentor","Join the first live Podium talk with Dr. Jain"],
-  dates:[["Now","Registrations and championship entries open"],["Mid Jan","First live Podium talk"],["31 Jan","First 25 chapters with 10 members named Founding Chapters"]],
-  earn:"A Founding Member badge on your Podium face, and a Founding Chapter crest your department keeps for good."},
- {m:"February",t:"Landform in My District",i:"mount",start:"2027-02-01",end:"2027-02-28",badge:"Field Explorer",
-  lede:"Step outside. Photograph a landform in your own district and explain how it formed.",
-  doo:["Submit one original photo with its location and 300 words in your own words","See your entry pinned on the live map of India","Get feedback on your abstract before the RGS-IBG deadline"],
-  dates:[["2 Feb","World Wetlands Day photo call"],["24 Feb","Last date for Round 1 entries"],["19 Feb","RGS-IBG abstract deadline: clinic the week before"]],
-  earn:"The Field Explorer badge, your chapter's points, and your photo credited in the national Landform Atlas."},
- {m:"March",t:"Three-Minute Theory",i:"voice",start:"2027-03-01",end:"2027-03-31",badge:"Theory Teller",
-  lede:"Teach one geographical theory on camera in three minutes, as if to a first-year class.",
-  doo:["Record one unedited video with a local example","Check the result on 31 March","Take the Water Day and Meteorological Day quizzes"],
-  dates:[["27 Mar","Last date for video entries"],["22 Mar","World Water Day quiz"],["23 Mar","World Meteorological Day quiz"],["31 Mar","Result"]],
-  earn:"The Theory Teller badge and a place in the free video library taught by students."},
- {m:"April",t:"Research and careers",i:"pin",start:"2027-04-01",end:"2027-04-30",badge:"Mapmaker",
-  lede:"Turn what you learned into a map, a mentor and a plan.",
-  doo:["Book a 20-minute mentor call with a faculty member","Map one ward of your town as a GIS mini-project","Join a NET study circle inside your chapter"],
-  dates:[["Every week","Mentor hours"],["1–30 Apr","GIS mini-project"],["22 Apr","Earth Day chapter activity"]],
-  earn:"The Mapmaker badge for your GIS project. Faculty who mentor get a mentor certificate."}];
-let qSel=0;
-(function(){const now=new Date(),track=$("qTrack");let cur=-1;
-  QUEST.forEach((q,i)=>{const st=new Date(q.start+"T00:00:00"),en=new Date(q.end+"T23:59:59");if(now>=st&&now<=en)cur=i;if(now>en)q.done=true});
-  qSel=cur>=0?cur:(QUEST.findIndex(q=>!q.done)+1?QUEST.findIndex(q=>!q.done):4);
-  QUEST.forEach((q,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.className="node"+(q.done?" done":"")+(i===cur?" now":"");
-    b.innerHTML=`<span class="em">${svg(q.i)}</span><b>${q.m}</b><small>${q.t}</small>`;b.onclick=()=>{qSel=i;renderQuest()};track.append(b)});
-  const p=cur>=0?(cur+ (now-new Date(QUEST[cur].start))/(new Date(QUEST[cur].end)-new Date(QUEST[cur].start)))/4:(QUEST[4].done?1:0);
-  $("qFill").style.setProperty("--p",Math.min(80,Math.max(0,p*80))+"%");
-  const first=new Date(QUEST[0].start+"T00:00:00"),days=Math.ceil((first-now)/864e5);
-  $("qCount").innerHTML=days>0?`Registrations open <b>now</b>`:cur>=0?`Now: <b>${QUEST[cur].t}</b>`:"The 2027 quest is complete";
-  QUEST.forEach(q=>{const m=document.createElement("span");m.className="mini";m.title=q.badge;m.innerHTML=svg(q.i);$("qPass").append(m)});
-  renderQuest()})();
-function renderQuest(){const q=QUEST[qSel];[...$("qTrack").querySelectorAll(".node")].forEach((b,i)=>b.setAttribute("aria-selected",i===qSel));
-  $("qPanel").innerHTML=`<div><p class="eyebrow">${q.m} 2027</p><h3>${q.t}</h3><p class="lede">${q.lede}</p><ul>${q.doo.map(x=>`<li><span>${x}</span></li>`).join("")}</ul></div>
-   <div><div class="dates">${q.dates.map(d=>`<div class="date"><span class="d">${d[0]}</span><span>${d[1]}</span></div>`).join("")}</div>
-   <div class="earn"><span class="em">${svg(q.i)}</span><div><small>You earn: ${q.badge}</small><p>${q.earn}</p></div></div></div>`}
-$("qTrack").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){qSel=(qSel+(e.key==="ArrowRight"?1:4))%5;renderQuest();$("qTrack").querySelectorAll(".node")[qSel].focus()}});
+const BADGES=[
+ {k:"E",n:"Explorer",i:"flag",how:"Join School to Campus.",go:"#join",cta:"Join"},
+ {k:"M",n:"Map Reader",i:"pin",how:"Answer a Map Monday puzzle.",go:"#week",cta:"Try this week's map"},
+ {k:"F",n:"Field Geographer",i:"mount",how:"Send your Round 1 landform entry.",go:"#entryForm",cta:"Enter Round 1",r:1},
+ {k:"T",n:"Theory Teller",i:"voice",how:"Send your Round 2 video entry.",go:"#entryForm",cta:"Enter Round 2",r:2},
+ {k:"C",n:"Contributor",i:"post",how:"Get a post approved on the faculty and community board.",go:"#shareForm",cta:"Post something"}];
+const level=b=>{const n=(b||"").length;return n>=5?"gold":n>=3?"silver":n>=1?"bronze":""};
+(function(){const ol=$("ladder");BADGES.forEach((x,i)=>{const li=document.createElement("li");
+  li.innerHTML=`<span class="em">${svg(x.i)}</span><span class="step">Badge ${i+1}</span><b>${x.n}</b><p>${x.how}</p><a href="${x.go}">${x.cta}</a>`;
+  if(x.r)li.querySelector("a").addEventListener("click",()=>{const t=document.querySelector(`#rTabs [data-r="${x.r}"]`);if(t)t.click()});
+  ol.append(li)})})();
 
 // ---------- This week (weekly.json) ----------
 const normA=s=>s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"");
@@ -975,7 +963,7 @@ async function loadLive(){if(!SCRIPT_URL)return;
     const find=n=>{let u=UNIS.find(x=>x.n===n);if(!u){const r=resolve(n);if(r[0]&&r[0].sc===100&&(!r[1]||r[1].sc<100))u=r[0].u}
       if(!u){u={id:UNIS.length,n,c:"",m:0,nn:norm(n),keys:new Set([norm(n),acro(n)]),a:[],fac:[],stu:[]};UNIS.push(u)}return u};
     Object.entries(j.counts||{}).forEach(([n,c])=>{if(n)find(n).m+=c});
-    (j.members||[]).forEach(m=>{if(!m.u)return;const u=find(m.u);(m.r==="Faculty"?u.fac:u.stu).push({name:m.n,photo:m.p,d:m.d})});
+    (j.members||[]).forEach(m=>{if(!m.u)return;const u=find(m.u);(m.r==="Faculty"?u.fac:u.stu).push({name:m.n,photo:m.p,d:m.d,b:m.b||""})});
     document.querySelectorAll(".sample").forEach(x=>x.hidden=true);
     
     const recent=(j.members||[]).filter(m=>m.t).sort((a,b)=>b.t<a.t?-1:1).slice(0,12).map(m=>`${m.n} joined ${m.u}`);
