@@ -149,7 +149,6 @@ function boardSheet() {
     sh.setFrozenRows(1);
     sh.getRange('I2:I').setDataValidation(SpreadsheetApp.newDataValidation()
       .requireValueInList(['Pending', 'Approved', 'Rejected'], true).build());
-    sh.getRange('J2:J').insertCheckboxes();
   }
   return sh;
 }
@@ -170,7 +169,9 @@ function addPost(d) {
       .filter(r => String(r[6]).toLowerCase() === email && r[0] instanceof Date && r[0].getTime() > since).length;
     if (recent >= 5) return out({ok: false, error: 'You have sent 5 posts today. Please try again tomorrow.'});
   }
-  sh.appendRow([new Date(), type, title, link, desc, name, email, clean(d.org, 150), 'Pending', false]);
+  const next = sh.getRange('A:A').getValues().filter(r => r[0] !== '').length + 1;
+  sh.getRange(next, 1, 1, 10).setValues([[new Date(), type, title, link, desc, name, email, clean(d.org, 150), 'Pending', false]]);
+  sh.getRange(next, 10).insertCheckboxes();
   return out({ok: true});
 }
 
