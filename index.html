@@ -702,12 +702,12 @@ const JOIN_TXT={s:{title:"Which campus are you from?",label:"University, college
  f:{title:"Which university or college do you teach at?",label:"Your university or college",ph:"Type your university or college",hint:"You join as your department's faculty mentor. Students who type the same campus join your chapter, and your department can then enter the Championship.",next:"Next: share the invite with your students and HoD so they join your department's chapter. Use \"Copy invite for your HoD\" in the Championship section."}};
 let joinAs="s";
 function paintJoinAs(k){joinAs=k;[...$("joinAs").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.as===k));const t=JOIN_TXT[k];
-  if(!picked)$("joinTitle").textContent=t.title;$("uniLabel").textContent=t.label;$("uniInput").placeholder=t.ph;$("findHint").textContent=t.hint;$("doneNext").textContent=t.next}
+  if(!picked)$("joinTitle").textContent=t.title;$("uniLabel").textContent=t.label;$("uniInput").placeholder=t.ph;$("findHint").textContent=t.hint;$("doneNext").textContent=t.next;$("joinBtn").textContent=k==="f"?"Register as faculty mentor":"Join this chapter"}
 function setJoinAs(k){paintJoinAs(k);const want=k==="f"?"Faculty":"UG / PG student";if((role==="Faculty")!==(k==="f")){const b=[...$("roles").children].find(x=>x.textContent===want);if(b)b.click()}
   const wb=document.querySelector('#whyBox .why-tabs button[data-w="'+k+'"]');if(wb&&wb.getAttribute("aria-selected")!=="true")wb.click()}
 $("joinAs").onclick=e=>{const b=e.target.closest("button");if(b)setJoinAs(b.dataset.as)};
 function joinFromLink(){const h=location.hash.toLowerCase(),q=new URLSearchParams(location.search).get("join");const k=(h==="#join-faculty"||h==="#faculty"||q==="faculty"||q==="teacher")?"f":(h==="#join-student"||q==="student")?"s":null;
-  if(!k)return;setJoinAs(k);setTimeout(()=>{$("join").scrollIntoView({behavior:"smooth",block:"start"})},50)}
+  if(!k)return;setJoinAs(k);const go=()=>{const y=$("join").getBoundingClientRect().top+scrollY-(document.querySelector("header")?.offsetHeight||0)-12;scrollTo({top:y,behavior:"smooth"})};setTimeout(go,300);setTimeout(go,1200)}
 window.addEventListener("hashchange",joinFromLink);
 $("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)return;const err=$("formErr"),nm=$("fullName").value.trim(),em=$("email").value.trim(),fac=role==="Faculty";
   const msg=!nm?"Enter your name.":!/^\S+@\S+\.\S+$/.test(em)?"Enter a valid email address.":fac&&(!$("dept").value.trim()||!$("post").value.trim())?"Faculty members: add your department and post.":"";
