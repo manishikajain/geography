@@ -40,7 +40,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 </style>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">School <i>to</i> Campus · Geography</a>
-  <nav aria-label="Sections"><a href="#championship">Championship</a><a href="#board">Opportunities</a><a href="#week">This week</a><a href="#season">Season 1</a><a href="#partners">Community board</a></nav>
+  <nav aria-label="Sections"><a href="#championship">Championship</a><a href="#board">Opportunities</a><a href="#videos">Videos</a><a href="#week">This week</a><a href="#season">Season 1</a><a href="#partners">Community board</a></nav>
   <button type="button" class="lang" id="langBtn" translate="no">हिंदी</button><a class="btn" href="#join" style="padding:.45em 1em;font-size:.95rem">Find your campus</a>
 </div></header>
 
@@ -476,6 +476,28 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 @media (max-width:760px){.qpanel{grid-template-columns:1fr}.node .em{width:46px;height:46px}.node .em svg{width:22px;height:22px}.track::before,.track .fill{top:49px}.node small{display:none}}
 @media (max-width:860px){.rhythm{grid-template-columns:1fr 1fr}}
 </style>
+<style>
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--navy)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .poster{position:absolute;inset:0;display:grid;place-items:center;gap:10px;align-content:center;color:var(--on-navy);font:600 1.1rem var(--font);cursor:pointer;border:0;background:radial-gradient(circle at 50% 45%,var(--navy-2),var(--navy));width:100%}
+.vid .poster span.play{width:72px;height:72px;border-radius:50%;background:var(--sun-fill);display:grid;place-items:center;color:#12281f;font-size:1.8rem}
+.vid .poster small{color:var(--on-navy-muted);font-weight:400;font-size:.9rem}
+#vidTabs{overflow-x:auto;flex-wrap:nowrap}#vidTabs button{white-space:nowrap}
+</style>
+<section id="videos"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Watch and learn</p><h2>Geography videos by Dr. Manishika Jain</h2><p>Free lessons from the Examrace YouTube channel. Pick a topic, press play, and the full playlist runs in order.</p></div>
+  <div class="tabs" role="tablist" id="vidTabs"><button type="button" role="tab" aria-selected="true" data-list="PLW9kB_HKs3_NtPsdNsuhPVl__bqXlMwiI">Geography tutorials</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_OzebrtwQ7OGErlGRgBDag6">UGC NET JRF</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_MNeg5iFqq6SBMUBMbSt02I">Physical geography</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_OhMbpppL4ngV-hSWkLshO7">Human geography</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_NsG49m3ONPsIhrLwWpIoWS">India</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_PDTj70wle8Igz8mEKixApS">Maps</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_P1IwrsHJcBCn1D2jjGI_QN">GIS and remote sensing</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_MAXDuRw8ckV57vTZVGFjYs">Climatology</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_MDvH80k3TsWrTdloHE6Qvm">CUET PG</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_MrNq9-_WQe_VxtlwJ7xazr">UPSC optional</button><button type="button" role="tab" aria-selected="false" data-list="PLW9kB_HKs3_N2X42HiQGsG1oGaRS9HTKe">NCERT 6 to 12</button></div>
+  <div class="vid" id="vidBox"><button type="button" class="poster" id="vidPlay"><span class="play" aria-hidden="true">&#9654;</span><span id="vidName">Geography tutorials</span><small>Plays here from YouTube</small></button></div>
+  <p class="note" style="margin-top:14px"><a href="https://www.youtube.com/@Examrace/playlists" id="vidMore">Open this playlist on YouTube</a> · <a href="https://www.youtube.com/@Examrace?sub_confirmation=1">Subscribe to Examrace</a></p>
+</div></section>
+<script>
+(function(){const t=document.getElementById("vidTabs"),box=document.getElementById("vidBox"),more=document.getElementById("vidMore");let cur=t.querySelector("button");
+function poster(){box.innerHTML='<button type="button" class="poster" id="vidPlay"><span class="play" aria-hidden="true">&#9654;</span><span></span><small>Plays here from YouTube</small></button>';box.querySelector("span:not(.play)").textContent=cur.textContent;box.firstChild.onclick=play;}
+function play(){box.innerHTML='<iframe loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';box.firstChild.title=cur.textContent+" videos";box.firstChild.src="https://www.youtube-nocookie.com/embed/videoseries?list="+cur.dataset.list+"&autoplay=1&rel=0";}
+function pick(b){t.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));cur=b;more.href="https://www.youtube.com/playlist?list="+b.dataset.list;poster();}
+t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
+</script>
+
 <section id="season"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Season 1 · January to May 2027</p><h2>A reason to come back every week</h2><p>Three weekly habits, and one big moment each month. Dates are proposed.</p></div>
   <div class="rhythm">
