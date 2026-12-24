@@ -191,7 +191,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 <section id="championship"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">First event · free entry</p><h2>National Inter-Department Geography Championship 2027</h2><p>Open to geography and allied departments in India and around the world. Two rounds that reward going outside and thinking aloud. Neither can be handed to a chatbot.</p></div>
   <div class="rounds">
-    <div class="round"><span class="tag">Round 1 · Entries till 24 February 2027</span><h3>Landform in My District</h3><p>Photograph a landform within your own district and explain how it formed, in your own words.</p><dl><dt>Submit</dt><dd>One original photo with location, plus 300 words</dd><dt>Judged on</dt><dd>Field observation, process explanation, originality</dd><dt>Builds</dt><dd>A national Landform Atlas, district by district</dd><dt>Last date</dt><dd><b style="color:var(--ink)">24 February 2027, 11:59 PM IST</b></dd></dl></div>
+    <div class="round"><span class="tag">Round 1 · Entries till 24 February 2027</span><h3>Landform in My District</h3><p>Photograph a landform within your own district and explain how it formed, in your own words.</p><dl><dt>Submit</dt><dd>One original photo, with an explanation of up to 300 words</dd><dt>Judged on</dt><dd>Field observation, process explanation, originality</dd><dt>Builds</dt><dd>A national Landform Atlas, district by district</dd><dt>Last date</dt><dd><b style="color:var(--ink)">24 February 2027, 11:59 PM IST</b></dd></dl></div>
     <div class="round"><span class="tag">Round 2 · Entries till 27 March 2027</span><h3>Three-Minute Theory</h3><p>Explain one geographical theory on camera in three minutes, as if to a first-year class.</p><dl><dt>Submit</dt><dd>One unedited video, face visible, no slides read aloud</dd><dt>Judged on</dt><dd>Clarity, a local example, confidence</dd><dt>Builds</dt><dd>A free video library taught by students</dd><dt>Last date</dt><dd><b style="color:var(--ink)">27 March 2027, 11:59 PM IST</b></dd></dl></div>
   </div>
 
@@ -272,15 +272,15 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h3>Submit your entry</h3><div class="rtabs" id="rTabs"><button type="button" aria-pressed="true" data-r="1">Round 1: Landform</button><button type="button" aria-pressed="false" data-r="2">Round 2: Theory</button></div></div>
     <p class="hint" id="rWindow"></p>
     <div class="grid3"><div><label for="eName">Your name</label><input type="text" id="eName" autocomplete="name"></div><div><label for="eEmail">Email (not shown)</label><input type="email" id="eEmail" autocomplete="email"></div><div><label for="ePhone">Phone (optional)</label><input type="text" id="ePhone" autocomplete="tel"></div></div>
-    <div class="grid3"><div><label for="eCampus">University or college</label><input type="text" id="eCampus" placeholder="Full name of your campus"></div><div><label for="eDept">Department</label><input type="text" id="eDept" placeholder="Department of Geography"></div><div><label for="eMentor">Faculty mentor</label><input type="text" id="eMentor" placeholder="Name of your mentor"></div></div>
+    <div class="grid3"><div><label for="eCampus">University or college (optional)</label><input type="text" id="eCampus" placeholder="Full name of your campus"></div><div><label for="eDept">Department (optional)</label><input type="text" id="eDept" placeholder="Department of Geography"></div><div><label for="eMentor">Faculty mentor (optional)</label><input type="text" id="eMentor" placeholder="Name of your mentor"></div></div>
     <div id="r1Fields" style="display:grid;gap:12px">
-      <div class="grid3"><div><label for="eLandform">Landform</label><input type="text" id="eLandform" placeholder="Meander, ravine, alluvial fan…"></div><div><label for="eDistrict">District and state</label><input type="text" id="eDistrict" placeholder="Chambal ravines, Morena, Madhya Pradesh"></div><div><label for="eLoc">Exact location (optional)</label><input type="text" id="eLoc" placeholder="Village, or latitude and longitude"></div></div>
+      <div class="grid3"><div><label for="eLandform">Landform (optional)</label><input type="text" id="eLandform" placeholder="Meander, ravine, alluvial fan…"></div><div><label for="eDistrict">District and state (optional)</label><input type="text" id="eDistrict" placeholder="Chambal ravines, Morena, Madhya Pradesh"></div><div><label for="eLoc">Exact location (optional)</label><input type="text" id="eLoc" placeholder="Village, or latitude and longitude"></div></div>
       <div><label for="ePhoto">Your photo (JPEG or PNG, taken by you)</label><input type="file" id="ePhoto" accept="image/*"></div>
-      <div><label for="eDesc">How it formed, in your own words (up to 300 words)</label><textarea id="eDesc"></textarea><div class="wc" id="eWc">0 / 300 words</div></div>
+      <div><label for="eDesc">How it formed, in your own words (optional, up to 300 words)</label><textarea id="eDesc"></textarea><div class="wc" id="eWc">0 / 300 words</div></div>
     </div>
     <div id="r2Fields" hidden style="display:grid;gap:12px">
-      <div class="grid2"><div><label for="eTheory">Theory</label><input type="text" id="eTheory" placeholder="Davis's cycle of erosion, Christaller's central place theory…"></div><div><label for="eVideo">Video link (YouTube unlisted or Google Drive, viewable by link)</label><input type="url" id="eVideo" placeholder="https://"></div></div>
-      <div><label for="eExample">Your local example, in one or two sentences</label><input type="text" id="eExample"></div>
+      <div class="grid2"><div><label for="eTheory">Theory (optional)</label><input type="text" id="eTheory" placeholder="Davis's cycle of erosion, Christaller's central place theory…"></div><div><label for="eVideo">Video link (YouTube unlisted or Google Drive, viewable by link)</label><input type="url" id="eVideo" placeholder="https://"></div></div>
+      <div><label for="eExample">Your local example, in one or two sentences (optional)</label><input type="text" id="eExample"></div>
     </div>
     <label class="check" for="eDecl"><input type="checkbox" id="eDecl"> <span>This is my own work. The photo or video is mine, and the explanation is in my own words, not written by AI.</span></label>
     <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="eWebsite">Leave empty</label><input type="text" id="eWebsite" tabindex="-1" autocomplete="off"></div>
@@ -604,7 +604,7 @@ footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target="_blank";if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim()}}catch(x){}},true);
 
 // ---------- Backend: paste the Apps Script web app URL between the quotes ----------
-const SCRIPT_URL="";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzQjUNLnX5NZHg0wDmPGpv33k1LxHf6TTB_wgO7mBX0N1l9FoT1_mijdf4iHPei5XEVHw/exec";
 // ---------- Campus directory: canonical name, city, extra aliases, sample member count ----------
 const UNIS=[
 ["Jawaharlal Nehru University","New Delhi",["jnu","csrd"],14],["University of Delhi","Delhi",["du","delhi university","delhi school of economics","dse"],22],
@@ -879,9 +879,9 @@ $("eDesc").addEventListener("input",()=>{const w=words($("eDesc").value);$("eWc"
 $("ePhoto").addEventListener("change",e=>{const f=e.target.files[0];ePhoto=null;if(!f)return;const img=new Image();img.onload=()=>{const m=1600,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);ePhoto=c.toDataURL("image/jpeg",.82);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)});
 renderRound();
 $("entryForm").addEventListener("submit",async e=>{e.preventDefault();const v=id=>$(id).value.trim(),err=$("eErr");$("eOk").hidden=true;
-  const msg=!v("eName")?"Add your name.":!/^\S+@\S+\.\S+$/.test(v("eEmail"))?"Enter a valid email address.":!v("eCampus")||!v("eDept")?"Add your campus and department.":
-    eRound==1&&(!v("eLandform")||!v("eDistrict"))?"Add the landform and its district.":eRound==1&&!ePhoto?"Add your photo.":eRound==1&&words(v("eDesc"))<60?"Write at least 60 words on how the landform formed.":eRound==1&&words(v("eDesc"))>300?"Keep the explanation to 300 words.":
-    eRound==2&&!v("eTheory")?"Add the theory you explain.":eRound==2&&!safeLink(v("eVideo"))?"Add a video link starting with https://":!$("eDecl").checked?"Tick the declaration that this is your own work.":"";
+  const msg=!v("eName")?"Add your name.":!/^\S+@\S+\.\S+$/.test(v("eEmail"))?"Enter a valid email address.":
+    eRound==1&&!ePhoto?"Add your photo.":eRound==1&&words(v("eDesc"))>300?"Keep the explanation to 300 words or fewer.":
+    eRound==2&&!safeLink(v("eVideo"))?"Add a video link starting with https://":!$("eDecl").checked?"Tick the declaration that this is your own work.":"";
   err.hidden=!msg;err.textContent=msg;if(msg)return;
   if(roundState(eRound)!=="open"){err.hidden=false;err.textContent=ROUNDS[eRound].label;return}
   if(!SCRIPT_URL){const t=`Championship 2027 entry, Round ${eRound}\nName: ${v("eName")}\nEmail: ${v("eEmail")}\nCampus: ${v("eCampus")}\nDepartment: ${v("eDept")}\nMentor: ${v("eMentor")}\n`+(eRound==1?`Landform: ${v("eLandform")}\nDistrict: ${v("eDistrict")}\nLocation: ${v("eLoc")}\nExplanation: ${v("eDesc")}\n(I am attaching my photo)`:`Theory: ${v("eTheory")}\nVideo: ${v("eVideo")}\nLocal example: ${v("eExample")}`);window.open("https://wa.me/919998008851?text="+encodeURIComponent(t),"_blank","noopener");$("eOk").hidden=false;$("eOk").textContent=eRound==1?"WhatsApp has opened with your entry filled in. Attach your photo and send it, or email both to admin@examrace.com.":"WhatsApp has opened with your entry filled in. Send it to us there, or email it to admin@examrace.com.";return}

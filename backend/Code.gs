@@ -224,15 +224,13 @@ function addEntry(d) {
   if (now < new Date(WINDOWS[round][0]) || now > new Date(WINDOWS[round][1]))
     return out({ok: false, error: round === 1 ? 'Round 1 entries closed on 24 February 2027.' : 'Round 2 entries closed on 27 March 2027.'});
   const name = clean(d.name, 80), email = clean(d.email, 120).toLowerCase(), campus = clean(d.campus, 150), dept = clean(d.department, 120);
-  if (!name || !/^\S+@\S+\.\S+$/.test(email) || !campus || !dept) return out({ok: false, error: 'Add your name, email, campus and department.'});
+  if (!name || !/^\S+@\S+\.\S+$/.test(email)) return out({ok: false, error: 'Add your name and a valid email.'});
   const desc = String(d.description || '').trim(), words = (desc.match(/\S+/g) || []).length;
   let video = clean(d.video, 400);
   if (round === 1) {
-    if (!clean(d.landform) || !clean(d.district)) return out({ok: false, error: 'Add the landform and its district.'});
-    if (words < 60 || words > 300) return out({ok: false, error: 'The explanation should be 60 to 300 words.'});
+    if (words > 300) return out({ok: false, error: 'Keep the explanation to 300 words or fewer.'});
     if (typeof d.photo !== 'string' || !/^data:image\/jpeg;base64,/.test(d.photo) || d.photo.length > 4e6) return out({ok: false, error: 'Add your photo again (JPEG or PNG).'});
   } else {
-    if (!clean(d.theory)) return out({ok: false, error: 'Add the theory you explain.'});
     if (!/^https?:\/\//i.test(video)) return out({ok: false, error: 'Add a video link starting with https://'});
   }
   const ss = SpreadsheetApp.openById(RESP_ID);
