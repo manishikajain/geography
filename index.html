@@ -173,6 +173,11 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
       <div class="done" id="stepDone" hidden>
         <h2>You are in.</h2><p id="doneMsg"></p>
         <a class="btn wa-join" id="waJoin" hidden target="_blank" rel="noopener" style="background:#25d366;color:#05310f">Join the Geography School to Campus WhatsApp group</a>
+        <div class="share-box" style="border:1px solid var(--sun-fill);border-radius:12px;padding:14px 16px;display:grid;gap:8px">
+          <strong style="color:var(--sun-fill)">Share with your friends and rise together</strong>
+          <p class="hint" style="margin:0">Every classmate who joins moves your department up the Podium. 10 members unlock the Championship, and the top department wins a trophy and an ₹11,000 student kit.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" id="shareWa" target="_blank" rel="noopener" style="background:#25d366;color:#05310f">Share on WhatsApp</a><button class="btn ghost" type="button" id="shareCopy">Copy invite link</button></div>
+        </div>
         <p class="hint" id="doneNext">Next: bring two classmates. Departments with 10 members unlock a spot in the Championship.</p>
         <a class="btn ghost" href="#wall" style="justify-self:start">See your name on the department wall</a>
       </div>
@@ -755,6 +760,10 @@ $("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)retu
   if($("consent").checked)(fac?picked.fac:picked.stu).unshift({name:nm,me:true,photo:myPhoto,d:design});
   $("stepForm").hidden=true;$("stepDone").hidden=false;
   $("doneMsg").textContent=(picked.m===1?`${nm}, you are the first member from ${picked.n}.`:`${nm}, you are member ${picked.m} from ${picked.n}.`)+($("consent").checked?"":" You chose not to appear on the public Podium.");
+  {const link="https://geography.schooltocampus.com/?campus="+encodeURIComponent(picked.n)+"#join",
+    msg=`I just joined School to Campus, the free geography portal by Examrace. Join our ${picked.n} department on the national Podium: cash prizes up to ₹5,100, weekly map puzzles and opportunities, all free. Join in a minute: ${link}`;
+   $("shareWa").href="https://wa.me/?text="+encodeURIComponent(msg);
+   $("shareCopy").onclick=async()=>{try{await navigator.clipboard.writeText(msg);$("shareCopy").textContent="Copied. Paste it anywhere"}catch(x){prompt("Copy this invite:",msg)}}}
   e.target.reset();renderBoard();renderWall();if($("consent").checked)tick(`${nm} just joined ${picked.n}`);myPhoto=null});
 
 // ---------- Leaderboard ----------
