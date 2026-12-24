@@ -10,6 +10,9 @@
  *    sheet, only for people who ticked consent. Row 2 (Dr. Jain) is never touched.
  *  - Community board posts: private sheet, tab "Board posts". Nothing appears on the
  *    website until you set Status to Approved. Tick Featured for organisations' listings.
+ *  - Map Monday answers: private sheet, tab "Map Monday entries". The first correct answer
+ *    from someone who ticked "show my name" is shown on the site the next Monday.
+ *  - Next-subject votes from the main homepage: private sheet, tab "Subject votes".
  *  - The website reads only name, role, designation, university, photo and join date
  *    of consenting members, plus a member count per campus. Email and phone never leave
  *    the private sheet.
@@ -50,6 +53,8 @@ function doPost(e) {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.website) return out({ok: true});                       // honeypot: bots fill this
     if (d.kind === 'post') return addPost(d);
+    if (d.kind === 'vote') return addVote(d);
+    if (d.kind === 'guess') return addGuess(d);
     const name  = clean(d.name, 80);
     const email = clean(d.email, 120).toLowerCase();
     const uni   = clean(d.university, 150);
@@ -115,7 +120,7 @@ function doGet() {
   const f = pod.getRange(2, 1, 1, 4).getValues()[0];
   const founder = {n: f[0], d: f[1], u: f[2], p: imgLink(f[3])};
 
-  const json = JSON.stringify({ok: true, total: rows.length, counts: counts, members: members, founder: founder, posts: approvedPosts()});
+  const json = JSON.stringify({ok: true, total: rows.length, counts: counts, members: members, founder: founder, posts: approvedPosts(), votes: voteCounts(), mapWinners: mapWinners()});
   cache.put('pub', json, 60);
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
@@ -175,6 +180,80 @@ function approvedPosts() {
                 n: r[5], o: r[7], f: r[9] === true}))
     .sort((a, b) => (b.f - a.f) || (b.t > a.t ? 1 : -1))
     .slice(0, 60);
+}
+
+/* ---------- Next-subject vote (main homepage) ---------- */
+const VOTE_TAB = 'Subject votes';
+const SUBJECTS = ['Environmental Science','Geology and Earth Sciences','Economics','History','Political Science','Sociology'];
+function voteSheet() {
+  const ss = SpreadsheetApp.openById(RESP_ID);
+  let sh = ss.getSheetByName(VOTE_TAB);
+  if (!sh) { sh = ss.insertSheet(VOTE_TAB); sh.appendRow(['Updated','Voter','Subject']); sh.setFrozenRows(1); }
+  return sh;
+}
+function addVote(d) {
+  const subj = SUBJECTS.indexOf(d.subject) !== -1 ? d.subject : '';
+  const voter = clean(d.voter, 40);
+  if (!subj || !voter) return out({ok: false, error: 'Pick a subject.'});
+  const sh = voteSheet(), n = sh.getLastRow() - 1;
+  if (n > 0) {                                   // one vote per browser: moving it replaces the old one
+    const ids = sh.getRange(2, 2, n, 1).getValues().flat().map(String);
+    const i = ids.indexOf(voter);
+    if (i !== -1) { sh.getRange(i + 2, 1, 1, 3).setValues([[new Date(), voter, subj]]); CacheService.getScriptCache().remove('pub'); return out({ok: true}); }
+  }
+  sh.appendRow([new Date(), voter, subj]);
+  CacheService.getScriptCache().remove('pub');
+  return out({ok: true});
+}
+function voteCounts() {
+  const sh = SpreadsheetApp.openById(RESP_ID).getSheetByName(VOTE_TAB), c = {};
+  if (!sh || sh.getLastRow() < 2) return c;
+  sh.getRange(2, 3, sh.getLastRow() - 1, 1).getValues().flat().forEach(s => { if (s) c[s] = (c[s] || 0) + 1; });
+  return c;
+}
+
+/* ---------- Map Monday ---------- */
+const GUESS_TAB = 'Map Monday entries';
+const WEEKLY_URL = 'https://geography.schooltocampus.com/weekly.json';
+function weekly() {
+  const c = CacheService.getScriptCache(), hit = c.get('weekly');
+  if (hit) return JSON.parse(hit);
+  const txt = UrlFetchApp.fetch(WEEKLY_URL, {muteHttpExceptions: true, followRedirects: true}).getContentText();
+  c.put('weekly', txt, 600);
+  return JSON.parse(txt);
+}
+function sha256(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
+    .map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
+}
+function normAnswer(s) {
+  return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+}
+function addGuess(d) {
+  const name = clean(d.name, 80), email = clean(d.email, 120).toLowerCase();
+  if (!name || !/^\S+@\S+\.\S+$/.test(email)) return out({ok: false, error: 'Add your name and a valid email.'});
+  let w; try { w = weekly(); } catch (e) { return out({ok: false, error: 'Please try again in a minute.'}); }
+  const m = w.mapMonday || {};
+  if (d.puzzle !== m.id) return out({ok: false, error: 'This puzzle has closed. A new one is up on the page.'});
+  const correct = (m.answerHashes || []).indexOf(sha256(normAnswer(d.guess))) !== -1;
+  const ss = SpreadsheetApp.openById(RESP_ID);
+  let sh = ss.getSheetByName(GUESS_TAB);
+  if (!sh) { sh = ss.insertSheet(GUESS_TAB); sh.appendRow(['Timestamp','Puzzle','Name','Campus','Email','Answer','Clues used','Correct','Show name']); sh.setFrozenRows(1); }
+  const n = sh.getLastRow() - 1;
+  if (n > 0 && sh.getRange(2, 1, n, 8).getValues().some(r => r[1] === m.id && String(r[4]).toLowerCase() === email && r[7] === true))
+    return out({ok: false, error: 'You have already answered this week. See you next Monday.'});
+  sh.appendRow([new Date(), m.id, name, clean(d.campus, 120), email, clean(d.guess, 80), Number(d.clues) || 0, correct, !!d.consent]);
+  CacheService.getScriptCache().remove('pub');
+  return out({ok: true, correct: correct});
+}
+function mapWinners() {
+  const sh = SpreadsheetApp.openById(RESP_ID).getSheetByName(GUESS_TAB), w = {};
+  if (!sh || sh.getLastRow() < 2) return w;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues()
+    .filter(r => r[7] === true && r[8] === true)
+    .sort((a, b) => a[0] - b[0])
+    .forEach(r => { if (!w[r[1]]) w[r[1]] = r[2] + (r[3] ? ', ' + r[3] : ''); });
+  return w;
 }
 
 /* ---------- Helpers ---------- */

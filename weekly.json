@@ -1,0 +1,173 @@
+{
+ "week": "2026-12-21",
+ "updated": "2026-12-24",
+ "mapMonday": {
+  "id": "2026-12-21",
+  "lat": -10.88,
+  "lon": -165.85,
+  "question": "Name this place.",
+  "clues": [
+   "A small coral atoll in the South Pacific, at about 10.9° S and 165.9° W, home to a few hundred people.",
+   "Sailors once knew it by an English name that warned them about its reefs.",
+   "In mid-December 2026 Cyclone Yani passed close by, weeks after another cyclone, and part of its shoreline retreated by more than 13 metres."
+  ],
+  "answerHashes": [
+   "65e3326f5728407ea45bf3589a07035358807912103103b7f82d1c4570620852",
+   "4cbfa7c60962c7545db74a97fee963af1df759e7e12ae597d0ed51d639f804ff",
+   "e4feb594a783ae48ada4e205d7b03660d90eb395b535bc11b8d3498493767515",
+   "dc00cf039865fa977353889707b6aafb27a4ffef942dc6893b656e9610db8a18",
+   "77ec983c9ac9a1bb55989659570cc67c6c2f0368a3765886c9c7b8aa0f649ef9"
+  ],
+  "lastWeek": null
+ },
+ "places": [
+  {
+   "name": "Chinakuri, Asansol",
+   "area": "Paschim Bardhaman, West Bengal",
+   "scope": "India",
+   "date": "13–18 Dec",
+   "lat": 23.7,
+   "lon": 86.9,
+   "headline": "A methane explosion at the Chinakuri No. 3 underground colliery trapped dozens of miners; the death toll had reached 42 by 18 December.",
+   "why": "Raniganj coalfield, India's oldest: deep, gassy seams in the Damodar valley.",
+   "src": "Down To Earth",
+   "url": "https://www.downtoearth.org.in/amp/story/mining/chinakuri-mine-explosion-what-happened-and-could-the-tragedy-have-been-prevented"
+  },
+  {
+   "name": "Gulmarg, Sonamarg and Gurez",
+   "area": "Jammu and Kashmir",
+   "scope": "India",
+   "date": "21 Dec",
+   "lat": 34.05,
+   "lon": 74.38,
+   "headline": "Fresh snow fell as Chillai Kalan, Kashmir's harshest 40-day winter spell, began on 21 December, with another western disturbance due from 23 December.",
+   "why": "Western disturbances: Mediterranean-origin lows that bring winter snow to the Himalaya.",
+   "src": "Skymet Weather",
+   "url": "https://skymetweather.com/content/weather-news-and-analysis/red-fog-alerts-across-uttar-pradeshs-terai-fresh-snow-over-kashmirs-passes-new-system-in-bay-of-bengal"
+  },
+  {
+   "name": "Dudhwa Tiger Reserve",
+   "area": "Lakhimpur Kheri, Uttar Pradesh",
+   "scope": "India",
+   "date": "13–18 Dec",
+   "lat": 28.5,
+   "lon": 80.65,
+   "headline": "Assam agreed to send 30 wild water buffaloes to bring the species back to Dudhwa, where it disappeared about four decades ago; a 1,349 sq km eco-sensitive zone has also been notified.",
+   "why": "Terai grasslands and wetlands at the foot of the Himalaya, on the Nepal border.",
+   "src": "Blackbook current affairs",
+   "url": "https://blackbook.co.in/current-affairs/december-2026"
+  },
+  {
+   "name": "Dhubri–Phulbari bridge",
+   "area": "Brahmaputra, Assam–Meghalaya",
+   "scope": "India",
+   "date": "21 Dec",
+   "lat": 26.02,
+   "lon": 89.98,
+   "headline": "The bridge over the Brahmaputra is 83 percent complete and is expected to be India's longest river bridge when it opens, targeted for September 2028.",
+   "why": "A braided river several kilometres wide, crossed near where it enters Bangladesh.",
+   "src": "Bankersadda",
+   "url": "https://www.bankersadda.com/daily-current-affairs-and-gk-updates-21st-december-2026/"
+  },
+  {
+   "name": "San Gabán, Puno",
+   "area": "Peru",
+   "scope": "World",
+   "date": "21 Dec",
+   "lat": -13.44,
+   "lon": -70.4,
+   "headline": "A landslide swept vehicles off the Interoceanic Highway, killing at least 23 people and cutting the link between Puno and Madre de Dios, days after a deadly slide in Huancavelica.",
+   "why": "Steep eastern Andean slopes saturated by El Niño rains.",
+   "src": "The Star (Reuters)",
+   "url": "https://www.thestar.com.my/news/world/2026/12/23/landslide-in-southern-peru-kills-at-least-23-people"
+  },
+  {
+   "name": "Muisne, Esmeraldas",
+   "area": "Ecuador",
+   "scope": "World",
+   "date": "19–22 Dec",
+   "lat": 0.61,
+   "lon": -80.02,
+   "headline": "Rivers overflowed on Ecuador's Pacific coast; a Sentinel-2 image shows sediment-laden water filling the Muisne estuary, and more than 50,000 people in the province have been affected since August.",
+   "why": "A low coastal estuary where heavy El Niño rainfall meets the sea.",
+   "src": "EU Space Programme (Copernicus)",
+   "url": "https://eu-space.europa.eu/components/earth-observation-copernicus/image-of-the-day/floods-impact-ecuadors-pacific-coast-after-heavy-rainfall"
+  },
+  {
+   "name": "Huining, Gansu",
+   "area": "China",
+   "scope": "World",
+   "date": "13–15 Dec",
+   "lat": 35.69,
+   "lon": 105.05,
+   "headline": "A shallow magnitude 5.4 earthquake displaced thousands, who then faced forecast lows of −17 °C.",
+   "why": "The Loess Plateau, where soft wind-blown soil amplifies shaking.",
+   "src": "The Watchers",
+   "url": "https://watchers.news/"
+  },
+  {
+   "name": "Antarctica",
+   "area": "Southern polar region",
+   "scope": "World",
+   "date": "14 Dec",
+   "lat": -80,
+   "lon": 0,
+   "headline": "The 2026 ozone hole, one of the largest on record, closed abruptly on 5 December, the WMO reported.",
+   "why": "A strong, long-lasting polar vortex kept the stratosphere cold enough for ozone loss.",
+   "src": "World Meteorological Organization",
+   "url": "https://wmo.int/media/news/unusually-large-2026-antarctic-ozone-hole-closes"
+  }
+ ],
+ "opportunities": [
+  {
+   "type": "Conference",
+   "field": "Sociology",
+   "where": "India",
+   "title": "51st All India Sociological Conference",
+   "detail": "Indian Sociological Society, platinum jubilee year. KIIT, Bhubaneswar, 27–29 December 2026.",
+   "deadline": "2026-12-27",
+   "dlLabel": "Starts 27 Dec",
+   "url": "https://insoso.org/"
+  },
+  {
+   "type": "Call for papers",
+   "field": "Remote sensing",
+   "where": "Abroad",
+   "title": "IGARSS 2027, Reykjavík",
+   "detail": "IEEE Geoscience and Remote Sensing Symposium, 11–16 July 2027. Full papers or abstracts.",
+   "deadline": "2027-01-11",
+   "dlLabel": "11 Jan 2027",
+   "url": "https://www.grss-ieee.org/event/2027-ieee-international-geoscience-and-remote-sensing-symposium/"
+  },
+  {
+   "type": "Call for abstracts",
+   "field": "Earth science",
+   "where": "Abroad",
+   "title": "EGU General Assembly 2027",
+   "detail": "Vienna and online, 4–9 April 2027. Earth, planetary and space sciences, including geomorphology, hydrology and natural hazards.",
+   "deadline": "2027-01-12",
+   "dlLabel": "12 Jan 2027",
+   "url": "https://www.egu27.eu/"
+  },
+  {
+   "type": "Faculty posts",
+   "field": "Geography, Geology, Sociology",
+   "where": "India",
+   "title": "Sikkim University: 71 teaching posts",
+   "detail": "Includes Professor and Assistant Professor in Geography, two Assistant Professor posts in Geology and a Professor post in Sociology. Hard copy due by 1 February.",
+   "deadline": "2027-01-25",
+   "dlLabel": "25 Jan 2027",
+   "url": "https://www.cus.ac.in/"
+  },
+  {
+   "type": "Faculty post",
+   "field": "Physical geography",
+   "where": "Abroad",
+   "title": "Assistant Professor of Geography, George Washington University",
+   "detail": "Tenure track, environmental science and physical geography, starting as soon as Fall 2027.",
+   "deadline": "",
+   "dlLabel": "Open",
+   "url": "https://www.gwu.jobs/postings/129037"
+  }
+ ]
+}
