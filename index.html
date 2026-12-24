@@ -707,7 +707,7 @@ function setJoinAs(k){paintJoinAs(k);const want=k==="f"?"Faculty":"UG / PG stude
   const wb=document.querySelector('#whyBox .why-tabs button[data-w="'+k+'"]');if(wb&&wb.getAttribute("aria-selected")!=="true")wb.click()}
 $("joinAs").onclick=e=>{const b=e.target.closest("button");if(b)setJoinAs(b.dataset.as)};
 function joinFromLink(){const h=location.hash.toLowerCase(),q=new URLSearchParams(location.search).get("join");const k=(h==="#join-faculty"||h==="#faculty"||q==="faculty"||q==="teacher")?"f":(h==="#join-student"||q==="student")?"s":null;
-  if(!k)return;setJoinAs(k);const go=()=>{const y=$("join").getBoundingClientRect().top+scrollY-(document.querySelector("header")?.offsetHeight||0)-12;scrollTo({top:y,behavior:"smooth"})};setTimeout(go,300);setTimeout(go,1200)}
+  if(!k)return;setJoinAs(k);const go=()=>{const j=$("join"),h=document.querySelector("header.nav");j.style.scrollMarginTop=((h?h.getBoundingClientRect().height:0)+16)+"px";j.scrollIntoView({block:"start"})};setTimeout(go,400);setTimeout(go,1500)}
 window.addEventListener("hashchange",joinFromLink);
 $("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)return;const err=$("formErr"),nm=$("fullName").value.trim(),em=$("email").value.trim(),fac=role==="Faculty";
   const msg=!nm?"Enter your name.":!/^\S+@\S+\.\S+$/.test(em)?"Enter a valid email address.":fac&&(!$("dept").value.trim()||!$("post").value.trim())?"Faculty members: add your department and post.":"";
