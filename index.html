@@ -361,8 +361,8 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 <section id="championship"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">First event · free entry</p><h2>Inter-Department Geography Championship</h2><p>Open to geography and allied departments in India and around the world. Two rounds that reward going outside and thinking aloud. Neither can be handed to a chatbot.</p></div>
   <div class="rounds">
-    <div class="round"><span class="tag">Round 1 · 1–24 February 2027</span><h3>Landform in My District</h3><p>Photograph a landform within your own district and explain how it formed, in your own words.</p><dl><dt>Submit</dt><dd>One original photo with location, plus 300 words</dd><dt>Judged on</dt><dd>Field observation, process explanation, originality</dd><dt>Builds</dt><dd>A national Landform Atlas, district by district</dd><dt>Last date</dt><dd><b style="color:var(--ink)">24 February 2027, 11:59 PM IST</b></dd></dl></div>
-    <div class="round"><span class="tag">Round 2 · 1–27 March 2027</span><h3>Three-Minute Theory</h3><p>Explain one geographical theory on camera in three minutes, as if to a first-year class.</p><dl><dt>Submit</dt><dd>One unedited video, face visible, no slides read aloud</dd><dt>Judged on</dt><dd>Clarity, a local example, confidence</dd><dt>Builds</dt><dd>A free video library taught by students</dd><dt>Last date</dt><dd><b style="color:var(--ink)">27 March 2027, 11:59 PM IST</b></dd></dl></div>
+    <div class="round"><span class="tag">Round 1 · Entries till 24 February 2027</span><h3>Landform in My District</h3><p>Photograph a landform within your own district and explain how it formed, in your own words.</p><dl><dt>Submit</dt><dd>One original photo with location, plus 300 words</dd><dt>Judged on</dt><dd>Field observation, process explanation, originality</dd><dt>Builds</dt><dd>A national Landform Atlas, district by district</dd><dt>Last date</dt><dd><b style="color:var(--ink)">24 February 2027, 11:59 PM IST</b></dd></dl></div>
+    <div class="round"><span class="tag">Round 2 · Entries till 27 March 2027</span><h3>Three-Minute Theory</h3><p>Explain one geographical theory on camera in three minutes, as if to a first-year class.</p><dl><dt>Submit</dt><dd>One unedited video, face visible, no slides read aloud</dd><dt>Judged on</dt><dd>Clarity, a local example, confidence</dd><dt>Builds</dt><dd>A free video library taught by students</dd><dt>Last date</dt><dd><b style="color:var(--ink)">27 March 2027, 11:59 PM IST</b></dd></dl></div>
   </div>
 
   <style>
@@ -809,7 +809,7 @@ function renderOpps(){const now=new Date(),box=$("opps");box.innerHTML="";
 loadWeek();
 
 // ---------- Championship entries ----------
-const ROUNDS={1:{open:"2027-02-01T00:00:00+05:30",close:"2027-02-24T23:59:59+05:30",label:"Round 1 entries are open from 1 to 24 February 2027 (11:59 PM IST)."},2:{open:"2027-03-01T00:00:00+05:30",close:"2027-03-27T23:59:59+05:30",label:"Round 2 entries are open from 1 to 27 March 2027 (11:59 PM IST)."}};
+const ROUNDS={1:{open:"2026-12-24T00:00:00+05:30",close:"2027-02-24T23:59:59+05:30",label:"Round 1 entries are open till 24 February 2027, 11:59 PM IST."},2:{open:"2026-12-24T00:00:00+05:30",close:"2027-03-27T23:59:59+05:30",label:"Round 2 entries are open till 27 March 2027, 11:59 PM IST."}};
 let eRound=1,ePhoto=null;
 function roundState(r){const n=new Date(),o=new Date(ROUNDS[r].open),c=new Date(ROUNDS[r].close);return n<o?"soon":n>c?"closed":"open"}
 function renderRound(){[...$("rTabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.r==eRound));$("r1Fields").hidden=eRound!=1;$("r2Fields").hidden=eRound!=2;

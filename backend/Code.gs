@@ -217,12 +217,12 @@ function voteCounts() {
 
 /* ---------- Championship entries ---------- */
 const ENTRY_TAB = 'Championship entries';
-const WINDOWS = {1: ['2027-02-01T00:00:00+05:30', '2027-02-24T23:59:59+05:30'],
-                 2: ['2027-03-01T00:00:00+05:30', '2027-03-27T23:59:59+05:30']};
+const WINDOWS = {1: ['2026-12-24T00:00:00+05:30', '2027-02-24T23:59:59+05:30'],
+                 2: ['2026-12-24T00:00:00+05:30', '2027-03-27T23:59:59+05:30']};
 function addEntry(d) {
   const round = d.round == 2 ? 2 : 1, now = new Date();
   if (now < new Date(WINDOWS[round][0]) || now > new Date(WINDOWS[round][1]))
-    return out({ok: false, error: round === 1 ? 'Round 1 entries are open from 1 to 24 February 2027.' : 'Round 2 entries are open from 1 to 27 March 2027.'});
+    return out({ok: false, error: round === 1 ? 'Round 1 entries closed on 24 February 2027.' : 'Round 2 entries closed on 27 March 2027.'});
   const name = clean(d.name, 80), email = clean(d.email, 120).toLowerCase(), campus = clean(d.campus, 150), dept = clean(d.department, 120);
   if (!name || !/^\S+@\S+\.\S+$/.test(email) || !campus || !dept) return out({ok: false, error: 'Add your name, email, campus and department.'});
   const desc = String(d.description || '').trim(), words = (desc.match(/\S+/g) || []).length;
