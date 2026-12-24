@@ -496,9 +496,11 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 22px 18px}
 .lv{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .lv .ring{grid-row:span 2;width:26px;height:26px;border-radius:50%;border:4px solid var(--lvc)}.lv b{color:var(--ink)}.lv small{color:var(--muted);font-size:.8rem}
-.bronze{--lvc:#b8743a}.silver{--lvc:#9aa7b0}.gold{--lvc:#e0a82e}
-.av.lv-bronze{box-shadow:0 0 0 3px #b8743a}.av.lv-silver{box-shadow:0 0 0 3px #9aa7b0}.av.lv-gold{box-shadow:0 0 0 3px #e0a82e}
-.faces .bdg{display:flex;gap:2px;justify-content:center}.faces .bdg svg{width:12px;height:12px;color:var(--sea)}
+.bronze{--lvc:#cd7f32}.silver{--lvc:#b9c3cc}.gold{--lvc:#e6b422}
+.lvpill b{font-size:1rem}.t-bronze{color:#cd7f32!important}.t-silver{color:#b9c3cc!important}.t-gold{color:#e6b422!important}
+.av.lv-bronze{box-shadow:0 0 0 3px #cd7f32}.av.lv-silver{box-shadow:0 0 0 3px #b9c3cc}.av.lv-gold{box-shadow:0 0 0 3px #e6b422}
+.faces .bdg{display:grid;justify-items:center;gap:2px}.faces .bdg i{display:flex;gap:2px}.faces .bdg svg{width:12px;height:12px;color:var(--lvc)}
+.faces .bdg small{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--lvc)}
 @media (max-width:760px){.ladder{grid-template-columns:repeat(2,1fr)}.levels{grid-template-columns:1fr}}
 .pass{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .pass .mini{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--line)}.pass .mini svg{width:15px;height:15px;color:var(--muted)}
@@ -536,7 +538,7 @@ t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
     
   </div>
   <div class="quest" id="quest">
-    <div class="quest-top"><h3>Badges: do more, rise higher</h3><span class="countdown">Bronze · Silver · <b>Gold</b></span></div>
+    <div class="quest-top"><h3>Badges: do more, rise higher</h3><span class="countdown lvpill"><b class="t-bronze">Bronze</b> · <b class="t-silver">Silver</b> · <b class="t-gold">Gold</b></span></div>
     <ol class="ladder" id="ladder"></ol>
     <div class="levels"><div class="lv bronze"><span class="ring"></span><b>Bronze</b><small>1 to 2 badges</small></div><div class="lv silver"><span class="ring"></span><b>Silver</b><small>3 to 4 badges</small></div><div class="lv gold"><span class="ring"></span><b>Gold</b><small>All 5 badges and a certificate</small></div></div>
     <p class="pass">Badges show next to your name on the Podium. Use the same email every time so they add up.</p>
@@ -789,7 +791,7 @@ function renderWall(){renderStage();const q=norm($("wallSearch").value);
     d.innerHTML=`<header>${crest(u)}<div><h4></h4><small></small></div></header><ul class="faces"></ul>`;
     d.querySelector("h4").textContent=u.n;d.querySelector("small").textContent=`${u.c?u.c+" · ":""}${u.m} member${u.m===1?"":"s"}`;
     const f=d.querySelector(".faces"),face=(n,t)=>{const li=document.createElement("li");if(n.me)li.className="you";const a=av(n,t);if(level(n.b))a.classList.add("lv-"+level(n.b));li.append(a);
-      const sp=document.createElement("span");sp.textContent=nameOf(n);li.append(sp);if(n.b){const bd=document.createElement("span");bd.className="bdg";bd.title=BADGES.filter(x=>n.b.includes(x.k)).map(x=>x.n).join(", ")+" ("+level(n.b)+")";bd.innerHTML=BADGES.filter(x=>n.b.includes(x.k)).map(x=>svg(x.i)).join("");li.append(bd)}if(t==="fac"){const b=document.createElement("span");b.className="badge";b.textContent="Mentor";li.append(b)}f.append(li)};
+      const sp=document.createElement("span");sp.textContent=nameOf(n);li.append(sp);if(n.b){const bd=document.createElement("span");bd.className="bdg "+level(n.b);bd.title=BADGES.filter(x=>n.b.includes(x.k)).map(x=>x.n).join(", ")+" ("+level(n.b)+")";bd.innerHTML="<i>"+BADGES.filter(x=>n.b.includes(x.k)).map(x=>svg(x.i)).join("")+"</i><small>"+level(n.b)+"</small>";li.append(bd)}if(t==="fac"){const b=document.createElement("span");b.className="badge";b.textContent="Mentor";li.append(b)}f.append(li)};
     u.fac.forEach(n=>face(n,"fac"));u.stu.slice(0,u.fac.length>1?5:6).forEach(n=>face(n,"stu"));
     const rest=u.m-u.fac.length-Math.min(u.stu.length,u.fac.length>1?5:6);
     if(rest>0){const li=document.createElement("li");li.className="plus";li.innerHTML=`<span class="av">+${rest}</span><span>more</span>`;f.append(li)}
@@ -963,7 +965,7 @@ async function loadLive(){if(!SCRIPT_URL)return;
     const find=n=>{let u=UNIS.find(x=>x.n===n);if(!u){const r=resolve(n);if(r[0]&&r[0].sc===100&&(!r[1]||r[1].sc<100))u=r[0].u}
       if(!u){u={id:UNIS.length,n,c:"",m:0,nn:norm(n),keys:new Set([norm(n),acro(n)]),a:[],fac:[],stu:[]};UNIS.push(u)}return u};
     Object.entries(j.counts||{}).forEach(([n,c])=>{if(n)find(n).m+=c});
-    (j.members||[]).forEach(m=>{if(!m.u)return;const u=find(m.u);(m.r==="Faculty"?u.fac:u.stu).push({name:m.n,photo:m.p,d:m.d,b:m.b||""})});
+    (j.members||[]).forEach(m=>{if(!m.u)return;const u=find(m.u);(m.r==="Faculty"?u.fac:u.stu).push({name:m.n,photo:m.p,d:m.d,b:m.b||"E"})});
     document.querySelectorAll(".sample").forEach(x=>x.hidden=true);
     
     const recent=(j.members||[]).filter(m=>m.t).sort((a,b)=>b.t<a.t?-1:1).slice(0,12).map(m=>`${m.n} joined ${m.u}`);
