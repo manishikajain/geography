@@ -84,7 +84,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 .weekly{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:.85rem;color:var(--on-navy-muted)}.weekly a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.2em .75em}.weekly a:hover{border-color:var(--sun-fill)}.weekly b{color:var(--sun-fill)}
 .why{display:grid;gap:12px;max-width:36rem;margin-top:4px}
 .join{position:relative}.join .jump{position:absolute;top:0;left:0;width:1px;height:1px}
-#join,.join .jump{scroll-margin-top:var(--navh,140px)}
+#join,.join .jump,#shareForm{scroll-margin-top:var(--navh,140px)}
 .joinas{display:flex;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:4px}
 .joinas button{flex:1;font:600 .95rem var(--font);padding:.55em .8em;border-radius:9px;border:0;background:transparent;color:var(--on-navy);cursor:pointer;line-height:1.25}
 .joinas button small{display:block;font-weight:400;font-size:.78rem;opacity:.8}
@@ -430,7 +430,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
     <div class="row"><div class="when">2027<small>host to be announced</small></div><div><h3><a href="https://www.nagi.info/events/indian-geography-congress">49th Indian Geography Congress and 10th NAGI International Conference</a></h3><p>The National Association of Geographers, India has invited departments to propose hosting. Dates follow once a host is chosen.</p></div><span class="chip wait">Watch</span></div>
     <div class="row"><div class="when">2027<small>usually autumn</small></div><div><h3>Institute of Indian Geographers Annual Meet and International Conference</h3><p>Moves to a new host department each year. The 46th meet was at HNB Garhwal University in October 2025. Host and dates for 2027 to be announced.</p></div><span class="chip wait">Watch</span></div>
     <div class="row"><div class="when">New dates awaited<small>Aligarh</small></div><div><h3><a href="https://igu-online.org/">IGU Thematic Conference, Aligarh</a></h3><p>Hosted in India by the International Geographical Union. Postponed, with new dates to be announced.</p></div><span class="chip wait">Postponed</span></div>
-    <div class="row"><div class="when">Any date<small>your campus</small></div><div><h3>Your department's seminar or workshop</h3><p>Most Indian seminars travel as PDF circulars between departments. Faculty members can post theirs here and reach every chapter at once. Geography and allied fields are welcome: GIS, remote sensing, environment, planning, population, disaster studies.</p></div><a class="btn" href="#join" style="font-size:.85rem;padding:.4em .9em">Post an event</a></div>
+    <div class="row"><div class="when">Any date<small>your campus</small></div><div><h3>Your department's seminar or workshop</h3><p>Most Indian seminars travel as PDF circulars between departments. Faculty members can post theirs here and reach every chapter at once. Geography and allied fields are welcome: GIS, remote sensing, environment, planning, population, disaster studies.</p></div><a class="btn" href="#shareForm" style="font-size:.85rem;padding:.4em .9em" onclick="var t=document.getElementById('pType');t.value='Event';t.dispatchEvent(new Event('change'));setTimeout(function(){document.getElementById('pTitle').focus({preventScroll:true})},600)">Post an event</a></div>
     </div>
     <h3 class="grp">International</h3>
     <div class="rows">
