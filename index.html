@@ -666,7 +666,18 @@ $("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)retu
   err.hidden=!msg;err.textContent=msg;if(msg)return;
   const course=fac?"":[role==="UG / PG student"?"":role,$("course").value.trim()].filter(Boolean).join(", ");
   const design=fac?[$("post").value.trim(),$("dept").value.trim()].filter(Boolean).join(", "):[course||"Student",$("sdept").value.trim()].filter(Boolean).join(", ");
-  if(!SCRIPT_URL){window.open("https://docs.google.com/forms/d/1GcJOTTfZwmjOEZVNQqM7DvZvV_sXAIOH095gva2NE5k/viewform","_blank","noopener");err.hidden=false;err.textContent="Your registration form has opened in a new tab. Submit it there to join; it saves to the same list.";return}
+  if(!SCRIPT_URL){ // until the Apps Script is live, send straight into the Google Form (same Registrations sheet)
+    const F={name:"1044392933",email:"983082536",phone:"1132370267",uni:"1602531198",role:"1952432404",course:"1035105612",sdept:"1716093218",fdept:"29431938",post:"741221211",photo:"1001854746",consent:"1498087992"};
+    const b=new URLSearchParams();const put=(k,v)=>{if(v)b.append("entry."+F[k],v)};
+    put("name",nm);put("email",em);put("phone",$("phone").value.trim());put("uni",picked.n);put("role",fac?"Faculty":"Student");
+    if(fac){put("fdept",$("dept").value.trim());put("post",$("post").value.trim())}else{put("course",course);put("sdept",$("sdept").value.trim())}
+    if($("consent").checked)put("consent","I agree to my name, photo, designation and university being shown on the public Podium.");
+    b.append("pageHistory",fac?"0,2,3":"0,1,3");
+    const btn=$("joinBtn");btn.disabled=true;btn.textContent="Joining…";
+    try{await fetch("https://docs.google.com/forms/d/e/1FAIpQLSevLzEbNyG6ZYZiCrZocpWJderv2wcZ_meiFEdTMZ0fyxOasQ/formResponse",{method:"POST",mode:"no-cors",body:b})}
+    catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again.";btn.disabled=false;btn.textContent="Join this chapter";return}
+    btn.disabled=false;btn.textContent="Join this chapter";myPhoto=null}
+  else
   {const btn=$("joinBtn");btn.disabled=true;btn.textContent="Joining…";
     try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({name:nm,email:em,phone:$("phone").value.trim(),university:picked.n,role:fac?"Faculty":"Student",course,department:fac?$("dept").value.trim():$("sdept").value.trim(),post:fac?$("post").value.trim():"",photo:$("consent").checked?myPhoto:null,consent:$("consent").checked,website:$("website").value})}),j=await r.json();
       if(!j.ok){err.hidden=false;err.textContent=j.error||"Could not join. Please try again.";return}
