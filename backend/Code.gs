@@ -5,7 +5,9 @@
  * (Execute as: Me, Who has access: Anyone).
  *
  * Where data goes
- *  - Every registration (website or Google Form): private sheet, tab "Form Responses 1".
+ *  - Every Geography registration (website or Google Form): private sheet, tab "Geography registrations"
+ *    (renamed from "Form Responses 1"; the Google Form keeps writing to it).
+ *  - Main site sign-ups (www.schooltocampus.com): tab "Main site sign-ups".
  *  - Public Podium sheet, tab "Podium": rows 3 and below are rebuilt from the private
  *    sheet, only for people who ticked consent. Row 2 (Dr. Jain) is never touched.
  *  - Community board posts: private sheet, tab "Board posts". Nothing appears on the
@@ -21,7 +23,9 @@
  */
 
 const RESP_ID  = '1ntQsXKnBazE7UbCJ3QnsEY-wHVL13m0gN3I95scgEqM';
-const RESP_TAB = 'Form Responses 1';
+const RESP_TAB = 'Geography registrations';   // was 'Form Responses 1'; renamed automatically
+const OLD_RESP_TAB = 'Form Responses 1';
+const HOME_TAB = 'Main site sign-ups';
 const POD_ID   = '1bnf8MjZeGIjI9iRUkm1fijEVUF00dTG6Wt7lDl5CL7c';
 const POD_TAB  = 'Podium';
 const CONSENT  = 'I agree to my name, photo, designation and university being shown on the public Podium.';
@@ -58,6 +62,7 @@ function doPost(e) {
     if (d.kind === 'vote') return addVote(d);
     if (d.kind === 'guess') return addGuess(d);
     if (d.kind === 'entry') return addEntry(d);
+    if (d.kind === 'home') return addHome(d);
     const name  = clean(d.name, 80);
     const email = clean(d.email, 120).toLowerCase();
     const uni   = clean(d.university, 150);
@@ -67,7 +72,7 @@ function doPost(e) {
     if (role === 'Faculty' && (!clean(d.department) || !clean(d.post)))
       return out({ok: false, error: 'Faculty members: add your department and post.'});
 
-    const sh = SpreadsheetApp.openById(RESP_ID).getSheetByName(RESP_TAB);
+    const sh = respSheet();
     const n = sh.getLastRow() - 1;
     if (n > 0) {
       const emails = sh.getRange(2, C.email, n, 1).getValues().flat()
@@ -327,9 +332,37 @@ function badges(email, a) {
   return 'E' + ['M', 'F', 'T', 'C'].filter(k => a[k][email]).join('');
 }
 
+/* ---------- Main site (www.schooltocampus.com) sign-ups ---------- */
+function addHome(d) {
+  const name = clean(d.name, 80), email = clean(d.email, 120).toLowerCase(), campus = clean(d.campus, 150);
+  const subject = clean(d.subject, 60), role = d.role === 'Teacher' ? 'Teacher' : 'Student';
+  if (!name || !/^\S+@\S+\.\S+$/.test(email)) return out({ok: false, error: 'Enter your name and a valid email.'});
+  const ss = SpreadsheetApp.openById(RESP_ID);
+  let sh = ss.getSheetByName(HOME_TAB);
+  if (!sh) { sh = ss.insertSheet(HOME_TAB); sh.appendRow(['Timestamp','Name','Email','Phone','Campus','Subject','Role','Interest area']); sh.setFrozenRows(1); }
+  const n = sh.getLastRow() - 1;
+  if (n > 0) {                                   // same email + subject: update the row instead of adding a new one
+    const rows = sh.getRange(2, 1, n, 6).getValues();
+    for (let i = 0; i < rows.length; i++) if (String(rows[i][2]).toLowerCase() === email && String(rows[i][5]) === subject) {
+      sh.getRange(i + 2, 1, 1, 8).setValues([[new Date(), name, email, clean(d.phone, 20), campus, subject, role, clean(d.interest, 150)]]);
+      return out({ok: true, again: true});
+    }
+  }
+  sh.appendRow([new Date(), name, email, clean(d.phone, 20), campus, subject, role, clean(d.interest, 150)]);
+  return out({ok: true});
+}
+
 /* ---------- Helpers ---------- */
+// The registrations tab: renamed from "Form Responses 1" the first time it is used.
+// Google Forms keeps writing to a renamed tab, so the form link does not break.
+function respSheet() {
+  const ss = SpreadsheetApp.openById(RESP_ID);
+  let sh = ss.getSheetByName(RESP_TAB);
+  if (!sh) { sh = ss.getSheetByName(OLD_RESP_TAB); if (sh) sh.setName(RESP_TAB); }
+  return sh;
+}
 function readResponses() {
-  const sh = SpreadsheetApp.openById(RESP_ID).getSheetByName(RESP_TAB);
+  const sh = respSheet();
   const n = sh.getLastRow() - 1;
   if (n < 1) return [];
   const byEmail = {};
