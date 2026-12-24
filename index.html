@@ -545,7 +545,7 @@ t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
   <div class="quest" id="quest">
     <div class="quest-top"><h3>Badges: do more, rise higher</h3><span class="countdown lvpill"><b class="t-bronze">Bronze</b> · <b class="t-silver">Silver</b> · <b class="t-gold">Gold</b></span></div>
     <ol class="ladder" id="ladder"></ol>
-    <div class="levels"><div class="lv bronze"><span class="ring"></span><b>Bronze</b><small>Joined, map puzzle or a board post</small></div><div class="lv silver"><span class="ring"></span><b>Silver</b><small>Sent a Championship entry</small></div><div class="lv gold"><span class="ring"></span><b>Gold</b><small>Sent both Round 1 and Round 2</small></div></div>
+    <div class="levels"><div class="lv bronze"><span class="ring"></span><b>Bronze</b><small>1 badge</small></div><div class="lv silver"><span class="ring"></span><b>Silver</b><small>2 to 4 badges</small></div><div class="lv gold"><span class="ring"></span><b>Gold</b><small>All 5 badges and a certificate</small></div></div>
     <p class="pass">Badges show next to your name on the Podium. Use the same email every time so they add up.</p>
   </div>
 </div></section>
@@ -850,7 +850,7 @@ const BADGES=[
  {k:"F",n:"Field Geographer",i:"mount",how:"Send your Round 1 landform entry.",go:"#entryForm",cta:"Enter Round 1",r:1},
  {k:"T",n:"Theory Teller",i:"voice",how:"Send your Round 2 video entry.",go:"#entryForm",cta:"Enter Round 2",r:2},
  {k:"C",n:"Contributor",i:"post",how:"Get a post approved on the faculty and community board.",go:"#shareForm",cta:"Post something"}];
-const level=b=>{b=b||"";return b.includes("F")&&b.includes("T")?"gold":(b.includes("F")||b.includes("T"))?"silver":b?"bronze":""};
+const level=b=>{const n=(b||"").length;return n>=5?"gold":n>=2?"silver":n===1?"bronze":""};
 (function(){const ol=$("ladder");BADGES.forEach((x,i)=>{const li=document.createElement("li");
   li.innerHTML=`<span class="em">${svg(x.i)}</span><span class="step">Badge ${i+1}</span><b>${x.n}</b><p>${x.how}</p><a href="${x.go}">${x.cta}</a>`;
   if(x.r)li.querySelector("a").addEventListener("click",()=>{const t=document.querySelector(`#rTabs [data-r="${x.r}"]`);if(t)t.click()});
