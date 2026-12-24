@@ -31,7 +31,7 @@ const GH_SITE  = 'https://manishikajain.github.io/geography/';  // redirects to 
 // Private sheet columns (1-based)
 const BOARD_TAB = 'Board posts';
 const BOARD_HEAD = ['Timestamp','Type','Title','Link','Description','Name','Email','Campus or organisation','Status','Featured'];
-const TYPES = ['Publication','Event','Project or field work','Job or opportunity','Product or service'];
+const TYPES = ['Publication','Event','Project or field work','Job or opportunity','Department or faculty session','Product or service'];
 
 const C = {time:1,name:2,email:3,phone:4,uni:5,role:6,course:7,sdept:8,fdept:9,post:10,photo:11,consent:12};
 
