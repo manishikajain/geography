@@ -10,6 +10,8 @@
  *    sheet, only for people who ticked consent. Row 2 (Dr. Jain) is never touched.
  *  - Community board posts: private sheet, tab "Board posts". Nothing appears on the
  *    website until you set Status to Approved. Tick Featured for organisations' listings.
+ *  - Championship entries: private sheet, tab "Championship entries"; Round 1 photos in a
+ *    private Drive folder. Use the Status, Score and Judge notes columns to judge.
  *  - Map Monday answers: private sheet, tab "Map Monday entries". The first correct answer
  *    from someone who ticked "show my name" is shown on the site the next Monday.
  *  - Next-subject votes from the main homepage: private sheet, tab "Subject votes".
@@ -55,6 +57,7 @@ function doPost(e) {
     if (d.kind === 'post') return addPost(d);
     if (d.kind === 'vote') return addVote(d);
     if (d.kind === 'guess') return addGuess(d);
+    if (d.kind === 'entry') return addEntry(d);
     const name  = clean(d.name, 80);
     const email = clean(d.email, 120).toLowerCase();
     const uni   = clean(d.university, 150);
@@ -210,6 +213,55 @@ function voteCounts() {
   if (!sh || sh.getLastRow() < 2) return c;
   sh.getRange(2, 3, sh.getLastRow() - 1, 1).getValues().flat().forEach(s => { if (s) c[s] = (c[s] || 0) + 1; });
   return c;
+}
+
+/* ---------- Championship entries ---------- */
+const ENTRY_TAB = 'Championship entries';
+const WINDOWS = {1: ['2027-02-01T00:00:00+05:30', '2027-02-24T23:59:59+05:30'],
+                 2: ['2027-03-01T00:00:00+05:30', '2027-03-27T23:59:59+05:30']};
+function addEntry(d) {
+  const round = d.round == 2 ? 2 : 1, now = new Date();
+  if (now < new Date(WINDOWS[round][0]) || now > new Date(WINDOWS[round][1]))
+    return out({ok: false, error: round === 1 ? 'Round 1 entries are open from 1 to 24 February 2027.' : 'Round 2 entries are open from 1 to 27 March 2027.'});
+  const name = clean(d.name, 80), email = clean(d.email, 120).toLowerCase(), campus = clean(d.campus, 150), dept = clean(d.department, 120);
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || !campus || !dept) return out({ok: false, error: 'Add your name, email, campus and department.'});
+  const desc = String(d.description || '').trim(), words = (desc.match(/\S+/g) || []).length;
+  let video = clean(d.video, 400);
+  if (round === 1) {
+    if (!clean(d.landform) || !clean(d.district)) return out({ok: false, error: 'Add the landform and its district.'});
+    if (words < 60 || words > 300) return out({ok: false, error: 'The explanation should be 60 to 300 words.'});
+    if (typeof d.photo !== 'string' || !/^data:image\/jpeg;base64,/.test(d.photo) || d.photo.length > 4e6) return out({ok: false, error: 'Add your photo again (JPEG or PNG).'});
+  } else {
+    if (!clean(d.theory)) return out({ok: false, error: 'Add the theory you explain.'});
+    if (!/^https?:\/\//i.test(video)) return out({ok: false, error: 'Add a video link starting with https://'});
+  }
+  const ss = SpreadsheetApp.openById(RESP_ID);
+  let sh = ss.getSheetByName(ENTRY_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(ENTRY_TAB);
+    sh.appendRow(['Timestamp','Round','Name','Email','Phone','Campus','Department','Faculty mentor','Landform or theory','District / local example','Location','Explanation (Round 1)','Words','Photo or video','Status','Score','Judge notes']);
+    sh.setFrozenRows(1);
+  }
+  const n = sh.getLastRow() - 1;
+  if (n > 0 && sh.getRange(2, 1, n, 4).getValues().some(r => r[1] === round && String(r[3]).toLowerCase() === email))
+    return out({ok: false, error: 'You have already entered Round ' + round + '. Write to us if you need to replace your entry.'});
+  let media = video;
+  if (round === 1) media = saveEntryPhoto(d.photo, name + ' - ' + clean(d.landform, 60));
+  sh.appendRow([new Date(), round, name, email, clean(d.phone, 20), campus, dept, clean(d.mentor, 80),
+    round === 1 ? clean(d.landform, 120) : clean(d.theory, 160), round === 1 ? clean(d.district, 160) : clean(d.example, 300),
+    clean(d.location, 160), round === 1 ? clean(desc, 2400) : '', round === 1 ? words : '', media, 'Received', '', '']);
+  return out({ok: true});
+}
+// Entry photos stay private in your Drive, in a folder only you can open.
+function saveEntryPhoto(dataUrl, title) {
+  const props = PropertiesService.getScriptProperties();
+  let folder;
+  try { folder = DriveApp.getFolderById(props.getProperty('ENTRY_FOLDER_ID')); } catch (e) {
+    folder = DriveApp.createFolder('School to Campus · Championship entries (private)');
+    props.setProperty('ENTRY_FOLDER_ID', folder.getId());
+  }
+  const f = folder.createFile(Utilities.newBlob(Utilities.base64Decode(dataUrl.split(',')[1]), 'image/jpeg', title + '.jpg'));
+  return f.getUrl();
 }
 
 /* ---------- Map Monday ---------- */
