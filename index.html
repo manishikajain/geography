@@ -12,7 +12,7 @@
 <meta property="og:description" content="Free geography portal by Examrace and Dr. Manishika Jain: National Inter-Department Geography Championship 2027, conferences, jobs, fellowships, UGC NET and UPSC geography videos, weekly map puzzles and places in the news.">
 <meta property="og:url" content="https://geography.schooltocampus.com/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "School to Campus · Geography", "url": "https://geography.schooltocampus.com/", "inLanguage": ["en", "hi"], "publisher": {"@type": "Organization", "name": "Examrace", "url": "https://www.examrace.com/"}}, {"@context": "https://schema.org", "@type": "Event", "name": "National Inter-Department Geography Championship 2027", "description": "Free championship for geography and allied departments in India and abroad. Round 1: Landform in My District (entries till 24 February 2027). Round 2: Three-Minute Theory (entries till 27 March 2027).", "startDate": "2027-01-01", "endDate": "2027-05-31", "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "VirtualLocation", "url": "https://geography.schooltocampus.com/#championship"}, "organizer": {"@type": "Organization", "name": "School to Campus, an Examrace initiative", "url": "https://www.schooltocampus.com/"}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://geography.schooltocampus.com/#championship"}}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "School to Campus · Geography", "url": "https://geography.schooltocampus.com/", "inLanguage": ["en", "hi"], "publisher": {"@type": "Organization", "name": "Examrace", "url": "https://www.examrace.com/"}}, {"@context": "https://schema.org", "@type": "Event", "name": "National Inter-Department Geography Championship 2027", "description": "Free championship for geography and allied departments in India and abroad. Round 1: Landform in My District (entries till 24 February 2027). Round 2: Three-Minute Theory (entries till 27 March 2027).", "startDate": "2027-01-01", "endDate": "2027-04-30", "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "VirtualLocation", "url": "https://geography.schooltocampus.com/#championship"}, "organizer": {"@type": "Organization", "name": "School to Campus, an Examrace initiative", "url": "https://www.schooltocampus.com/"}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://geography.schooltocampus.com/#championship"}}]</script>
 <title>Geography Portal for Students and Teachers · School to Campus</title>
 <meta name="claude:search" content="A homepage concept for School to Campus, a learning community for geography students and faculty. It has a smart join box that recognises a university from its short name and groups members into campus chapters, an opportunities board of conferences, careers and exams, a five-month season calendar, a chapter leaderboard and a championship section. Set in Lora on a forest-green environment palette with contour lines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -523,10 +523,10 @@ t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
     
   </div>
   <div class="quest" id="quest">
-    <div class="quest-top"><h3>Monthly quest, January to May 2027: five badges to collect</h3><span class="countdown" id="qCount"></span></div>
+    <div class="quest-top"><h3>Monthly quest, January to April 2027: four badges to collect</h3><span class="countdown" id="qCount"></span></div>
     <div class="track" role="tablist" id="qTrack"><span class="fill" id="qFill"></span></div>
     <div class="qpanel" id="qPanel" role="tabpanel"></div>
-    <div class="pass" id="qPass"><span>Collect all five for the certificate:</span></div>
+    <div class="pass" id="qPass"><span>Collect all four for the certificate:</span></div>
   </div>
 </div></section>
 
@@ -838,12 +838,7 @@ const QUEST=[
   lede:"Turn what you learned into a map, a mentor and a plan.",
   doo:["Book a 20-minute mentor call with a faculty member","Map one ward of your town as a GIS mini-project","Join a NET study circle inside your chapter"],
   dates:[["Every week","Mentor hours"],["1–30 Apr","GIS mini-project"],["22 Apr","Earth Day chapter activity"]],
-  earn:"The Mapmaker badge for your GIS project. Faculty who mentor get a mentor certificate."},
- {m:"May",t:"National finale",i:"cup",start:"2027-05-01",end:"2027-05-31",badge:"Season 1 Finalist",
-  lede:"The best entries present live. Departments find out who rises to the top.",
-  doo:["Watch the finale streamed live, or present if you are a finalist","Cheer for your chapter in the final standings","Hear which subject opens in Season 2"],
-  dates:[["May","National finale, streamed live"],["May","Landform Atlas published"],["May","Season 2 announced"]],
-  earn:"Awards for the champion department, the best student lead and the best mentor, and the Finalist badge for everyone who presents."}];
+  earn:"The Mapmaker badge for your GIS project. Faculty who mentor get a mentor certificate."}];
 let qSel=0;
 (function(){const now=new Date(),track=$("qTrack");let cur=-1;
   QUEST.forEach((q,i)=>{const st=new Date(q.start+"T00:00:00"),en=new Date(q.end+"T23:59:59");if(now>=st&&now<=en)cur=i;if(now>en)q.done=true});
