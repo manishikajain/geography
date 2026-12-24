@@ -556,6 +556,9 @@ footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
 <footer><div class="wrap">School to Campus · geography.schooltocampus.com · An Examrace initiative.</div></footer>
 
 <script>
+// Links to other websites open in a new tab
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target="_blank";if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim()}}catch(x){}},true);
+
 // ---------- Backend: paste the Apps Script web app URL between the quotes ----------
 const SCRIPT_URL="";
 // ---------- Campus directory: canonical name, city, extra aliases, sample member count ----------
@@ -846,7 +849,7 @@ function renderPosts(){const box=$("posts");box.innerHTML="";const list=POSTS.fi
   list.forEach(p=>{const d=document.createElement("article");d.className="post"+(p.f?" feat":"");
     d.innerHTML='<div class="meta"><span class="type"></span></div><h3></h3><p></p><div class="meta"><span class="org"></span></div>';
     d.querySelector(".type").textContent=p.ty;if(p.f){const f=document.createElement("span");f.className="feat-tag";f.textContent="Featured";d.querySelector(".meta").append(f)}
-    const h=d.querySelector("h3"),l=safeLink(p.l||"");if(l){const a=document.createElement("a");a.href=l;a.rel="noopener nofollow ugc";a.textContent=p.ti;h.append(a)}else h.textContent=p.ti;
+    const h=d.querySelector("h3"),l=safeLink(p.l||"");if(l){const a=document.createElement("a");a.href=l;a.target="_blank";a.rel="noopener nofollow ugc";a.textContent=p.ti;h.append(a)}else h.textContent=p.ti;
     d.querySelector("p").textContent=p.de;d.querySelector(".org").textContent=[p.n,p.o].filter(Boolean).join(" · ");box.append(d)})}
 $("postChips").onclick=e=>{const b=e.target.closest("button");if(!b)return;postT=b.dataset.t;[...$("postChips").children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderPosts()};
 renderPosts();
