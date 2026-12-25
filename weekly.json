@@ -1,6 +1,6 @@
 {
  "week": "2026-12-21",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "mapMonday": {
   "id": "2026-12-21",
   "lat": -10.88,
@@ -22,148 +22,148 @@
  },
  "places": [
   {
-   "name": "Chinakuri, Asansol",
-   "area": "Paschim Bardhaman, West Bengal",
+   "name": "Sleemanabad water tunnel",
+   "area": "Katni–Satna, Madhya Pradesh",
    "scope": "India",
-   "date": "13–18 Dec",
-   "lat": 23.7,
-   "lon": 86.9,
-   "headline": "A methane explosion at the Chinakuri No. 3 underground colliery trapped dozens of miners; the death toll had reached 42 by 18 December.",
-   "why": "Raniganj coalfield, India's oldest: deep, gassy seams in the Damodar valley.",
-   "src": "Down To Earth",
-   "url": "https://www.downtoearth.org.in/amp/story/mining/chinakuri-mine-explosion-what-happened-and-could-the-tragedy-have-been-prevented",
+   "date": "23 Dec",
+   "lat": 23.65,
+   "lon": 80.4,
+   "headline": "After about 17 years of digging, a nearly 12 km tunnel under the Vindhyan hills was opened to carry Narmada water from the Bargi dam north into the Son basin.",
+   "why": "Inter-basin transfer: gravity moves water across a watershed divide without pumps.",
    "facts": [
-    "Location: Kulti, near Asansol, Paschim Bardhaman district, about 230 km from Kolkata.",
-    "Raniganj coalfield in the Damodar valley holds Gondwana coal; commercial coal mining in India began here in 1774.",
-    "Methane (firedamp) collects in deep underground seams; ventilation fans keep it below explosive levels.",
-    "The same colliery saw an explosion in 1958 that killed at least 175 people."
-   ]
+    "The tunnel is 11.952 km long, about 10 m across and runs 20–40 m below the surface through the Vindhyachal range.",
+    "It belongs to the Bargi Diversion Project, which draws on the Bargi dam on the Narmada near Jabalpur and feeds the 197 km Bargi Right Bank Main Canal.",
+    "The Narmada flows west to the Arabian Sea while the Son flows north-east to the Ganga, so the tunnel links two very different drainage systems.",
+    "Planners expect it to irrigate roughly 1.85–2.45 lakh hectares in Satna, Maihar, Katni, Rewa and Panna districts."
+   ],
+   "src": "Deccan Chronicle",
+   "url": "https://www.deccanchronicle.com/nation/indias-longest-gravity-flow-water-tunnel-opens-today-in-mp-no-pumps-needed-2016497"
   },
   {
-   "name": "Gulmarg, Sonamarg and Gurez",
-   "area": "Jammu and Kashmir",
+   "name": "Barabar and Nagarjuni caves",
+   "area": "Jehanabad, Bihar",
    "scope": "India",
-   "date": "21 Dec",
-   "lat": 34.05,
-   "lon": 74.38,
-   "headline": "Fresh snow fell as Chillai Kalan, Kashmir's harshest 40-day winter spell, began on 21 December, with another western disturbance due from 23 December.",
-   "why": "Western disturbances: Mediterranean-origin lows that bring winter snow to the Himalaya.",
-   "src": "Skymet Weather",
-   "url": "https://skymetweather.com/content/weather-news-and-analysis/red-fog-alerts-across-uttar-pradeshs-terai-fresh-snow-over-kashmirs-passes-new-system-in-bay-of-bengal",
+   "date": "21–22 Dec",
+   "lat": 25.005,
+   "lon": 85.063,
+   "headline": "India placed the Mauryan rock-cut caves of the Barabar and Nagarjuni hills on its UNESCO World Heritage tentative list.",
+   "why": "Hard granite hills of south Bihar were carved into some of India's oldest rock-cut chambers.",
    "facts": [
-    "Chillai Kalan runs about 40 days from 21 December; Chillai Khurd (20 days) and Chillai Bachha (10 days) follow.",
-    "Gulmarg lies on the Pir Panjal range in Baramulla district; Gurez is a valley on the Kishanganga (Neelum) river.",
-    "Western disturbances are low-pressure systems from the Mediterranean region, steered east by the subtropical westerly jet.",
-    "Winter snow feeds Himalayan rivers and the valley's spring water supply."
-   ]
+    "There are seven caves: four on Barabar hill and three on Nagarjuni hill, about 1 km to the east, in Jehanabad district north of Gaya.",
+    "They were cut into granite in the 3rd century BCE, the Barabar caves mainly under Ashoka and the Nagarjuni caves under his grandson Dasharatha.",
+    "They are among the earliest evidence of rock-cut architecture in South Asia, a tradition that later produced Ajanta and Ellora.",
+    "With this addition India's tentative list stands at 82 sites; a tentative listing is the first step before a full nomination."
+   ],
+   "src": "Deccan Herald (PTI)",
+   "url": "https://www.deccanherald.com/india/barabar-nagarjuni-hills-rock-cut-caves-added-to-indias-tentative-unesco-heritage-list-4262967"
   },
   {
-   "name": "Dudhwa Tiger Reserve",
-   "area": "Lakhimpur Kheri, Uttar Pradesh",
+   "name": "Sharavathi valley",
+   "area": "Shivamogga, Karnataka",
    "scope": "India",
-   "date": "13–18 Dec",
-   "lat": 28.5,
-   "lon": 80.65,
-   "headline": "Assam agreed to send 30 wild water buffaloes to bring the species back to Dudhwa, where it disappeared about four decades ago; a 1,349 sq km eco-sensitive zone has also been notified.",
-   "why": "Terai grasslands and wetlands at the foot of the Himalaya, on the Nepal border.",
-   "src": "Blackbook current affairs",
-   "url": "https://blackbook.co.in/current-affairs/december-2026",
+   "date": "22 Dec",
+   "lat": 14.15,
+   "lon": 74.8,
+   "headline": "A standing committee of the National Board for Wildlife gave conditional approval to a 2,000 MW pumped-storage hydropower plant inside the Sharavathi lion-tailed macaque sanctuary.",
+   "why": "Steep Western Ghats escarpments give the big height drops that pumped storage needs.",
    "facts": [
-    "Location: Lakhimpur Kheri district on the India–Nepal border, part of the Terai Arc Landscape.",
-    "Known for swamp deer (barasingha); one-horned rhinos were brought back here in 1984.",
-    "Wild water buffalo (Bubalus arnee) is Endangered on the IUCN Red List; Assam holds most of India's population.",
-    "The new eco-sensitive zone covers about 1,349 sq km and nearly 178 villages."
-   ]
+    "The Sharavathi river rises in the Western Ghats of Shivamogga district and drops over Jog Falls on its way west to the Arabian Sea at Honnavar.",
+    "Pumped storage pumps water uphill when power is cheap and releases it through turbines at peak demand; the plan uses eight 250 MW units.",
+    "The sanctuary shelters one of the largest protected populations of the endangered lion-tailed macaque, a rainforest primate found only in the Western Ghats.",
+    "The Rs 10,000-crore project was first proposed in 2004 and still needs forest clearance before work can begin."
+   ],
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/nbwl-panel-grants-conditional-nod-for-sharavati-pumped-storage-project-4264394"
   },
   {
-   "name": "Dhubri–Phulbari bridge",
-   "area": "Brahmaputra, Assam–Meghalaya",
+   "name": "Indo-Gangetic plain",
+   "area": "Delhi, Punjab, Haryana and Uttar Pradesh",
    "scope": "India",
-   "date": "21 Dec",
-   "lat": 26.02,
-   "lon": 89.98,
-   "headline": "The bridge over the Brahmaputra is 83 percent complete and is expected to be India's longest river bridge when it opens, targeted for September 2028.",
-   "why": "A braided river several kilometres wide, crossed near where it enters Bangladesh.",
-   "src": "Bankersadda",
-   "url": "https://www.bankersadda.com/daily-current-affairs-and-gk-updates-21st-december-2026/",
+   "date": "23–25 Dec",
+   "lat": 27.2,
+   "lon": 79.0,
+   "headline": "The IMD warned of a severe cold wave and very dense fog across north India over Christmas week, with three western disturbances lined up behind it.",
+   "why": "Radiation fog: long, calm, clear winter nights cool moist air over the flat plain to its dew point.",
    "facts": [
-    "It will link Dhubri in Assam with Phulbari in Meghalaya's West Garo Hills, replacing a long ferry crossing.",
-    "The Brahmaputra here is a braided river with shifting channels and sandbars (chars), close to where it enters Bangladesh.",
-    "Being built by NHIDCL; completion is expected by 12 September 2028.",
-    "The Bhupen Hazarika Setu (Dhola–Sadiya) over the Lohit, 9.15 km, is the long-river-bridge benchmark it is compared with."
-   ]
+    "The plain between the Himalaya and the peninsular plateau is flat and low, so cold, moist air pools near the ground on still winter nights.",
+    "Dense-fog alerts covered many Uttar Pradesh districts, from Agra and Mathura in the west to Kushinagar and Sonbhadra in the east.",
+    "Western disturbances are Mediterranean-origin lows that bring snow to the western Himalaya and winter rain to the plains, which also helps rabi crops such as wheat.",
+    "Delhi was forecast to stay near 9 °C at night; Karnal in Haryana had already fallen to 5.2 °C, about two degrees below normal."
+   ],
+   "src": "The Week",
+   "url": "https://www.theweek.in/news/india/2026/12/23/imd-alert-severe-cold-wave-and-dense-fog-warning-issued-across-north-india.html"
   },
   {
-   "name": "San Gabán, Puno",
-   "area": "Peru",
+   "name": "Des Moines",
+   "area": "Iowa, USA",
    "scope": "World",
-   "date": "21 Dec",
-   "lat": -13.44,
-   "lon": -70.4,
-   "headline": "A landslide swept vehicles off the Interoceanic Highway, killing at least 23 people and cutting the link between Puno and Madre de Dios, days after a deadly slide in Huancavelica.",
-   "why": "Steep eastern Andean slopes saturated by El Niño rains.",
-   "src": "The Star (Reuters)",
-   "url": "https://www.thestar.com.my/news/world/2026/12/23/landslide-in-southern-peru-kills-at-least-23-people",
+   "date": "22–24 Dec",
+   "lat": 41.59,
+   "lon": -93.62,
+   "headline": "A Christmas-week blizzard dropped a record 10 inches of snow on Des Moines in one day and shut long stretches of Interstates 80 and 35.",
+   "why": "Mid-latitude cyclone: cold northerly air behind a low turned rain into heavy, wind-driven snow.",
    "facts": [
-    "San Gabán lies in Carabaya province, where the Andes fall steeply toward the Amazon lowlands.",
-    "The Interoceanic Highway links Peru's Pacific coast with Brazil across the Andes and Amazon.",
-    "Puno department also holds the Peruvian shore of Lake Titicaca.",
-    "El Niño warms the eastern Pacific and brings heavy rain to coastal and Andean Peru; Peru is under a nationwide state of emergency."
-   ]
-  },
-  {
-   "name": "Muisne, Esmeraldas",
-   "area": "Ecuador",
-   "scope": "World",
-   "date": "19–22 Dec",
-   "lat": 0.61,
-   "lon": -80.02,
-   "headline": "Rivers overflowed on Ecuador's Pacific coast; a Sentinel-2 image shows sediment-laden water filling the Muisne estuary, and more than 50,000 people in the province have been affected since August.",
-   "why": "A low coastal estuary where heavy El Niño rainfall meets the sea.",
-   "src": "EU Space Programme (Copernicus)",
-   "url": "https://eu-space.europa.eu/components/earth-observation-copernicus/image-of-the-day/floods-impact-ecuadors-pacific-coast-after-heavy-rainfall",
-   "facts": [
-    "Muisne is on Ecuador's northwest Pacific coast, in Esmeraldas province, around a mangrove estuary.",
-    "The San Gregorio, Sálima, Quingue, Galera and Bunche rivers burst their banks.",
-    "The image comes from Copernicus Sentinel-2, the EU's optical Earth-observation satellites.",
-    "Low estuaries flood when heavy rain coincides with high tides, trapping river water."
-   ]
-  },
-  {
-   "name": "Huining, Gansu",
-   "area": "China",
-   "scope": "World",
-   "date": "13–15 Dec",
-   "lat": 35.69,
-   "lon": 105.05,
-   "headline": "A shallow magnitude 5.4 earthquake displaced thousands, who then faced forecast lows of −17 °C.",
-   "why": "The Loess Plateau, where soft wind-blown soil amplifies shaking.",
+    "Des Moines sits on the Des Moines river in the Central Lowland of the US Midwest, open flat country where strong winds easily cause blowing snow.",
+    "The city recorded 25.4 cm (10 in) on 23 December, beating the date's previous record of 7.1 cm set in 1884.",
+    "Some suburbs passed 35 cm, while places only about 50 km outside the narrow snow band got just 2–5 cm.",
+    "Gusts of 55–75 km/h cut visibility to under 400 m at times; I-80 was closed for about 180 km from Council Bluffs to West Des Moines."
+   ],
    "src": "The Watchers",
-   "url": "https://watchers.news/",
-   "facts": [
-    "Huining county lies in Baiyin city, Gansu, on the Loess Plateau.",
-    "Loess is fine wind-blown silt; it can collapse or slide when shaken, which makes moderate quakes destructive.",
-    "The 1920 Haiyuan earthquake, in neighbouring Ningxia, is among the deadliest earthquakes recorded.",
-    "Winter nights on the plateau fall well below freezing, which makes displacement dangerous."
-   ]
+   "url": "https://watchers.news/2026/12/24/iowa-blizzard-interstate-closures"
   },
   {
-   "name": "Antarctica",
-   "area": "Southern polar region",
+   "name": "Evadale and Buna",
+   "area": "Jasper and Newton counties, Texas, USA",
    "scope": "World",
-   "date": "14 Dec",
-   "lat": -80,
-   "lon": 0,
-   "headline": "The 2026 ozone hole, one of the largest on record, closed abruptly on 5 December, the WMO reported.",
-   "why": "A strong, long-lasting polar vortex kept the stratosphere cold enough for ozone loss.",
-   "src": "World Meteorological Organization",
-   "url": "https://wmo.int/media/news/unusually-large-2026-antarctic-ozone-hole-closes",
+   "date": "22 Dec",
+   "lat": 30.4,
+   "lon": -93.98,
+   "headline": "A rare December EF3 tornado cut a 28 km path through the pine forests of south-east Texas, killing one person and injuring seven.",
+   "why": "Cool-season tornadoes form where warm, moist Gulf air meets strong winter jet-stream winds.",
    "facts": [
-    "The ozone hole forms every southern spring (August to October) over Antarctica.",
-    "Polar stratospheric clouds in very cold air turn chlorine and bromine into forms that destroy ozone in sunlight.",
-    "The 1987 Montreal Protocol phases out ozone-depleting substances; the hole is expected to recover around the 2070s.",
-    "NASA and NOAA ranked the 2026 hole seventh largest by area in 48 years of monitoring."
-   ]
+    "Evadale and Buna lie on the low, forested Gulf Coastal Plain near the Neches and Sabine rivers, close to the Louisiana border.",
+    "The tornado touched down south-west of Evadale and lifted north-east of Buna after 23 minutes, with a path up to about 800 m wide.",
+    "Damage surveys put peak winds near 225 km/h (140 mph); the Enhanced Fujita scale rates tornadoes from the damage they cause.",
+    "About 50 homes and part of a paper mill were damaged, and around 5,000 customers lost power."
+   ],
+   "src": "The Watchers",
+   "url": "https://watchers.news/2026/12/24/evadale-buna-ef3-tornado-texas/"
+  },
+  {
+   "name": "Raphahlelo, Sekgosese",
+   "area": "Mopani district, Limpopo, South Africa",
+   "scope": "World",
+   "date": "23 Dec",
+   "lat": -23.4,
+   "lon": 30.05,
+   "headline": "Lightning struck a village football tournament in Limpopo, killing six people and injuring more than a dozen.",
+   "why": "Summer convection on the Highveld and Lowveld makes north-eastern South Africa a lightning hotspot.",
+   "facts": [
+    "The village lies in Mopani district in north-eastern South Africa, about 430 km north-east of Johannesburg.",
+    "December is mid-summer in the Southern Hemisphere, when afternoon heating builds towering cumulonimbus clouds over the interior.",
+    "The weather service had issued orange level-5 thunderstorm warnings for parts of Limpopo, Mpumalanga and Gauteng that day.",
+    "The strike came on the opening day of the 42nd Sekgosese Football Cup; open fields offer no shelter from lightning."
+   ],
+   "src": "The Watchers",
+   "url": "https://watchers.news/2026/12/24/limpopo-football-lightning-strike/"
+  },
+  {
+   "name": "Dharmasraya",
+   "area": "West Sumatra, Indonesia",
+   "scope": "World",
+   "date": "20–21 Dec",
+   "lat": -1.05,
+   "lon": 101.6,
+   "headline": "Heavy rain flooded 15 villages in Dharmasraya in south-east West Sumatra, affecting over 8,000 people, as floods also hit Jakarta.",
+   "why": "Equatorial monsoon rains peak in December over Sumatra's steep, partly deforested basins.",
+   "facts": [
+    "Dharmasraya lies on the eastern side of the Barisan mountains, where rivers drain towards the Batang Hari, Sumatra's longest river.",
+    "Floodwater rose to 1.5 m, swamping about 2,130 houses and badly damaging a bridge.",
+    "Indonesia's disaster agency logged 49 disasters nationwide in three days (19–21 Dec), 35 of them floods.",
+    "In Jakarta two rivers overflowed and about 4,800 people were affected; West Sumatra is on weather-disaster alert until 18 January 2027."
+   ],
+   "src": "Free Malaysia Today (Bernama)",
+   "url": "https://www.freemalaysiatoday.com/category/world/2026/12/21/nearly-13-000-people-affected-by-floods-in-indonesia-s-west-sumatra-jakarta"
   }
  ],
  "opportunities": [
