@@ -1,25 +1,6 @@
 {
  "week": "2026-12-21",
  "updated": "2026-12-25",
- "mapMonday": {
-  "id": "2026-12-21",
-  "lat": -10.88,
-  "lon": -165.85,
-  "question": "Name this place.",
-  "clues": [
-   "A small coral atoll in the South Pacific, at about 10.9° S and 165.9° W, home to a few hundred people.",
-   "Sailors once knew it by an English name that warned them about its reefs.",
-   "In mid-December 2026 Cyclone Yani passed close by, weeks after another cyclone, and part of its shoreline retreated by more than 13 metres."
-  ],
-  "answerHashes": [
-   "65e3326f5728407ea45bf3589a07035358807912103103b7f82d1c4570620852",
-   "4cbfa7c60962c7545db74a97fee963af1df759e7e12ae597d0ed51d639f804ff",
-   "e4feb594a783ae48ada4e205d7b03660d90eb395b535bc11b8d3498493767515",
-   "dc00cf039865fa977353889707b6aafb27a4ffef942dc6893b656e9610db8a18",
-   "77ec983c9ac9a1bb55989659570cc67c6c2f0368a3765886c9c7b8aa0f649ef9"
-  ],
-  "lastWeek": null
- },
  "places": [
   {
    "name": "Sleemanabad water tunnel",
@@ -196,23 +177,115 @@
    "deadline": "2027-01-12",
    "dlLabel": "12 Jan 2027",
    "url": "https://www.egu27.eu/"
+  }
+ ],
+ "jobs": [
+  {
+   "cat": "GIS and planning",
+   "post": "Young Professional (GIS)",
+   "org": "National Capital Region Planning Board",
+   "where": "New Delhi",
+   "detail": "₹70,000 a month. Geography master's needs a one-year PG diploma in GIS, plus one year of work experience.",
+   "deadline": "2026-12-31",
+   "dlLabel": "Closing soon, check the notice",
+   "url": "https://ncrpb.nic.in/"
   },
   {
-   "type": "Faculty posts",
-   "field": "Geography, Geology, Sociology",
-   "where": "India",
-   "title": "Sikkim University: 71 teaching posts",
-   "detail": "Includes Professor and Assistant Professor in Geography, two Assistant Professor posts in Geology and a Professor post in Sociology. Hard copy due by 1 February.",
+   "cat": "School teaching",
+   "post": "TGT Social Science",
+   "org": "Somerville School",
+   "where": "Greater Noida",
+   "detail": "Geography is an accepted specialisation. B.Ed. needed. Apply by email or at the school.",
+   "deadline": "2027-01-05",
+   "dlLabel": "Last date: 5 Jan 2027",
+   "url": "https://dmc-education.com/2026/12/02/somerville-schools-recruitment-2027-19-teaching-non-teaching-vacancies-for-pgt-tgt-prt-vice-principal-and-other-posts-apply-by-5-january/"
+  },
+  {
+   "cat": "College and university",
+   "post": "Assistant Professor, Geography (contract)",
+   "org": "Central University of Jharkhand",
+   "where": "Ranchi",
+   "detail": "1 post, ₹57,700 a month. PG in Geography, B.Ed., and NET or PhD.",
+   "deadline": "2027-01-07",
+   "dlLabel": "Walk-in: 7 Jan 2027",
+   "url": "https://cuj.ac.in/file/Advt.Int.B.A.B.Ed.dec2026.pdf"
+  },
+  {
+   "cat": "Research",
+   "post": "JRF, Project Associate and Research Scientist",
+   "org": "North Eastern Space Applications Centre",
+   "where": "Umiam, Meghalaya",
+   "detail": "12 posts, ₹31,000 to ₹56,100 a month for the GIS and remote sensing posts. Geography accepted for some.",
+   "deadline": "2027-01-08",
+   "dlLabel": "Walk-in: 6 to 8 Jan 2027",
+   "url": "https://nesac.gov.in/category/career/"
+  },
+  {
+   "cat": "School teaching",
+   "post": "TGT Geography",
+   "org": "Bal Bharati Public School",
+   "where": "Noida",
+   "detail": "For the 2027–28 session. Apply online through the school's Career page.",
+   "deadline": "2027-01-11",
+   "dlLabel": "Last date: 11 Jan 2027",
+   "url": "https://bbpsnoida.balbharati.org/"
+  },
+  {
+   "cat": "College and university",
+   "post": "Professor and Assistant Professor, Geography",
+   "org": "Sikkim University",
+   "where": "Gangtok",
+   "detail": "Part of a 71-post teaching notice. Hard copy due by 1 February.",
    "deadline": "2027-01-25",
-   "dlLabel": "25 Jan 2027",
+   "dlLabel": "Last date: 25 Jan 2027",
    "url": "https://www.cus.ac.in/"
   },
   {
-   "type": "Faculty post",
-   "field": "Physical geography",
-   "where": "Abroad",
-   "title": "Assistant Professor of Geography, George Washington University",
-   "detail": "Tenure track, environmental science and physical geography, starting as soon as Fall 2027.",
+   "cat": "Civil services",
+   "post": "Civil Services Examination 2027",
+   "org": "UPSC",
+   "where": "All India",
+   "detail": "Geography is an optional subject. Notification due 13 January. Prelims on 23 May.",
+   "deadline": "2027-02-02",
+   "dlLabel": "Apply: 13 Jan to 2 Feb 2027",
+   "url": "https://upsc.gov.in/"
+  },
+  {
+   "cat": "Abroad",
+   "post": "Assistant Professor, Critical Geography",
+   "org": "Radboud University",
+   "where": "Netherlands",
+   "detail": "PhD needed. €4,925 to €6,682 a month.",
+   "deadline": "2027-01-10",
+   "dlLabel": "Last date: 10 Jan 2027",
+   "url": "https://www.ru.nl/en/working-at/job-opportunities/assistant-professor-of-critical-geography"
+  },
+  {
+   "cat": "Abroad",
+   "post": "Assistant Professor, Urban Geography",
+   "org": "Radboud University",
+   "where": "Netherlands",
+   "detail": "PhD needed. €4,925 to €6,682 a month.",
+   "deadline": "2027-01-10",
+   "dlLabel": "Last date: 10 Jan 2027",
+   "url": "https://www.ru.nl/en/working-at/job-opportunities/assistant-professor-of-urban-geography"
+  },
+  {
+   "cat": "Abroad",
+   "post": "Assistant Professor, Urban Environmental Remote Sensing",
+   "org": "University of Toronto",
+   "where": "Canada",
+   "detail": "Tenure stream, starting July 2027. PhD in Geography, Geomatics or a related field.",
+   "deadline": "2027-01-11",
+   "dlLabel": "Last date: 11 Jan 2027",
+   "url": "https://jobs.utoronto.ca/job/Toronto-Assistant-Professor-Urban-Environmental-Remote-Sensing-ON/607409417"
+  },
+  {
+   "cat": "Abroad",
+   "post": "Assistant Professor of Geography",
+   "org": "George Washington University",
+   "where": "United States",
+   "detail": "Tenure track, environmental science and physical geography.",
    "deadline": "",
    "dlLabel": "Open",
    "url": "https://www.gwu.jobs/postings/129037"
