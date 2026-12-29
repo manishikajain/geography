@@ -191,6 +191,7 @@ section{padding:60px 0}#championship .podium{grid-template-columns:auto minmax(0
           <div><label for="dept">Department</label><input type="text" id="dept" placeholder="Geography"></div>
           <div><label for="post">Post</label><input type="text" id="post" placeholder="Assistant Professor"></div>
         </div>
+        <div><label for="phone">WhatsApp number (only to join the group, never shown)</label><input type="text" id="phone" autocomplete="tel" inputmode="tel" placeholder="Optional"></div>
         <label class="check" for="consent"><input type="checkbox" id="consent"> <span>Show my name, role and campus on the public Podium.</span></label>
         <details class="more-join"><summary>Add photo and other details (optional)</summary><div style="display:grid;gap:12px;padding-top:12px">
           <div id="levelRow"><label id="roleLabel">I study at</label>
@@ -199,7 +200,6 @@ section{padding:60px 0}#championship .podium{grid-template-columns:auto minmax(0
             <div><label for="course">Course and year</label><input type="text" id="course" placeholder="MA Geography, 2nd year"></div>
             <div><label for="sdept">Department</label><input type="text" id="sdept" placeholder="Geography"></div>
           </div>
-          <div><label for="phone">Phone (never shown)</label><input type="text" id="phone" autocomplete="tel" inputmode="tel"></div>
           <div><label for="photo">Photo, shown only if you tick the Podium box</label><input type="file" id="photo" accept="image/*" style="font:.9rem var(--font);max-width:100%"></div>
         </div></details>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
@@ -208,7 +208,8 @@ section{padding:60px 0}#championship .podium{grid-template-columns:auto minmax(0
       </div>
       <div class="done" id="stepDone" hidden>
         <h2>You are in.</h2><p id="doneMsg"></p>
-        <a class="btn wa-join" id="waJoin" hidden target="_blank" rel="noopener" style="background:#25d366;color:#05310f">Join the Geography School to Campus WhatsApp group</a>
+        <a class="btn wa-join" id="waJoin" hidden target="_blank" rel="noopener" style="background:#25d366;color:#05310f">Join the members' WhatsApp group</a>
+        <p class="hint" id="waNote" style="margin:0"></p>
         <div class="share-box" style="border:1px solid var(--sun-fill);border-radius:12px;padding:14px 16px;display:grid;gap:8px">
           <strong style="color:var(--sun-fill)">Share with your friends and rise together</strong>
           <p class="hint" style="margin:0">Every classmate who joins moves your department up the Podium. 10 members unlock the Championship, and the top department wins a trophy and an ₹11,000 student kit.</p>
@@ -631,7 +632,7 @@ function play(){box.innerHTML='<iframe loading="lazy" allow="accelerometer; auto
 function pick(b){t.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));cur=b;more.href="https://www.youtube.com/playlist?list="+b.dataset.list;poster();}
 t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
 </script>
-<footer><div class="wrap">School to Campus · geography.schooltocampus.com · An Examrace initiative.<p style="margin:8px 0 0">Questions? Email <a href="mailto:admin@examrace.com">admin@examrace.com</a> or WhatsApp <a href="https://wa.me/919998008851">99980 08851</a> · <a href="https://chat.whatsapp.com/Co7WL7HufmNKUPCxy8tJ7s" target="_blank" rel="noopener">Join the Geography School to Campus WhatsApp group</a>.</p></div></footer>
+<footer><div class="wrap">School to Campus · geography.schooltocampus.com · An Examrace initiative.<p style="margin:8px 0 0">Questions? Email <a href="mailto:admin@examrace.com">admin@examrace.com</a> or WhatsApp <a href="https://wa.me/919998008851">99980 08851</a>.</p></div></footer>
 
 <script>
 // ---------- Hindi / English (Google Translate) ----------
@@ -646,8 +647,8 @@ t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target="_blank";if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim()}}catch(x){}},true);
 
 // ---------- Backend: paste the Apps Script web app URL between the quotes ----------
-const WA_GROUP="https://chat.whatsapp.com/Co7WL7HufmNKUPCxy8tJ7s"; // WhatsApp group invite link (https://chat.whatsapp.com/...)
-(function(){const w=document.getElementById("waJoin");if(w&&WA_GROUP){w.href=WA_GROUP;w.hidden=false}})();
+const WA_GROUP="aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9DbzdXTDdIdWZtTktVUEN4eTh0Sjdz"; // group invite link, base64, shown only after registering
+
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzQjUNLnX5NZHg0wDmPGpv33k1LxHf6TTB_wgO7mBX0N1l9FoT1_mijdf4iHPei5XEVHw/exec";
 // ---------- Campus directory: canonical name, city, extra aliases, sample member count ----------
 const UNIS=[
@@ -744,6 +745,7 @@ $("join").addEventListener("submit",async e=>{e.preventDefault();const err=$("fo
     finally{btn.disabled=false;btn.textContent=joinLabel()}}
   picked.m++;joined=picked;if(picked.isNew){picked.fac=[];picked.stu=[];if(!UNIS.includes(picked))UNIS.push(picked)}
   if($("consent").checked)(fac?picked.fac:picked.stu).unshift({name:nm,me:true,photo:myPhoto,d:design});
+  {const w=$("phone").value.replace(/\D/g,"").length>=10;$("waJoin").hidden=!w;if(w)$("waJoin").href=atob(WA_GROUP);$("waNote").textContent=w?"Use the same number you registered with. We approve members only.":"The WhatsApp group is for members with a registered number. To join, send your name and campus to 99980 08851."}
   $("stepForm").hidden=true;$("joinTitle").hidden=true;$("stepDone").hidden=false;
   $("doneMsg").textContent=(picked.m===1?`${nm}, you are the first member from ${picked.n}.`:`${nm}, you are member ${picked.m} from ${picked.n}.`)+($("consent").checked?"":" You chose not to appear on the public Podium.");
   {const link="https://geography.schooltocampus.com/?campus="+encodeURIComponent(picked.n)+"#join",
