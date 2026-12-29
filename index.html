@@ -647,7 +647,7 @@ t.onclick=e=>{const b=e.target.closest("button");if(b)pick(b)};pick(cur);})();
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target="_blank";if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim()}}catch(x){}},true);
 
 // ---------- Backend: paste the Apps Script web app URL between the quotes ----------
-const WA_GROUP="aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9DbzdXTDdIdWZtTktVUEN4eTh0Sjdz"; // group invite link, base64, shown only after registering
+const WA_GROUP="aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9FejJzOVl5RHJEWEsyNDQzREJPMHZ3"; // group invite link, base64, shown only after registering
 
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzQjUNLnX5NZHg0wDmPGpv33k1LxHf6TTB_wgO7mBX0N1l9FoT1_mijdf4iHPei5XEVHw/exec";
 // ---------- Campus directory: canonical name, city, extra aliases, sample member count ----------
