@@ -110,6 +110,8 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 .join .picked{background:rgba(255,255,255,.09)}.join .picked .hint{color:var(--on-navy-muted)}.join .picked button{color:var(--sun-fill)}
 .join .roles button{border-color:rgba(255,255,255,.3);color:#fff}.join .roles button[aria-pressed=true]{background:var(--sun-fill);border-color:var(--sun-fill);color:#1b1300}
 .join .err{color:#ffb4a8}.join .done b{color:#7ddc9c}.join .btn.ghost{color:#fff}
+.more-join summary{cursor:pointer;color:var(--sun-fill);font-weight:600;font-size:.92rem}.join .matches:not(:empty){margin-top:8px}.join #findHint{margin:6px 0 0}.join .joinas button{padding:.7em .8em;font-size:1.05rem}
+@media (max-width:560px){.join .two{grid-template-columns:1fr}}
 .quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:.82rem;color:var(--on-navy-muted)}
 .quick button{font:.85rem var(--font);padding:.2em .75em;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer}
 .quick button:hover{border-color:var(--sun-fill);color:var(--sun-fill)}
@@ -121,9 +123,6 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 .hero{padding:48px 0 44px}.hero .wrap{gap:32px 44px}.hero h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.05}
 .climb{-webkit-mask:linear-gradient(90deg,#000 95%,transparent);mask:linear-gradient(90deg,#000 95%,transparent);width:100%;height:auto;display:block;margin-top:4px}.climb .st circle{fill:#f2b134;stroke:#0d2b22;stroke-width:3}.climb text{fill:#fff;font:600 14px var(--font)}.climb .big{font-size:17px;font-weight:700}
 [hidden]{display:none!important}
-.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.goals button{font:600 .9rem/1.2 var(--font);display:grid;justify-items:center;align-content:start;gap:7px;padding:12px 6px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
-.goals .i{color:var(--sun-fill)}.goals button:hover{border-color:var(--sun-fill)}.goals button[aria-pressed=true]{background:var(--sun-fill);border-color:var(--sun-fill);color:#1b1300}.goals button[aria-pressed=true] .i{color:#1b1300}
-.foryou{display:grid;gap:2px;border-left:3px solid var(--sun-fill);padding:4px 0 4px 12px}.foryou small{color:var(--on-navy-muted)}.foryou a{color:var(--sun-fill);font-weight:600;font-size:.9rem;justify-self:start}
 @media (min-width:901px){.hero .wrap{grid-template-rows:auto 1fr}.right-col{grid-column:2;grid-row:1/span 2}.gain{grid-column:1;grid-row:2;align-self:start}.gain .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pin{gap:14px}@media (min-width:900px){.pin{grid-template-columns:1.25fr 1fr;align-items:start}.pin>div:first-child{grid-column:1/-1}}.cxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.cx{border:1px solid var(--line);border-radius:12px;background:var(--paper)}.cx[open]{grid-column:1/-1;border-color:var(--sun-fill)}
 .cx summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px}.cx summary::-webkit-details-marker{display:none}.cx summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--sea)}.cx[open] summary::after{content:"\2212"}
@@ -177,43 +176,35 @@ section{padding:60px 0}#championship .podium{grid-template-columns:auto minmax(0
 
     <div class="right-col">
     <form class="join" id="join" novalidate><span class="jump" id="join-student"></span><span class="jump" id="join-faculty"></span>
-      <div><div class="steps2" aria-hidden="true"><i class="on"></i><i id="step2bar"></i></div><p class="eyebrow" id="joinStep">Step 1 of 2 · Join in under a minute</p><h2 id="joinTitle">What do you want next?</h2></div>
-      <div id="stepFind" style="display:grid;gap:8px">
-        <div class="joinas" role="group" aria-label="I am joining as" id="joinAs"><button type="button" aria-pressed="true" data-as="s">I am a student<small>School, UG, PG or research</small></button><button type="button" aria-pressed="false" data-as="f">I am a teacher<small>Faculty or HoD, register your department</small></button></div>
-        <div class="goals" id="goals" role="group" aria-label="What do you want next?"><button type="button" aria-pressed="false" data-g="intern"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18"/></svg><span>An internship</span></button><button type="button" aria-pressed="false" data-g="jobs"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>A job</span></button><button type="button" aria-pressed="false" data-g="fell"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5zM6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9v6"/></svg><span>PhD or JRF</span></button><button type="button" aria-pressed="false" data-g="exam"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h8M8 11h6"/></svg><span>Crack an exam</span></button><button type="button" aria-pressed="false" data-g="abroad"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.500v14L9 18l6 2.500 6-2.500V4l-6 2.500zM9 4v14M15 6.500v14"/></svg><span>Study abroad</span></button><button type="button" aria-pressed="false" data-g="prize"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.2 5 3.4 5M17 6h3c0 3-1.2 5-3.4 5M12 14v4M8 21h8M9.5 18h5"/></svg><span>Win a prize</span></button></div>
-        <div class="foryou" id="forYou" hidden aria-live="polite"><small>Start with these</small><b></b><a href="#board">See them all</a></div>
-        <div id="campusBox" hidden style="display:grid;gap:8px">
-        <label for="uniInput" id="uniLabel">Save your place: your college or school</label>
-        <input type="text" id="uniInput" autocomplete="off" placeholder="Type your university or college">
-        <div class="quick" id="quick"><span>Try:</span><button type="button">JNU</button><button type="button">BHU</button><button type="button">Delhi University</button><button type="button">AMU</button><button type="button">Oxford</button></div>
-        <p class="hint" id="findHint">Short name or full name, both work.</p>
-        <ul class="matches" id="matches"></ul>
-        </div>
-      </div>
-      <div id="stepForm" hidden style="display:grid;gap:14px">
-        <div class="picked"><div><b id="pickedName"></b><div class="hint" id="pickedMeta"></div></div><button type="button" id="changeUni">Change</button></div>
-        <div><label id="roleLabel">I am a</label>
-          <div class="roles" role="group" aria-labelledby="roleLabel" id="roles">
-            <button type="button" aria-pressed="false">School student</button><button type="button" aria-pressed="true">UG / PG student</button><button type="button" aria-pressed="false">Research scholar</button><button type="button" aria-pressed="false">Faculty</button>
-          </div></div>
-        <div class="two" id="studentRow">
-          <div><label for="course">Course and year (optional)</label><input type="text" id="course" placeholder="MA Geography, 2nd year"></div>
-          <div><label for="sdept">Department (optional)</label><input type="text" id="sdept" placeholder="Department of Geography"></div>
-        </div>
-        <div class="two" id="facultyRow" hidden>
-          <div><label for="dept">Department</label><input type="text" id="dept" placeholder="Centre for the Study of Regional Development"></div>
-          <div><label for="post">Post</label><input type="text" id="post" placeholder="Assistant Professor"></div>
-        </div>
+      <h2 id="joinTitle">Register free</h2>
+      <div id="stepForm" style="display:grid;gap:12px">
+        <div class="joinas" role="group" aria-label="I am joining as" id="joinAs"><button type="button" aria-pressed="true" data-as="s">Student</button><button type="button" aria-pressed="false" data-as="f">Teacher</button></div>
         <div class="two">
           <div><label for="fullName">Name</label><input type="text" id="fullName" autocomplete="name"></div>
-          <div><label for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
+          <div><label for="email">Email (kept private)</label><input type="email" id="email" autocomplete="email"></div>
         </div>
-        <div><label for="phone">Phone (optional, never shown)</label><input type="text" id="phone" autocomplete="tel" inputmode="tel"></div>
+        <div><label for="uniInput" id="uniLabel">College, university or school</label>
+        <input type="text" id="uniInput" autocomplete="off" placeholder="Type the name, or a short name like JNU">
+        <p class="hint" id="findHint" role="status" hidden></p>
+        <ul class="matches" id="matches"></ul></div>
+        <div class="two" id="facultyRow" hidden>
+          <div><label for="dept">Department</label><input type="text" id="dept" placeholder="Geography"></div>
+          <div><label for="post">Post</label><input type="text" id="post" placeholder="Assistant Professor"></div>
+        </div>
+        <label class="check" for="consent"><input type="checkbox" id="consent"> <span>Show my name, role and campus on the public Podium.</span></label>
+        <details class="more-join"><summary>Add photo and other details (optional)</summary><div style="display:grid;gap:12px;padding-top:12px">
+          <div id="levelRow"><label id="roleLabel">I study at</label>
+            <div class="roles" role="group" aria-labelledby="roleLabel" id="roles"><button type="button" aria-pressed="false" data-r="School student">School</button><button type="button" aria-pressed="true" data-r="UG / PG student">UG or PG</button><button type="button" aria-pressed="false" data-r="Research scholar">Research</button></div></div>
+          <div class="two" id="studentRow">
+            <div><label for="course">Course and year</label><input type="text" id="course" placeholder="MA Geography, 2nd year"></div>
+            <div><label for="sdept">Department</label><input type="text" id="sdept" placeholder="Geography"></div>
+          </div>
+          <div><label for="phone">Phone (never shown)</label><input type="text" id="phone" autocomplete="tel" inputmode="tel"></div>
+          <div><label for="photo">Photo, shown only if you tick the Podium box</label><input type="file" id="photo" accept="image/*" style="font:.9rem var(--font);max-width:100%"></div>
+        </div></details>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
-        <div><label for="photo">Photo (optional)</label><input type="file" id="photo" accept="image/*" style="font:.9rem var(--font);max-width:100%"><p class="hint">Becomes your round icon on the Podium.</p></div>
-        <label class="check" for="consent"><input type="checkbox" id="consent"> <span>Show my name, designation and campus on the public Podium. Email stays private. If you leave this unticked, you are counted but your name does not appear.</span></label>
-        <p class="err" id="formErr" hidden></p>
-        <button class="btn" type="submit" id="joinBtn">Join your department</button>
+        <p class="err" id="formErr" role="alert" hidden></p>
+        <button class="btn" type="submit" id="joinBtn">Register free as a student</button>
       </div>
       <div class="done" id="stepDone" hidden>
         <h2>You are in.</h2><p id="doneMsg"></p>
@@ -698,43 +689,38 @@ function resolve(q){const s=norm(q);if(s.length<2)return[];const noSpace=s.repla
 
 const $=id=>document.getElementById(id);let LIVE=true,picked=null,role="UG / PG student",joined=null;
 
-function showMatches(){const q=$("uniInput").value,r=resolve(q),ul=$("matches");ul.innerHTML="";
+// One-screen registration: Student or Teacher tab, then the form
+const hint=t=>{$("findHint").textContent=t;$("findHint").hidden=!t};
+const newCampus=q=>({id:UNIS.length,n:q.trim(),c:"",m:0,nn:norm(q),keys:new Set([norm(q),acro(q)]),a:[],isNew:true,fac:[],stu:[]});
+function showMatches(){picked=null;const q=$("uniInput").value,r=resolve(q),ul=$("matches");ul.innerHTML="";
   const exact=r.filter(x=>x.sc===100);
-  $("findHint").textContent=!q.trim()?"Short name or full name, both work.":exact.length>1?`${exact.length} campuses use "${q.trim().toUpperCase()}". Which one is yours?`:exact.length===1?"Found your campus.":r.length?"Did you mean one of these?":"We do not have this campus yet.";
+  hint(!q.trim()?"":exact.length>1?`${exact.length} campuses use "${q.trim().toUpperCase()}". Tap yours.`:r.length?"Tap your campus.":"");
   r.forEach(({u})=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";
-    b.innerHTML=`<span><b></b>, <i></i></span><small>${u.m?u.m+" member"+(u.m===1?"":"s"):"be the first"}</small>`;b.querySelector("b").textContent=u.n;b.querySelector("i").textContent=u.c;
+    b.innerHTML="<span><b></b><i></i></span><small></small>";b.querySelector("b").textContent=u.n;b.querySelector("i").textContent=u.c?", "+u.c:"";b.querySelector("small").textContent=u.m?u.m+" member"+(u.m===1?"":"s"):"";
     b.onclick=()=>pick(u);li.append(b);ul.append(li)});
-  if(norm(q).length>=4&&!exact.length){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="new";
-    b.innerHTML="<span>Add a new campus: <b></b></span><small>be the first member</small>";b.querySelector("b").textContent=q.trim();
-    b.onclick=()=>{const u={id:UNIS.length,n:q.trim(),c:"new campus",m:0,nn:norm(q),keys:new Set([norm(q),acro(q)]),a:[],isNew:true,fac:[],stu:[]};pick(u)};li.append(b);ul.append(li)}}
-function pick(u){picked=u;$("joinStep").textContent="Step 2 of 2 · About you";$("joinTitle").textContent="Tell us about you";$("step2bar").className="on";$("stepFind").hidden=true;$("stepForm").hidden=false;$("pickedName").textContent=u.n;
-  $("pickedMeta").textContent=u.isNew?"New campus. You will be its first member.":(u.m?`${u.c} · ${u.m} geographer${u.m===1?"":"s"} already here`:`${u.c} · you will be its first member`);$("fullName").focus()}
+  if(r.length&&norm(q).length>=3&&!exact.length){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="new";
+    b.innerHTML="<span>Not listed? Use <b></b></span>";b.querySelector("b").textContent=q.trim();
+    b.onclick=()=>pick(newCampus(q));li.append(b);ul.append(li)}}
+function pick(u){picked=u;$("uniInput").value=u.n;$("matches").innerHTML="";hint(u.m?`✓ ${u.m} already here from your campus`:"✓ You will be the first from your campus");if(!$("formErr").hidden){$("formErr").hidden=true}}
+// If nothing was tapped: use the one exact match, or the typed name when we have no suggestion
+function campusFromText(){if(picked)return true;const q=$("uniInput").value,r=resolve(q),ex=r.filter(x=>x.sc===100);
+  if(ex.length===1)pick(ex[0].u);else if(!r.length&&norm(q).length>=2)pick(newCampus(q));return !!picked}
 $("uniInput").addEventListener("input",showMatches);
-$("quick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("uniInput").value=b.textContent;showMatches();$("uniInput").focus()};
-$("uniInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const r=resolve($("uniInput").value);if(r.length===1||(r[0]&&r[0].sc===100&&(!r[1]||r[1].sc<100)))pick(r[0].u)}});
-$("changeUni").onclick=()=>{picked=null;$("joinStep").textContent="Step 1 of 2 · Join in under a minute";$("joinTitle").textContent=JOIN_TXT[joinAs].title;$("step2bar").className="";$("stepForm").hidden=true;$("stepFind").hidden=false;$("uniInput").focus()};
-$("roles").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.textContent;[...$("roles").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("facultyRow").hidden=role!=="Faculty";$("studentRow").hidden=role==="Faculty";paintJoinAs(role==="Faculty"?"f":"s")};
-const JOIN_TXT={s:{title:"What do you want next?",label:"Save your place: your college or school",ph:"Type your university or college",hint:"Short name or full name, both work.",next:"Next: bring two classmates. Departments with 10 members unlock a spot in the Championship."},
- f:{title:"Which university or college do you teach at?",label:"Your university or college",ph:"Type your university or college",hint:"You join as your department's faculty mentor. Students who type the same campus join your department, and your department can then enter the Championship.",next:"Next: share the invite with your students and HoD so they join your department. Use \"Copy invite for your HoD\" in the Championship section."}};
+$("uniInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();campusFromText()}});
+$("roles").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.r;[...$("roles").children].forEach(x=>x.setAttribute("aria-pressed",x===b))};
+const NEXT={s:"Next: bring two classmates. Departments with 10 members unlock a spot in the Championship.",f:"Next: share the invite with your students and HoD so they join your department. Use \"Copy invite for your HoD\" in the Championship section."};
 let joinAs="s";
-let goal="";
-const GOALS={intern:["ISRO, NITI Aayog, TERI","intern"],jobs:["Teaching, GIS, research and civil services posts","vac"],fell:["UGC NET JRF, INSPIRE, ICSSR","fell"],exam:["UGC NET, CUET PG, UPSC","jobs"],abroad:["Fulbright, DAAD, Erasmus Mundus","fell"],prize:["₹5,100 for a landform photo or a 3-minute video",""]};
-function paintGoal(){const f=joinAs==="f";$("goals").hidden=f;$("forYou").hidden=f||!goal;$("campusBox").hidden=!f&&!goal;
-  [...$("goals").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.g===goal));if(!goal)return;
-  const g=GOALS[goal],a=$("forYou").querySelector("a");$("forYou").querySelector("b").textContent=g[0];
-  if(g[1]){a.href="#board";a.dataset.open=g[1]}else{a.href="#championship";delete a.dataset.open}a.textContent=g[1]?"See them all":"See the rounds"}
-$("goals").onclick=e=>{const b=e.target.closest("button");if(!b)return;goal=goal===b.dataset.g?"":b.dataset.g;paintGoal()};
-function paintJoinAs(k){joinAs=k;paintGoal();[...$("joinAs").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.as===k));const t=JOIN_TXT[k];
-  if(!picked)$("joinTitle").textContent=t.title;$("uniLabel").textContent=t.label;$("uniInput").placeholder=t.ph;$("findHint").textContent=t.hint;$("doneNext").textContent=t.next;$("joinBtn").textContent=k==="f"?"Register as faculty mentor":"Join your department"}
-function setJoinAs(k){paintJoinAs(k);const want=k==="f"?"Faculty":"UG / PG student";if((role==="Faculty")!==(k==="f")){const b=[...$("roles").children].find(x=>x.textContent===want);if(b)b.click()}
-  const wb=document.querySelector('#whyBox .why-tabs button[data-w="'+k+'"]');if(wb&&wb.getAttribute("aria-selected")!=="true")wb.click()}
+const joinLabel=()=>joinAs==="f"?"Register free as a teacher":"Register free as a student";
+function paintJoinAs(k){joinAs=k;const f=k==="f";[...$("joinAs").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.as===k));
+  $("facultyRow").hidden=!f;$("studentRow").hidden=f;$("levelRow").hidden=f;$("uniLabel").textContent=f?"University or college where you teach":"College, university or school";$("doneNext").textContent=NEXT[k];$("joinBtn").textContent=joinLabel();$("formErr").hidden=true}
+function setJoinAs(k){paintJoinAs(k);const wb=document.querySelector('#whyBox .why-tabs button[data-w="'+k+'"]');if(wb&&wb.getAttribute("aria-selected")!=="true")wb.click()}
 $("joinAs").onclick=e=>{const b=e.target.closest("button");if(b)setJoinAs(b.dataset.as)};
 function joinFromLink(){const h=location.hash.toLowerCase(),q=new URLSearchParams(location.search).get("join");const k=(h==="#join-faculty"||h==="#faculty"||q==="faculty"||q==="teacher")?"f":(h==="#join-student"||q==="student")?"s":null;
   if(!k)return;setJoinAs(k);}
 window.addEventListener("hashchange",joinFromLink);
 function setNavH(){const h=document.querySelector("header.nav");if(h)document.documentElement.style.setProperty("--navh",(h.getBoundingClientRect().height+14)+"px")}setNavH();addEventListener("resize",setNavH);
-$("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)return;const err=$("formErr"),nm=$("fullName").value.trim(),em=$("email").value.trim(),fac=role==="Faculty";
-  const msg=!nm?"Enter your name.":!/^\S+@\S+\.\S+$/.test(em)?"Enter a valid email address.":fac&&(!$("dept").value.trim()||!$("post").value.trim())?"Faculty members: add your department and post.":"";
+$("join").addEventListener("submit",async e=>{e.preventDefault();const err=$("formErr"),nm=$("fullName").value.trim(),em=$("email").value.trim(),fac=joinAs==="f";
+  const msg=!nm?"Enter your name.":!/^\S+@\S+\.\S+$/.test(em)?"Enter a valid email address.":!$("uniInput").value.trim()?"Enter your college, university or school.":!campusFromText()?"Tap your campus in the list.":fac&&(!$("dept").value.trim()||!$("post").value.trim())?"Add your department and post.":"";
   err.hidden=!msg;err.textContent=msg;if(msg)return;
   const course=fac?"":[role==="UG / PG student"?"":role,$("course").value.trim()].filter(Boolean).join(", ");
   const design=fac?[$("post").value.trim(),$("dept").value.trim()].filter(Boolean).join(", "):[course||"Student",$("sdept").value.trim()].filter(Boolean).join(", ");
@@ -745,20 +731,20 @@ $("join").addEventListener("submit",async e=>{e.preventDefault();if(!picked)retu
     if(fac){put("fdept",$("dept").value.trim());put("post",$("post").value.trim())}else{put("course",course);put("sdept",$("sdept").value.trim())}
     if($("consent").checked)put("consent","I agree to my name, photo, designation and university being shown on the public Podium.");
     b.append("pageHistory",fac?"0,2,3":"0,1,3");
-    const btn=$("joinBtn");btn.disabled=true;btn.textContent="Joining…";
+    const btn=$("joinBtn");btn.disabled=true;btn.textContent="Registering…";
     try{await fetch("https://docs.google.com/forms/d/e/1FAIpQLSevLzEbNyG6ZYZiCrZocpWJderv2wcZ_meiFEdTMZ0fyxOasQ/formResponse",{method:"POST",mode:"no-cors",body:b})}
-    catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again.";btn.disabled=false;btn.textContent="Join your department";return}
-    btn.disabled=false;btn.textContent="Join your department";myPhoto=null}
+    catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again.";btn.disabled=false;btn.textContent=joinLabel();return}
+    btn.disabled=false;btn.textContent=joinLabel();myPhoto=null}
   else
-  {const btn=$("joinBtn");btn.disabled=true;btn.textContent="Joining…";
+  {const btn=$("joinBtn");btn.disabled=true;btn.textContent="Registering…";
     try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({name:nm,email:em,phone:$("phone").value.trim(),university:picked.n,role:fac?"Faculty":"Student",course,department:fac?$("dept").value.trim():$("sdept").value.trim(),post:fac?$("post").value.trim():"",photo:$("consent").checked?myPhoto:null,consent:$("consent").checked,website:$("website").value})}),j=await r.json();
       if(!j.ok){err.hidden=false;err.textContent=j.error||"Could not join. Please try again.";return}
       if(j.photo)myPhoto=j.photo}
     catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again.";return}
-    finally{btn.disabled=false;btn.textContent="Join your department"}}
+    finally{btn.disabled=false;btn.textContent=joinLabel()}}
   picked.m++;joined=picked;if(picked.isNew){picked.fac=[];picked.stu=[];if(!UNIS.includes(picked))UNIS.push(picked)}
   if($("consent").checked)(fac?picked.fac:picked.stu).unshift({name:nm,me:true,photo:myPhoto,d:design});
-  $("stepForm").hidden=true;$("stepDone").hidden=false;
+  $("stepForm").hidden=true;$("joinTitle").hidden=true;$("stepDone").hidden=false;
   $("doneMsg").textContent=(picked.m===1?`${nm}, you are the first member from ${picked.n}.`:`${nm}, you are member ${picked.m} from ${picked.n}.`)+($("consent").checked?"":" You chose not to appear on the public Podium.");
   {const link="https://geography.schooltocampus.com/?campus="+encodeURIComponent(picked.n)+"#join",
     msg=`I just joined School to Campus, the free geography portal by Examrace. Join our ${picked.n} department on the national Podium: cash prizes up to ₹5,100, new jobs every week and opportunities, all free. Join in a minute: ${link}`;
@@ -939,7 +925,7 @@ $("entryForm").addEventListener("submit",async e=>{e.preventDefault();const v=id
   finally{renderRound()}});
 
 // ---------- Hero: why join ----------
-document.querySelector("#whyBox .why-tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=b.dataset.w==="f";if(!picked&&joinAs!==(f?"f":"s"))paintJoinAs(f?"f":"s");
+document.querySelector("#whyBox .why-tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=b.dataset.w==="f";if(joinAs!==(f?"f":"s"))paintJoinAs(f?"f":"s");
   [...b.parentNode.children].forEach(x=>x.setAttribute("aria-selected",x===b));$("whyS").hidden=f;$("whyF").hidden=!f};
 // ---------- Community board ----------
 const SAMPLE_POSTS=[{ty:"Event",ti:"National seminar on Himalayan geomorphology",de:"Two-day seminar with field excursion. Abstracts welcome from scholars and faculty.",o:"Department of Geography, sample university",l:""},
