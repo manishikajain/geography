@@ -1,6 +1,6 @@
 {
  "week": "2026-12-28",
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "places": [
   {
    "name": "Sleemanabad water tunnel",
@@ -149,14 +149,34 @@
  ],
  "opportunities": [
   {
-   "type": "Conference",
-   "field": "Sociology",
+   "type": "Short course",
+   "field": "Geodesy and GNSS",
    "where": "India",
-   "title": "51st All India Sociological Conference",
-   "detail": "Indian Sociological Society, platinum jubilee year. KIIT, Bhubaneswar, 27–29 December 2026.",
-   "deadline": "2026-12-27",
-   "dlLabel": "Starts 27 Dec",
-   "url": "https://insoso.org/"
+   "title": "Introduction to GNSS and its Applications, IIT Kanpur",
+   "detail": "Five-day course by the National Centre for Geodesy, IIT Kanpur, 11–15 January 2027, for students, researchers, faculty and professionals. 25 seats, first come first served; fee ₹25,000 including GST; apply only through the online form.",
+   "deadline": "2026-12-31",
+   "dlLabel": "31 Dec 2026",
+   "url": "https://iitk.ac.in/ncg/data/Brochure-Short-term-course-23-11-26.pdf"
+  },
+  {
+   "type": "Fellowship",
+   "field": "Population, climate and systems analysis",
+   "where": "Abroad",
+   "title": "IIASA Young Scientists Summer Program 2027",
+   "detail": "Summer research stay at IIASA in Laxenburg, Austria, for PhD students, ideally within one to two years of finishing. Applicants must be available full time in person, and the proposal must link to an IIASA research area.",
+   "deadline": "2027-01-10",
+   "dlLabel": "10 Jan 2027",
+   "url": "https://iiasa.ac.at/early-career/yssp-young-scientists-summer-program/application-information"
+  },
+  {
+   "type": "Call for posters",
+   "field": "Urban and regional planning",
+   "where": "India",
+   "title": "ICSUF 2027: Sustainable Urban Futures, IIT Kharagpur",
+   "detail": "First International Conference on Sustainable Urban Futures by IIT Kharagpur and its urban planning centres, 4–7 February 2027 at the IIT Kharagpur Research Park, Kolkata. Tracks include GIS-based planning, urban flood and disaster resilience; the paper deadline has passed but posters are still accepted.",
+   "deadline": "2027-01-10",
+   "dlLabel": "Posters: 10 Jan 2027",
+   "url": "https://easychair.org/cfp/icsuf2027"
   },
   {
    "type": "Call for papers",
@@ -177,6 +197,46 @@
    "deadline": "2027-01-12",
    "dlLabel": "12 Jan 2027",
    "url": "https://www.egu27.eu/"
+  },
+  {
+   "type": "Conference",
+   "field": "Environment and society",
+   "where": "India",
+   "title": "Environmental Futures and Storytelling, BITS Pilani",
+   "detail": "ICSSR-supported interdisciplinary conference on environment, literature and public policy, BITS Pilani campus, Rajasthan, 15–16 January 2027. Open to students, researchers and the public; registration is open through the conference page.",
+   "deadline": "2027-01-15",
+   "dlLabel": "Event 15–16 Jan 2027",
+   "url": "https://www.bits-pilani.ac.in/envfutures/"
+  },
+  {
+   "type": "Summer school",
+   "field": "Urban geography",
+   "where": "Abroad",
+   "title": "Urban Studies: Planning and Living in Cities, University of Amsterdam",
+   "detail": "Three-week, 6 EC summer course in English at the UvA Summer School, starting in June 2027. Needs a CV, transcripts and a short motivation letter; apply by the early deadline if you need a Schengen visa.",
+   "deadline": "2027-02-07",
+   "dlLabel": "Early: 7 Feb 2027 (final 21 Mar)",
+   "url": "https://www.uva.nl/en/summerschool/summer-programmes/planning-and-living-in-cities"
+  },
+  {
+   "type": "Training programme",
+   "field": "Space science and remote sensing",
+   "where": "India",
+   "title": "ISRO START 2027",
+   "detail": "Free online space science and technology training by ISRO for UG and PG students, about three weeks, theme 'Possibilities with the Moon'. Institutions register as nodal centres by 15 January; students register 16 January to 12 February, individuals (17+) to 14 February.",
+   "deadline": "2027-02-14",
+   "dlLabel": "Register 16 Jan–14 Feb 2027",
+   "url": "https://www.isro.gov.in/Callfor_Registration_ISRO_START_2027.html"
+  },
+  {
+   "type": "Call for papers",
+   "field": "Human and physical geography",
+   "where": "Abroad",
+   "title": "RGS-IBG Annual International Conference 2027",
+   "detail": "Royal Geographical Society (with IBG) open call for sessions, papers and posters, chaired by Prof. Richard Harris on the theme 'Civic Geographies?'. Open to international participants, in person or remote; membership not required.",
+   "deadline": "2027-02-19",
+   "dlLabel": "19 Feb 2027",
+   "url": "https://rgs.org/research/annual-international-conference/call-for-sessions-papers-and-posters"
   }
  ],
  "jobs": [
