@@ -1,150 +1,150 @@
 {
  "week": "2026-12-28",
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "places": [
   {
-   "name": "Sleemanabad water tunnel",
-   "area": "Katni–Satna, Madhya Pradesh",
+   "name": "Gurez valley",
+   "area": "Bandipora, Jammu and Kashmir",
    "scope": "India",
-   "date": "23 Dec",
-   "lat": 23.65,
-   "lon": 80.4,
-   "headline": "After about 17 years of digging, a nearly 12 km tunnel under the Vindhyan hills was opened to carry Narmada water from the Bargi dam north into the Son basin.",
-   "why": "Inter-basin transfer: gravity moves water across a watershed divide without pumps.",
+   "date": "26–29 Dec",
+   "lat": 34.63,
+   "lon": 74.84,
+   "headline": "A run of avalanches buried homes in three villages of the Gurez valley, and rescuers took four days to recover the bodies of all those caught.",
+   "why": "Steep, treeless slopes loaded by days of heavy snow let snowpacks break away onto valley-floor villages.",
    "facts": [
-    "The tunnel is 11.952 km long, about 10 m across and runs 20–40 m below the surface through the Vindhyachal range.",
-    "It belongs to the Bargi Diversion Project, which draws on the Bargi dam on the Narmada near Jabalpur and feeds the 197 km Bargi Right Bank Main Canal.",
-    "The Narmada flows west to the Arabian Sea while the Son flows north-east to the Ganga, so the tunnel links two very different drainage systems.",
-    "Planners expect it to irrigate roughly 1.85–2.45 lakh hectares in Satna, Maihar, Katni, Rewa and Panna districts."
+    "Gurez lies in north Kashmir beyond the Razdan pass, in the valley of the Kishanganga (Neelum) river close to the Line of Control.",
+    "Search teams recovered 11 bodies from Angaikote, Tulail and Badugam between 26 and 29 Dec; one person was pulled out alive on the first day.",
+    "More than two dozen avalanches struck Gurez, Sonamarg and Machil over three days after an intense spell of December snowfall.",
+    "By 29 Dec the toll from snow-related incidents across Jammu and Kashmir had reached 23, including four soldiers and five tourists."
+   ],
+   "src": "Greater Kashmir",
+   "url": "https://www.greaterkashmir.com/kashmir/gurez-avalanche-tragedy-search-operation-concludes-11-bodies-recovered-12961117"
+  },
+  {
+   "name": "Sonamarg",
+   "area": "Ganderbal, Jammu and Kashmir",
+   "scope": "India",
+   "date": "27–29 Dec",
+   "lat": 34.3,
+   "lon": 75.29,
+   "headline": "More than 10 feet of snow cut off the Sonamarg resort, and police moved about 500 stranded visitors out in an overnight operation.",
+   "why": "Western disturbances dump their heaviest snow on the high Sindh valley, the last stop before the Zojila pass.",
+   "facts": [
+    "Sonamarg sits at about 2,700 m in the Sindh valley on the Srinagar–Leh highway, the gateway to the Zojila pass into Ladakh.",
+    "Locals reported close to four feet of fresh snow in 24 hours; Sonamarg, Nilgrath, Baltal and Minamarg were all buried under more than 10 feet.",
+    "About 500 people were evacuated overnight on 28–29 Dec, with roughly 300 more still waiting in hotels to be moved.",
+    "Even the road down to Kangan lay under about five feet of snow, and power, water and mobile links were disrupted."
+   ],
+   "src": "Deccan Chronicle (PTI)",
+   "url": "https://www.deccanchronicle.com/nation/current-affairs/jk-500-people-rescued-from-snow-hit-sonamarg-300-more-await-evacuation-2018372"
+  },
+  {
+   "name": "Lahaul and Spiti",
+   "area": "Himachal Pradesh",
+   "scope": "India",
+   "date": "29–30 Dec",
+   "lat": 32.5,
+   "lon": 77.5,
+   "headline": "A red avalanche alert for slopes above 2,800 m and more than 150 blocked roads brought the cold-desert district to a standstill.",
+   "why": "A trans-Himalayan rain-shadow desert still gets its moisture as winter snow from western disturbances.",
+   "facts": [
+    "Lahaul and Spiti is Himachal's largest district, lying north of the Pir Panjal behind the Rohtang pass; it stays dry because the Great Himalaya blocks the monsoon.",
+    "The Defence Geo-informatics Research Establishment in Chandigarh issued a red avalanche alert for areas above 2,800 m, valid to 30 Dec.",
+    "Of 326 roads shut across Himachal on 29 Dec, 154 were in Lahaul and Spiti; the Rohtang–Darcha and Losar–Gramphu highways were closed.",
+    "Schools and anganwadis in the Lahaul, Udaipur and Kaza subdivisions were closed on 30 Dec as minimum temperatures fell sharply."
+   ],
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/india-news/cold-wave-himachal-on-avalanche-alert-delhi-s-temperature-to-dip-to-5-7c-126123000174_1.html"
+  },
+  {
+   "name": "Mahanadi basin",
+   "area": "Chhattisgarh and Odisha",
+   "scope": "India",
+   "date": "28 Dec",
+   "lat": 21.52,
+   "lon": 83.87,
+   "headline": "Odisha and Chhattisgarh agreed in New Delhi to settle their decade-old quarrel over Mahanadi water through technical talks and the river's tribunal.",
+   "why": "An upstream state's barrages change how much monsoon flow reaches the downstream state's dam and delta.",
+   "facts": [
+    "The Mahanadi rises in the hills of Dhamtari district in Chhattisgarh and flows east through Odisha, past the Hirakud dam near Sambalpur, to a delta on the Bay of Bengal.",
+    "The dispute began in 2016 when Odisha objected to barrages Chhattisgarh was building upstream; a Mahanadi Water Disputes Tribunal was set up in 2018.",
+    "The Central Water Commission chairman presented a proposed sharing formula drawn up by an expanded technical committee.",
+    "Both states' chief secretaries were asked to file affidavits before the tribunal by 1 Jan 2027; the tribunal's term runs to 13 Jan 2027."
    ],
    "src": "Deccan Chronicle",
-   "url": "https://www.deccanchronicle.com/nation/indias-longest-gravity-flow-water-tunnel-opens-today-in-mp-no-pumps-needed-2016497"
+   "url": "https://www.deccanchronicle.com/amp/nation/odisha-chhattisgarh-agree-to-resolve-mahanadi-water-dispute-amicably-2018215"
   },
   {
-   "name": "Barabar and Nagarjuni caves",
-   "area": "Jehanabad, Bihar",
-   "scope": "India",
-   "date": "21–22 Dec",
-   "lat": 25.005,
-   "lon": 85.063,
-   "headline": "India placed the Mauryan rock-cut caves of the Barabar and Nagarjuni hills on its UNESCO World Heritage tentative list.",
-   "why": "Hard granite hills of south Bihar were carved into some of India's oldest rock-cut chambers.",
-   "facts": [
-    "There are seven caves: four on Barabar hill and three on Nagarjuni hill, about 1 km to the east, in Jehanabad district north of Gaya.",
-    "They were cut into granite in the 3rd century BCE, the Barabar caves mainly under Ashoka and the Nagarjuni caves under his grandson Dasharatha.",
-    "They are among the earliest evidence of rock-cut architecture in South Asia, a tradition that later produced Ajanta and Ellora.",
-    "With this addition India's tentative list stands at 82 sites; a tentative listing is the first step before a full nomination."
-   ],
-   "src": "Deccan Herald (PTI)",
-   "url": "https://www.deccanherald.com/india/barabar-nagarjuni-hills-rock-cut-caves-added-to-indias-tentative-unesco-heritage-list-4262967"
-  },
-  {
-   "name": "Sharavathi valley",
-   "area": "Shivamogga, Karnataka",
-   "scope": "India",
-   "date": "22 Dec",
-   "lat": 14.15,
-   "lon": 74.8,
-   "headline": "A standing committee of the National Board for Wildlife gave conditional approval to a 2,000 MW pumped-storage hydropower plant inside the Sharavathi lion-tailed macaque sanctuary.",
-   "why": "Steep Western Ghats escarpments give the big height drops that pumped storage needs.",
-   "facts": [
-    "The Sharavathi river rises in the Western Ghats of Shivamogga district and drops over Jog Falls on its way west to the Arabian Sea at Honnavar.",
-    "Pumped storage pumps water uphill when power is cheap and releases it through turbines at peak demand; the plan uses eight 250 MW units.",
-    "The sanctuary shelters one of the largest protected populations of the endangered lion-tailed macaque, a rainforest primate found only in the Western Ghats.",
-    "The Rs 10,000-crore project was first proposed in 2004 and still needs forest clearance before work can begin."
-   ],
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/nbwl-panel-grants-conditional-nod-for-sharavati-pumped-storage-project-4264394"
-  },
-  {
-   "name": "Indo-Gangetic plain",
-   "area": "Delhi, Punjab, Haryana and Uttar Pradesh",
-   "scope": "India",
-   "date": "23–25 Dec",
-   "lat": 27.2,
-   "lon": 79.0,
-   "headline": "The IMD warned of a severe cold wave and very dense fog across north India over Christmas week, with three western disturbances lined up behind it.",
-   "why": "Radiation fog: long, calm, clear winter nights cool moist air over the flat plain to its dew point.",
-   "facts": [
-    "The plain between the Himalaya and the peninsular plateau is flat and low, so cold, moist air pools near the ground on still winter nights.",
-    "Dense-fog alerts covered many Uttar Pradesh districts, from Agra and Mathura in the west to Kushinagar and Sonbhadra in the east.",
-    "Western disturbances are Mediterranean-origin lows that bring snow to the western Himalaya and winter rain to the plains, which also helps rabi crops such as wheat.",
-    "Delhi was forecast to stay near 9 °C at night; Karnal in Haryana had already fallen to 5.2 °C, about two degrees below normal."
-   ],
-   "src": "The Week",
-   "url": "https://www.theweek.in/news/india/2026/12/23/imd-alert-severe-cold-wave-and-dense-fog-warning-issued-across-north-india.html"
-  },
-  {
-   "name": "Des Moines",
-   "area": "Iowa, USA",
+   "name": "Kīlauea (Halemaʻumaʻu crater)",
+   "area": "Hawaiʻi, USA",
    "scope": "World",
-   "date": "22–24 Dec",
-   "lat": 41.59,
-   "lon": -93.62,
-   "headline": "A Christmas-week blizzard dropped a record 10 inches of snow on Des Moines in one day and shut long stretches of Interstates 80 and 35.",
-   "why": "Mid-latitude cyclone: cold northerly air behind a low turned rain into heavy, wind-driven snow.",
+   "date": "28 Dec",
+   "lat": 19.405,
+   "lon": -155.281,
+   "headline": "Kīlauea's 59th lava-fountain episode lasted only two hours but poured out lava faster than any earlier burst of the current summit eruption.",
+   "why": "A hotspot feeds magma to a shield volcano whose summit reservoir fills, fountains and drains in repeating cycles.",
    "facts": [
-    "Des Moines sits on the Des Moines river in the Central Lowland of the US Midwest, open flat country where strong winds easily cause blowing snow.",
-    "The city recorded 25.4 cm (10 in) on 23 December, beating the date's previous record of 7.1 cm set in 1884.",
-    "Some suburbs passed 35 cm, while places only about 50 km outside the narrow snow band got just 2–5 cm.",
-    "Gusts of 55–75 km/h cut visibility to under 400 m at times; I-80 was closed for about 180 km from Council Bluffs to West Des Moines."
+    "Kīlauea is a shield volcano on the south-east of Hawaiʻi Island, above the Hawaiian hotspot; Halemaʻumaʻu is the crater inside its summit caldera.",
+    "Fountaining ran from 6:15 to 8:15 a.m. local time and peaked near 650 ft (about 200 m), this time from the south-west vent.",
+    "Peak output was about 2,060 cubic yards a second, the highest since the eruption began on 23 Dec 2024; about 8.1 million cubic yards covered 60–70% of the crater floor.",
+    "Volcanic fragments fell on parts of Highway 11 downwind of the vents before scientists lowered the alert level the same morning."
    ],
-   "src": "The Watchers",
-   "url": "https://watchers.news/2026/12/24/iowa-blizzard-interstate-closures"
+   "src": "Hawaii News Now",
+   "url": "https://www.hawaiinewsnow.com/2026/12/28/episode-59-kilaueas-summit-eruption-ends-after-two-hours/"
   },
   {
-   "name": "Evadale and Buna",
-   "area": "Jasper and Newton counties, Texas, USA",
+   "name": "Kanlaon volcano",
+   "area": "Negros Island, Philippines",
    "scope": "World",
-   "date": "22 Dec",
-   "lat": 30.4,
-   "lon": -93.98,
-   "headline": "A rare December EF3 tornado cut a 28 km path through the pine forests of south-east Texas, killing one person and injuring seven.",
-   "why": "Cool-season tornadoes form where warm, moist Gulf air meets strong winter jet-stream winds.",
+   "date": "22–28 Dec",
+   "lat": 10.412,
+   "lon": 123.132,
+   "headline": "Swarms of volcanic earthquakes kept Kanlaon at Alert Level 3, and nearly 29,200 people in Negros Occidental were affected by the unrest.",
+   "why": "Subduction along the Philippine arc builds steep stratovolcanoes whose gas and quakes signal rising magma.",
    "facts": [
-    "Evadale and Buna lie on the low, forested Gulf Coastal Plain near the Neches and Sabine rivers, close to the Louisiana border.",
-    "The tornado touched down south-west of Evadale and lifted north-east of Buna after 23 minutes, with a path up to about 800 m wide.",
-    "Damage surveys put peak winds near 225 km/h (140 mph); the Enhanced Fujita scale rates tornadoes from the damage they cause.",
-    "About 50 homes and part of a paper mill were damaged, and around 5,000 customers lost power."
+    "Kanlaon is an active stratovolcano straddling Negros Occidental and Negros Oriental; it is the highest peak in the Visayas.",
+    "PHIVOLCS raised it to Alert Level 3 on 22 Dec and advised evacuation within 6 km of the summit crater.",
+    "It recorded 142 volcanic quakes in one day and emitted 1,328 tonnes of sulphur dioxide on 27 Dec, while the ground stayed inflated.",
+    "About 29,198 residents (9,935 families) in seven barangays of La Castellana, Bago City and La Carlota City were affected."
    ],
-   "src": "The Watchers",
-   "url": "https://watchers.news/2026/12/24/evadale-buna-ef3-tornado-texas/"
+   "src": "Daily Tribune",
+   "url": "https://tribune.net.ph/2026/12/28/kanlaon-eruption-affects-over-29000-residents-in-negros-occidental"
   },
   {
-   "name": "Raphahlelo, Sekgosese",
-   "area": "Mopani district, Limpopo, South Africa",
+   "name": "Esmeraldas",
+   "area": "Esmeraldas province, Ecuador",
    "scope": "World",
-   "date": "23 Dec",
-   "lat": -23.4,
-   "lon": 30.05,
-   "headline": "Lightning struck a village football tournament in Limpopo, killing six people and injuring more than a dozen.",
-   "why": "Summer convection on the Highveld and Lowveld makes north-eastern South Africa a lightning hotspot.",
+   "date": "24–26 Dec",
+   "lat": 0.96,
+   "lon": -79.65,
+   "headline": "Christmas downpours linked to El Niño set off landslides and floods that killed at least 17 people on Ecuador's northern Pacific coast.",
+   "why": "El Niño warms the sea off Ecuador, turning its normally drier coast into a zone of torrential rain.",
    "facts": [
-    "The village lies in Mopani district in north-eastern South Africa, about 430 km north-east of Johannesburg.",
-    "December is mid-summer in the Southern Hemisphere, when afternoon heating builds towering cumulonimbus clouds over the interior.",
-    "The weather service had issued orange level-5 thunderstorm warnings for parts of Limpopo, Mpumalanga and Gauteng that day.",
-    "The strike came on the opening day of the 42nd Sekgosese Football Cup; open fields offer no shelter from lightning."
+    "Esmeraldas is Ecuador's northernmost coastal province, on the Pacific near the Colombian border; the deaths were in the Esmeraldas and Atacames cantons.",
+    "Rain fell from 24 to 25 Dec; rivers burst their banks in Atacames and Muisne, and the Esmeraldas oil refinery was temporarily shut.",
+    "Ecuador's risk agency counted 88 deaths and more than 354,300 people affected by El Niño rains between 29 Aug and 22 Dec.",
+    "The WMO calls this El Niño the strongest since records began in 1950; the government declared a 90-day state of emergency in December."
    ],
-   "src": "The Watchers",
-   "url": "https://watchers.news/2026/12/24/limpopo-football-lightning-strike/"
+   "src": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/26/17-dead-in-ecuador-after-el-nino-linked-floods-and-landslides"
   },
   {
-   "name": "Dharmasraya",
-   "area": "West Sumatra, Indonesia",
+   "name": "Mildura and the Murray valley",
+   "area": "Victoria and South Australia, Australia",
    "scope": "World",
-   "date": "20–21 Dec",
-   "lat": -1.05,
-   "lon": 101.6,
-   "headline": "Heavy rain flooded 15 villages in Dharmasraya in south-east West Sumatra, affecting over 8,000 people, as floods also hit Jakarta.",
-   "why": "Equatorial monsoon rains peak in December over Sumatra's steep, partly deforested basins.",
+   "date": "29–30 Dec",
+   "lat": -34.19,
+   "lon": 142.16,
+   "headline": "A summer heatwave pushed Mildura to 44.1°C and sparked more than 100 fires across south-eastern Australia before a cool change swept through.",
+   "why": "Hot, dry north winds ahead of a southerly cool change create Australia's most dangerous fire days.",
    "facts": [
-    "Dharmasraya lies on the eastern side of the Barisan mountains, where rivers drain towards the Batang Hari, Sumatra's longest river.",
-    "Floodwater rose to 1.5 m, swamping about 2,130 houses and badly damaging a bridge.",
-    "Indonesia's disaster agency logged 49 disasters nationwide in three days (19–21 Dec), 35 of them floods.",
-    "In Jakarta two rivers overflowed and about 4,800 people were affected; West Sumatra is on weather-disaster alert until 18 January 2027."
+    "Mildura lies on the Murray River in north-west Victoria, in a semi-arid zone at the edge of the inland plains.",
+    "Crews in Victoria, South Australia and Tasmania fought more than 100 fires; at Swan Reach on the Murray a grass fire burned about 1,100 hectares.",
+    "Wind gusts of 82 km/h in Gippsland brought down trees and left over 130,000 Victorian homes and businesses without power.",
+    "The heat moved north on 31 Dec, with Penrith in western Sydney forecast to reach 43°C and a total fire ban in the Central Ranges of NSW."
    ],
-   "src": "Free Malaysia Today (Bernama)",
-   "url": "https://www.freemalaysiatoday.com/category/world/2026/12/21/nearly-13-000-people-affected-by-floods-in-indonesia-s-west-sumatra-jakarta"
+   "src": "The New Daily",
+   "url": "https://www.thenewdaily.com.au/news/weather/2026/12/30/emergency-crews-heatwave"
   }
  ],
  "opportunities": [
